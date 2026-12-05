@@ -1,0 +1,180 @@
+{
+  "logo/horizontal": {
+    "mediaType": "logo",
+    "currentUrl": "/airo-assets/uploads/logo-horizontal-ea7dc05c.png",
+    "lightSurfaceUrl": "/airo-assets/uploads/logo-horizontal-ea7dc05c.png",
+    "naturalOrientation": "horizontal"
+  },
+  "logo/favicon": {
+    "mediaType": "logo",
+    "currentUrl": "https://isteam.wsimg.com/genai-assistant/logoagent/customer/e3040ef1-36a1-4299-af2f-032b1475d287/session/aaa98a55-dbef-4942-8fc8-885b9605d52d/favicon-transparent-4ba27018-9cf0-49c4-a11f-a18a4561a3c9/logo-logo.png"
+  },
+  "pages/home/category-bracelets": {
+    "mediaType": "image",
+    "currentUrl": "https://img1.wsimg.com/isteam/getty/2229952715"
+  },
+  "pages/home/category-rings": {
+    "mediaType": "image",
+    "currentUrl": "https://img1.wsimg.com/isteam/getty/2251641097"
+  },
+  "pages/home/category-bangles": {
+    "mediaType": "image",
+    "currentUrl": "https://img1.wsimg.com/isteam/getty/2169446823"
+  },
+  "pages/home/category-earrings": {
+    "mediaType": "image",
+    "currentUrl": "https://img1.wsimg.com/isteam/getty/898890034"
+  },
+  "pages/home/category-gemstone": {
+    "mediaType": "image",
+    "currentUrl": "https://img1.wsimg.com/isteam/getty/861678368"
+  },
+  "pages/home/category-mangalsutra": {
+    "mediaType": "image",
+    "currentUrl": "https://img1.wsimg.com/isteam/getty/1680262610"
+  },
+  "pages/home/hero": {
+    "mediaType": "image",
+    "currentUrl": "https://img1.wsimg.com/isteam/getty/2211710705"
+  },
+  "pages/home/category-bridal": {
+    "mediaType": "image",
+    "currentUrl": "https://img1.wsimg.com/isteam/getty/1167923410"
+  },
+  "pages/home/category-necklaces": {
+    "mediaType": "image",
+    "currentUrl": "https://img1.wsimg.com/isteam/getty/2253221832"
+  },
+  "pages/home/gallery-1": {
+    "mediaType": "image",
+    "currentUrl": "https://img1.wsimg.com/isteam/getty/1500600902"
+  },
+  "pages/home/product-3": {
+    "mediaType": "image",
+    "currentUrl": "https://img1.wsimg.com/isteam/getty/1365669099"
+  },
+  "pages/home/product-4": {
+    "mediaType": "image",
+    "currentUrl": "https://img1.wsimg.com/isteam/getty/1394129491"
+  },
+  "pages/home/product-5": {
+    "mediaType": "image",
+    "currentUrl": "https://img1.wsimg.com/isteam/getty/2197758898"
+  },
+  "pages/home/gallery-3": {
+    "mediaType": "image",
+    "currentUrl": "https://img1.wsimg.com/isteam/getty/2197315068"
+  },
+  "pages/home/mood-boardroom": {
+    "mediaType": "image",
+    "currentUrl": "https://img1.wsimg.com/isteam/getty/2288632279"
+  },
+  "pages/home/mood-mama": {
+    "mediaType": "image",
+    "currentUrl": "https://img1.wsimg.com/isteam/getty/1731035412"
+  },
+  "pages/home/mood-metime": {
+    "mediaType": "image",
+    "currentUrl": "https://img1.wsimg.com/isteam/getty/1550103833"
+  },
+  "pages/home/product-2": {
+    "mediaType": "image",
+    "currentUrl": "https://img1.wsimg.com/isteam/getty/1949346126"
+  },
+  "pages/home/product-1": {
+    "mediaType": "image",
+    "currentUrl": "https://img1.wsimg.com/isteam/getty/872537398"
+  },
+  "pages/home/gallery-2": {
+    "mediaType": "image",
+    "currentUrl": "https://img1.wsimg.com/isteam/getty/1449117354"
+  },
+  "pages/home/mood-us": {
+    "mediaType": "image",
+    "currentUrl": "https://img1.wsimg.com/isteam/getty/2223267626"
+  },
+  "pages/home/mood-afterdark": {
+    "mediaType": "image",
+    "currentUrl": "https://img1.wsimg.com/isteam/getty/2302054687"
+  },
+  "pages/home/mood-girlgang": {
+    "mediaType": "image",
+    "currentUrl": "https://img1.wsimg.com/isteam/getty/2244796400"
+  },
+  "pages/home/editorial-diamonds": {
+    "mediaType": "image",
+    "currentUrl": "https://img1.wsimg.com/isteam/getty/965851154"
+  },
+  "pages/home/product-7": {
+    "mediaType": "image",
+    "currentUrl": "https://img1.wsimg.com/isteam/getty/2251543934"
+  },
+  "pages/home/product-8": {
+    "mediaType": "image",
+    "currentUrl": "https://img1.wsimg.com/isteam/getty/1479423753"
+  },
+  "pages/home/gallery-6": {
+    "mediaType": "image",
+    "currentUrl": "https://img1.wsimg.com/isteam/getty/1499263215"
+  },
+  "pages/home/product-6": {
+    "mediaType": "image",
+    "currentUrl": "https://img1.wsimg.com/isteam/getty/1894518669"
+  },
+  "pages/home/mood-flow": {
+    "mediaType": "image",
+    "currentUrl": "https://img1.wsimg.com/isteam/getty/2279182120"
+  },
+  "pages/home/gallery-4": {
+    "mediaType": "image",
+    "currentUrl": "https://img1.wsimg.com/isteam/getty/2068678264"
+  },
+  "pages/home/gallery-5": {
+    "mediaType": "image",
+    "currentUrl": "https://img1.wsimg.com/isteam/getty/681800570"
+  },
+  "pages/home/product-15": {
+    "mediaType": "image",
+    "currentUrl": "https://img1.wsimg.com/isteam/getty/2270289912"
+  },
+  "pages/home/product-16": {
+    "mediaType": "image",
+    "currentUrl": "https://img1.wsimg.com/isteam/getty/1680262610"
+  },
+  "pages/home/product-11": {
+    "mediaType": "image",
+    "currentUrl": "https://img1.wsimg.com/isteam/getty/599694692"
+  },
+  "pages/home/product-14": {
+    "mediaType": "image",
+    "currentUrl": "https://img1.wsimg.com/isteam/getty/2176130184"
+  },
+  "pages/home/product-10": {
+    "mediaType": "image",
+    "currentUrl": "https://img1.wsimg.com/isteam/getty/1871758277"
+  },
+  "pages/home/product-12": {
+    "mediaType": "image",
+    "currentUrl": "https://img1.wsimg.com/isteam/getty/1012060688"
+  },
+  "pages/home/product-9": {
+    "mediaType": "image",
+    "currentUrl": "https://img1.wsimg.com/isteam/getty/1488742215"
+  },
+  "pages/home/product-13": {
+    "mediaType": "image",
+    "currentUrl": "https://img1.wsimg.com/isteam/getty/1809915174"
+  },
+  "logo/primary": {
+    "mediaType": "logo",
+    "currentUrl": "/airo-assets/uploads/logo-primary-7d5dfd9d.png",
+    "lightSurfaceUrl": "/airo-assets/uploads/logo-primary-7d5dfd9d.png",
+    "naturalOrientation": "square"
+  },
+  "logo/vertical": {
+    "mediaType": "logo",
+    "currentUrl": "/airo-assets/uploads/logo-vertical-bde76427.png",
+    "lightSurfaceUrl": "/airo-assets/uploads/logo-vertical-bde76427.png",
+    "naturalOrientation": "vertical"
+  }
+}

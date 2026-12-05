@@ -1,0 +1,1085 @@
+{
+  "logo/horizontal": {
+    "mediaType": "logo",
+    "currentUrl": "/airo-assets/uploads/logo-horizontal-ea7dc05c.png",
+    "searchQuery": "",
+    "alternatives": [
+      "/airo-assets/uploads/logo-horizontal-a551ec80.png",
+      "https://isteam.wsimg.com/genai-assistant/logoagent/customer/e3040ef1-36a1-4299-af2f-032b1475d287/session/c0c54ef6-95ce-4fe5-b877-364a603b0042/horizontal-transparent-4b0bd80c-1df7-46ff-9108-791f407cda07/logo-logo.png",
+      "https://isteam.wsimg.com/genai-assistant/logoagent/customer/e3040ef1-36a1-4299-af2f-032b1475d287/session/18d56dc4-9d3a-4966-b045-22566a250e52/horizontal-transparent-ec1f6e2e-8a14-44b4-92f5-501154ceafd7/logo-logo.png"
+    ],
+    "productMockupsMap": {
+      "https://isteam.wsimg.com/genai-assistant/logoagent/customer/e3040ef1-36a1-4299-af2f-032b1475d287/session/ee6ce613-8735-4bbb-a195-be669ce5bc42/horizontal-transparent-2f0c45ae-fa1d-4a06-a307-1bf373ce8ad4/logo-logo.png": [
+        {
+          "type": "mug",
+          "label": "Mug",
+          "url": "https://isteam.wsimg.com/genai-assistant/logoagent/customer/e3040ef1-36a1-4299-af2f-032b1475d287/session/ee6ce613-8735-4bbb-a195-be669ce5bc42/horizontal-mockup-mug-2f0c45ae-fa1d-4a06-a307-1bf373ce8ad4/logo-logo.png"
+        },
+        {
+          "type": "card",
+          "label": "Business Card",
+          "url": "https://isteam.wsimg.com/genai-assistant/logoagent/customer/e3040ef1-36a1-4299-af2f-032b1475d287/session/ee6ce613-8735-4bbb-a195-be669ce5bc42/horizontal-mockup-card-2f0c45ae-fa1d-4a06-a307-1bf373ce8ad4/logo-logo.png"
+        },
+        {
+          "type": "tshirt",
+          "label": "T-Shirt",
+          "url": "https://isteam.wsimg.com/genai-assistant/logoagent/customer/e3040ef1-36a1-4299-af2f-032b1475d287/session/ee6ce613-8735-4bbb-a195-be669ce5bc42/horizontal-mockup-tshirt-2f0c45ae-fa1d-4a06-a307-1bf373ce8ad4/logo-logo.png"
+        },
+        {
+          "type": "box",
+          "label": "Packaging",
+          "url": "https://isteam.wsimg.com/genai-assistant/logoagent/customer/e3040ef1-36a1-4299-af2f-032b1475d287/session/ee6ce613-8735-4bbb-a195-be669ce5bc42/horizontal-mockup-box-2f0c45ae-fa1d-4a06-a307-1bf373ce8ad4/logo-logo.png"
+        }
+      ],
+      "https://isteam.wsimg.com/genai-assistant/logoagent/customer/e3040ef1-36a1-4299-af2f-032b1475d287/session/ff0b78dd-1202-4d73-a347-2744a6bb08d1/horizontal-transparent-7a285729-96d1-40c4-8a97-bcff3312ad1d/logo-logo.png": [
+        {
+          "type": "mug",
+          "label": "Mug",
+          "url": "https://isteam.wsimg.com/genai-assistant/logoagent/customer/e3040ef1-36a1-4299-af2f-032b1475d287/session/ff0b78dd-1202-4d73-a347-2744a6bb08d1/horizontal-mockup-mug-7a285729-96d1-40c4-8a97-bcff3312ad1d/logo-logo.png"
+        },
+        {
+          "type": "card",
+          "label": "Business Card",
+          "url": "https://isteam.wsimg.com/genai-assistant/logoagent/customer/e3040ef1-36a1-4299-af2f-032b1475d287/session/ff0b78dd-1202-4d73-a347-2744a6bb08d1/horizontal-mockup-card-7a285729-96d1-40c4-8a97-bcff3312ad1d/logo-logo.png"
+        },
+        {
+          "type": "tshirt",
+          "label": "T-Shirt",
+          "url": "https://isteam.wsimg.com/genai-assistant/logoagent/customer/e3040ef1-36a1-4299-af2f-032b1475d287/session/ff0b78dd-1202-4d73-a347-2744a6bb08d1/horizontal-mockup-tshirt-7a285729-96d1-40c4-8a97-bcff3312ad1d/logo-logo.png"
+        },
+        {
+          "type": "box",
+          "label": "Packaging",
+          "url": "https://isteam.wsimg.com/genai-assistant/logoagent/customer/e3040ef1-36a1-4299-af2f-032b1475d287/session/ff0b78dd-1202-4d73-a347-2744a6bb08d1/horizontal-mockup-box-7a285729-96d1-40c4-8a97-bcff3312ad1d/logo-logo.png"
+        }
+      ],
+      "https://isteam.wsimg.com/genai-assistant/logoagent/customer/e3040ef1-36a1-4299-af2f-032b1475d287/session/bc0e5689-0de0-4805-8040-0b76bf8363c3/horizontal-transparent-d4ab482d-16c5-46d3-a543-f182ebdc0f0d/logo-logo.png": [
+        {
+          "type": "mug",
+          "label": "Mug",
+          "url": "https://isteam.wsimg.com/genai-assistant/logoagent/customer/e3040ef1-36a1-4299-af2f-032b1475d287/session/bc0e5689-0de0-4805-8040-0b76bf8363c3/horizontal-mockup-mug-d4ab482d-16c5-46d3-a543-f182ebdc0f0d/logo-logo.png"
+        },
+        {
+          "type": "card",
+          "label": "Business Card",
+          "url": "https://isteam.wsimg.com/genai-assistant/logoagent/customer/e3040ef1-36a1-4299-af2f-032b1475d287/session/bc0e5689-0de0-4805-8040-0b76bf8363c3/horizontal-mockup-card-d4ab482d-16c5-46d3-a543-f182ebdc0f0d/logo-logo.png"
+        },
+        {
+          "type": "tshirt",
+          "label": "T-Shirt",
+          "url": "https://isteam.wsimg.com/genai-assistant/logoagent/customer/e3040ef1-36a1-4299-af2f-032b1475d287/session/bc0e5689-0de0-4805-8040-0b76bf8363c3/horizontal-mockup-tshirt-d4ab482d-16c5-46d3-a543-f182ebdc0f0d/logo-logo.png"
+        },
+        {
+          "type": "box",
+          "label": "Packaging",
+          "url": "https://isteam.wsimg.com/genai-assistant/logoagent/customer/e3040ef1-36a1-4299-af2f-032b1475d287/session/bc0e5689-0de0-4805-8040-0b76bf8363c3/horizontal-mockup-box-d4ab482d-16c5-46d3-a543-f182ebdc0f0d/logo-logo.png"
+        }
+      ],
+      "https://isteam.wsimg.com/genai-assistant/logoagent/customer/e3040ef1-36a1-4299-af2f-032b1475d287/session/bf0a9899-9cd0-4693-96b9-618b4e18b14f/horizontal-transparent-57747d42-3728-493d-95e2-e93308ba492c/logo-logo.png": [
+        {
+          "type": "mug",
+          "label": "Mug",
+          "url": "https://isteam.wsimg.com/genai-assistant/logoagent/customer/e3040ef1-36a1-4299-af2f-032b1475d287/session/bf0a9899-9cd0-4693-96b9-618b4e18b14f/horizontal-mockup-mug-57747d42-3728-493d-95e2-e93308ba492c/logo-logo.png"
+        },
+        {
+          "type": "card",
+          "label": "Business Card",
+          "url": "https://isteam.wsimg.com/genai-assistant/logoagent/customer/e3040ef1-36a1-4299-af2f-032b1475d287/session/bf0a9899-9cd0-4693-96b9-618b4e18b14f/horizontal-mockup-card-57747d42-3728-493d-95e2-e93308ba492c/logo-logo.png"
+        },
+        {
+          "type": "tshirt",
+          "label": "T-Shirt",
+          "url": "https://isteam.wsimg.com/genai-assistant/logoagent/customer/e3040ef1-36a1-4299-af2f-032b1475d287/session/bf0a9899-9cd0-4693-96b9-618b4e18b14f/horizontal-mockup-tshirt-57747d42-3728-493d-95e2-e93308ba492c/logo-logo.png"
+        },
+        {
+          "type": "box",
+          "label": "Packaging",
+          "url": "https://isteam.wsimg.com/genai-assistant/logoagent/customer/e3040ef1-36a1-4299-af2f-032b1475d287/session/bf0a9899-9cd0-4693-96b9-618b4e18b14f/horizontal-mockup-box-57747d42-3728-493d-95e2-e93308ba492c/logo-logo.png"
+        }
+      ],
+      "https://isteam.wsimg.com/genai-assistant/logoagent/customer/e3040ef1-36a1-4299-af2f-032b1475d287/session/c0c54ef6-95ce-4fe5-b877-364a603b0042/horizontal-transparent-4b0bd80c-1df7-46ff-9108-791f407cda07/logo-logo.png": [
+        {
+          "type": "mug",
+          "label": "Mug",
+          "url": "https://isteam.wsimg.com/genai-assistant/logoagent/customer/e3040ef1-36a1-4299-af2f-032b1475d287/session/c0c54ef6-95ce-4fe5-b877-364a603b0042/horizontal-mockup-mug-4b0bd80c-1df7-46ff-9108-791f407cda07/logo-logo.png"
+        },
+        {
+          "type": "card",
+          "label": "Business Card",
+          "url": "https://isteam.wsimg.com/genai-assistant/logoagent/customer/e3040ef1-36a1-4299-af2f-032b1475d287/session/c0c54ef6-95ce-4fe5-b877-364a603b0042/horizontal-mockup-card-4b0bd80c-1df7-46ff-9108-791f407cda07/logo-logo.png"
+        },
+        {
+          "type": "tshirt",
+          "label": "T-Shirt",
+          "url": "https://isteam.wsimg.com/genai-assistant/logoagent/customer/e3040ef1-36a1-4299-af2f-032b1475d287/session/c0c54ef6-95ce-4fe5-b877-364a603b0042/horizontal-mockup-tshirt-4b0bd80c-1df7-46ff-9108-791f407cda07/logo-logo.png"
+        },
+        {
+          "type": "box",
+          "label": "Packaging",
+          "url": "https://isteam.wsimg.com/genai-assistant/logoagent/customer/e3040ef1-36a1-4299-af2f-032b1475d287/session/c0c54ef6-95ce-4fe5-b877-364a603b0042/horizontal-mockup-box-4b0bd80c-1df7-46ff-9108-791f407cda07/logo-logo.png"
+        }
+      ],
+      "https://isteam.wsimg.com/genai-assistant/logoagent/customer/e3040ef1-36a1-4299-af2f-032b1475d287/session/18d56dc4-9d3a-4966-b045-22566a250e52/horizontal-transparent-ec1f6e2e-8a14-44b4-92f5-501154ceafd7/logo-logo.png": [
+        {
+          "type": "mug",
+          "label": "Mug",
+          "url": "https://isteam.wsimg.com/genai-assistant/logoagent/customer/e3040ef1-36a1-4299-af2f-032b1475d287/session/18d56dc4-9d3a-4966-b045-22566a250e52/horizontal-mockup-mug-ec1f6e2e-8a14-44b4-92f5-501154ceafd7/logo-logo.png"
+        },
+        {
+          "type": "card",
+          "label": "Business Card",
+          "url": "https://isteam.wsimg.com/genai-assistant/logoagent/customer/e3040ef1-36a1-4299-af2f-032b1475d287/session/18d56dc4-9d3a-4966-b045-22566a250e52/horizontal-mockup-card-ec1f6e2e-8a14-44b4-92f5-501154ceafd7/logo-logo.png"
+        },
+        {
+          "type": "tshirt",
+          "label": "T-Shirt",
+          "url": "https://isteam.wsimg.com/genai-assistant/logoagent/customer/e3040ef1-36a1-4299-af2f-032b1475d287/session/18d56dc4-9d3a-4966-b045-22566a250e52/horizontal-mockup-tshirt-ec1f6e2e-8a14-44b4-92f5-501154ceafd7/logo-logo.png"
+        },
+        {
+          "type": "box",
+          "label": "Packaging",
+          "url": "https://isteam.wsimg.com/genai-assistant/logoagent/customer/e3040ef1-36a1-4299-af2f-032b1475d287/session/18d56dc4-9d3a-4966-b045-22566a250e52/horizontal-mockup-box-ec1f6e2e-8a14-44b4-92f5-501154ceafd7/logo-logo.png"
+        }
+      ]
+    },
+    "userModified": true,
+    "createdAt": "2026-11-17T06:30:14.728Z",
+    "lastUpdated": "2026-11-22T16:14:27.294Z",
+    "uploadSources": {
+      "/airo-assets/uploads/logo-horizontal-a551ec80.png": "gq6ezg9bno_1795363785495_file_LIt2ce7Owc.png",
+      "/airo-assets/uploads/logo-horizontal-ea7dc05c.png": "gq6ezg9bno_1795364037769_file_9CYE-MKqPf.png"
+    },
+    "uploadContentHash": "15d16294c4f3101f9aab23730d5b9bcab11c0793a9ad36c10b79effe4863de80",
+    "naturalOrientation": "horizontal",
+    "lightSurfaceUrl": "/airo-assets/uploads/logo-horizontal-ea7dc05c.png",
+    "surfaceMode": "light"
+  },
+  "logo/favicon": {
+    "mediaType": "logo",
+    "currentUrl": "https://isteam.wsimg.com/genai-assistant/logoagent/customer/e3040ef1-36a1-4299-af2f-032b1475d287/session/aaa98a55-dbef-4942-8fc8-885b9605d52d/favicon-transparent-4ba27018-9cf0-49c4-a11f-a18a4561a3c9/logo-logo.png",
+    "searchQuery": "favicon",
+    "alternatives": [
+      "https://isteam.wsimg.com/genai-assistant/logoagent/customer/e3040ef1-36a1-4299-af2f-032b1475d287/session/1cacf18a-a4cb-483d-a82c-66ff6073dcfd/favicon-transparent-a7d0c88d-89f8-4013-992d-1420ea1f12ca/logo-logo.png",
+      "https://isteam.wsimg.com/genai-assistant/logoagent/customer/e3040ef1-36a1-4299-af2f-032b1475d287/session/60b687ca-4562-4088-8485-7fd30549426f/favicon-transparent-972e85a3-c61d-4657-91e2-9d68042d806d/logo-logo.png",
+      "https://isteam.wsimg.com/genai-assistant/logoagent/customer/e3040ef1-36a1-4299-af2f-032b1475d287/session/20a394e8-4941-4ae6-ad1e-dfc03636889a/favicon-transparent-ea1b1624-853b-45f6-ac3a-55b8690f5905/logo-logo.png"
+    ],
+    "logoSourceMap": {
+      "https://isteam.wsimg.com/genai-assistant/logoagent/customer/e3040ef1-36a1-4299-af2f-032b1475d287/session/00e54124-83ae-4eea-91f3-a6975956c9b4/favicon-transparent-353b8c2e-8932-4c2b-b957-6ef23a0403c0/logo-logo.png": {
+        "sessionId": "00e54124-83ae-4eea-91f3-a6975956c9b4",
+        "logoId": "353b8c2e-8932-4c2b-b957-6ef23a0403c0",
+        "groupId": "08defdd6-8e6b-4896-8f5f-bc0111bb42fb"
+      },
+      "https://isteam.wsimg.com/genai-assistant/logoagent/customer/e3040ef1-36a1-4299-af2f-032b1475d287/session/3e8d3249-88c2-4c25-aa48-184aeb4efd32/favicon-transparent-098f2ad9-3984-4694-89e3-5485d454192b/logo-logo.png": {
+        "sessionId": "3e8d3249-88c2-4c25-aa48-184aeb4efd32",
+        "logoId": "098f2ad9-3984-4694-89e3-5485d454192b",
+        "groupId": "5460691e-fe73-407e-97c5-e859e002394d",
+        "parentUrl": "https://isteam.wsimg.com/genai-assistant/logoagent/customer/e3040ef1-36a1-4299-af2f-032b1475d287/session/00e54124-83ae-4eea-91f3-a6975956c9b4/favicon-transparent-353b8c2e-8932-4c2b-b957-6ef23a0403c0/logo-logo.png"
+      },
+      "https://isteam.wsimg.com/genai-assistant/logoagent/customer/e3040ef1-36a1-4299-af2f-032b1475d287/session/ba80b02f-5bea-4584-8391-3f6735bb2364/favicon-transparent-6b5da09f-4d05-43fa-bd48-c98f01d86b16/logo-logo.png": {
+        "sessionId": "ba80b02f-5bea-4584-8391-3f6735bb2364",
+        "logoId": "6b5da09f-4d05-43fa-bd48-c98f01d86b16",
+        "groupId": "046ad387-43e2-451f-ad6e-bf4de730906d",
+        "parentUrl": "https://isteam.wsimg.com/genai-assistant/logoagent/customer/e3040ef1-36a1-4299-af2f-032b1475d287/session/3e8d3249-88c2-4c25-aa48-184aeb4efd32/favicon-transparent-098f2ad9-3984-4694-89e3-5485d454192b/logo-logo.png"
+      },
+      "https://isteam.wsimg.com/genai-assistant/logoagent/customer/e3040ef1-36a1-4299-af2f-032b1475d287/session/32062217-c1e7-4210-9824-1a69ca2e14a2/favicon-transparent-3fd43202-6c3c-478c-8b37-89fc66bc6d13/logo-logo.png": {
+        "sessionId": "32062217-c1e7-4210-9824-1a69ca2e14a2",
+        "logoId": "3fd43202-6c3c-478c-8b37-89fc66bc6d13",
+        "groupId": "5017086b-67fc-40ce-ae05-f1fac7b41613",
+        "parentUrl": "https://isteam.wsimg.com/genai-assistant/logoagent/customer/e3040ef1-36a1-4299-af2f-032b1475d287/session/ba80b02f-5bea-4584-8391-3f6735bb2364/favicon-transparent-6b5da09f-4d05-43fa-bd48-c98f01d86b16/logo-logo.png"
+      },
+      "https://isteam.wsimg.com/genai-assistant/logoagent/customer/e3040ef1-36a1-4299-af2f-032b1475d287/session/7ff84321-d1af-4487-a2d7-53a70f91883b/favicon-transparent-426f1ce3-09a9-4b22-bcca-41ee9e2f0bf8/logo-logo.png": {
+        "sessionId": "7ff84321-d1af-4487-a2d7-53a70f91883b",
+        "logoId": "426f1ce3-09a9-4b22-bcca-41ee9e2f0bf8",
+        "groupId": "8525bcae-b979-4156-968a-97a2acb72c6d",
+        "parentUrl": "https://isteam.wsimg.com/genai-assistant/logoagent/customer/e3040ef1-36a1-4299-af2f-032b1475d287/session/32062217-c1e7-4210-9824-1a69ca2e14a2/favicon-transparent-3fd43202-6c3c-478c-8b37-89fc66bc6d13/logo-logo.png"
+      },
+      "https://isteam.wsimg.com/genai-assistant/logoagent/customer/e3040ef1-36a1-4299-af2f-032b1475d287/session/60b687ca-4562-4088-8485-7fd30549426f/favicon-transparent-972e85a3-c61d-4657-91e2-9d68042d806d/logo-logo.png": {
+        "sessionId": "60b687ca-4562-4088-8485-7fd30549426f",
+        "logoId": "972e85a3-c61d-4657-91e2-9d68042d806d",
+        "groupId": "f470c592-cf4d-4d6a-8a29-5e4d46d519ae",
+        "parentUrl": "https://isteam.wsimg.com/genai-assistant/logoagent/customer/e3040ef1-36a1-4299-af2f-032b1475d287/session/7ff84321-d1af-4487-a2d7-53a70f91883b/favicon-transparent-426f1ce3-09a9-4b22-bcca-41ee9e2f0bf8/logo-logo.png"
+      },
+      "https://isteam.wsimg.com/genai-assistant/logoagent/customer/e3040ef1-36a1-4299-af2f-032b1475d287/session/20a394e8-4941-4ae6-ad1e-dfc03636889a/favicon-transparent-ea1b1624-853b-45f6-ac3a-55b8690f5905/logo-logo.png": {
+        "sessionId": "20a394e8-4941-4ae6-ad1e-dfc03636889a",
+        "logoId": "ea1b1624-853b-45f6-ac3a-55b8690f5905",
+        "groupId": "9f1d747e-eae9-40cd-9f5c-a38bef2815cf",
+        "parentUrl": "https://isteam.wsimg.com/genai-assistant/logoagent/customer/e3040ef1-36a1-4299-af2f-032b1475d287/session/60b687ca-4562-4088-8485-7fd30549426f/favicon-transparent-972e85a3-c61d-4657-91e2-9d68042d806d/logo-logo.png"
+      },
+      "https://isteam.wsimg.com/genai-assistant/logoagent/customer/e3040ef1-36a1-4299-af2f-032b1475d287/session/1cacf18a-a4cb-483d-a82c-66ff6073dcfd/favicon-transparent-a7d0c88d-89f8-4013-992d-1420ea1f12ca/logo-logo.png": {
+        "sessionId": "1cacf18a-a4cb-483d-a82c-66ff6073dcfd",
+        "logoId": "a7d0c88d-89f8-4013-992d-1420ea1f12ca",
+        "groupId": "fd840922-b478-43dd-ad80-a2e7402ede57",
+        "parentUrl": "https://isteam.wsimg.com/genai-assistant/logoagent/customer/e3040ef1-36a1-4299-af2f-032b1475d287/session/60b687ca-4562-4088-8485-7fd30549426f/favicon-transparent-972e85a3-c61d-4657-91e2-9d68042d806d/logo-logo.png"
+      },
+      "https://isteam.wsimg.com/genai-assistant/logoagent/customer/e3040ef1-36a1-4299-af2f-032b1475d287/session/aaa98a55-dbef-4942-8fc8-885b9605d52d/favicon-transparent-4ba27018-9cf0-49c4-a11f-a18a4561a3c9/logo-logo.png": {
+        "sessionId": "aaa98a55-dbef-4942-8fc8-885b9605d52d",
+        "logoId": "4ba27018-9cf0-49c4-a11f-a18a4561a3c9",
+        "groupId": "a1393952-1412-467a-b53c-506d5e9cd110",
+        "parentUrl": "https://isteam.wsimg.com/genai-assistant/logoagent/customer/e3040ef1-36a1-4299-af2f-032b1475d287/session/1cacf18a-a4cb-483d-a82c-66ff6073dcfd/favicon-transparent-a7d0c88d-89f8-4013-992d-1420ea1f12ca/logo-logo.png"
+      }
+    },
+    "logoGroupId": "a1393952-1412-467a-b53c-506d5e9cd110",
+    "solidUrlMap": {
+      "https://isteam.wsimg.com/genai-assistant/logoagent/customer/e3040ef1-36a1-4299-af2f-032b1475d287/session/00e54124-83ae-4eea-91f3-a6975956c9b4/favicon-transparent-353b8c2e-8932-4c2b-b957-6ef23a0403c0/logo-logo.png": "https://isteam.wsimg.com/genai-assistant/logoagent/customer/e3040ef1-36a1-4299-af2f-032b1475d287/session/00e54124-83ae-4eea-91f3-a6975956c9b4/favicon-original-353b8c2e-8932-4c2b-b957-6ef23a0403c0/logo-logo.png",
+      "https://isteam.wsimg.com/genai-assistant/logoagent/customer/e3040ef1-36a1-4299-af2f-032b1475d287/session/3e8d3249-88c2-4c25-aa48-184aeb4efd32/favicon-transparent-098f2ad9-3984-4694-89e3-5485d454192b/logo-logo.png": "https://isteam.wsimg.com/genai-assistant/logoagent/customer/e3040ef1-36a1-4299-af2f-032b1475d287/session/3e8d3249-88c2-4c25-aa48-184aeb4efd32/favicon-original-098f2ad9-3984-4694-89e3-5485d454192b/logo-logo.png",
+      "https://isteam.wsimg.com/genai-assistant/logoagent/customer/e3040ef1-36a1-4299-af2f-032b1475d287/session/ba80b02f-5bea-4584-8391-3f6735bb2364/favicon-transparent-6b5da09f-4d05-43fa-bd48-c98f01d86b16/logo-logo.png": "https://isteam.wsimg.com/genai-assistant/logoagent/customer/e3040ef1-36a1-4299-af2f-032b1475d287/session/ba80b02f-5bea-4584-8391-3f6735bb2364/favicon-original-6b5da09f-4d05-43fa-bd48-c98f01d86b16/logo-logo.png",
+      "https://isteam.wsimg.com/genai-assistant/logoagent/customer/e3040ef1-36a1-4299-af2f-032b1475d287/session/32062217-c1e7-4210-9824-1a69ca2e14a2/favicon-transparent-3fd43202-6c3c-478c-8b37-89fc66bc6d13/logo-logo.png": "https://isteam.wsimg.com/genai-assistant/logoagent/customer/e3040ef1-36a1-4299-af2f-032b1475d287/session/32062217-c1e7-4210-9824-1a69ca2e14a2/favicon-original-3fd43202-6c3c-478c-8b37-89fc66bc6d13/logo-logo.png",
+      "https://isteam.wsimg.com/genai-assistant/logoagent/customer/e3040ef1-36a1-4299-af2f-032b1475d287/session/7ff84321-d1af-4487-a2d7-53a70f91883b/favicon-transparent-426f1ce3-09a9-4b22-bcca-41ee9e2f0bf8/logo-logo.png": "https://isteam.wsimg.com/genai-assistant/logoagent/customer/e3040ef1-36a1-4299-af2f-032b1475d287/session/7ff84321-d1af-4487-a2d7-53a70f91883b/favicon-original-426f1ce3-09a9-4b22-bcca-41ee9e2f0bf8/logo-logo.png",
+      "https://isteam.wsimg.com/genai-assistant/logoagent/customer/e3040ef1-36a1-4299-af2f-032b1475d287/session/60b687ca-4562-4088-8485-7fd30549426f/favicon-transparent-972e85a3-c61d-4657-91e2-9d68042d806d/logo-logo.png": "https://isteam.wsimg.com/genai-assistant/logoagent/customer/e3040ef1-36a1-4299-af2f-032b1475d287/session/60b687ca-4562-4088-8485-7fd30549426f/favicon-original-972e85a3-c61d-4657-91e2-9d68042d806d/logo-logo.png",
+      "https://isteam.wsimg.com/genai-assistant/logoagent/customer/e3040ef1-36a1-4299-af2f-032b1475d287/session/20a394e8-4941-4ae6-ad1e-dfc03636889a/favicon-transparent-ea1b1624-853b-45f6-ac3a-55b8690f5905/logo-logo.png": "https://isteam.wsimg.com/genai-assistant/logoagent/customer/e3040ef1-36a1-4299-af2f-032b1475d287/session/20a394e8-4941-4ae6-ad1e-dfc03636889a/favicon-original-ea1b1624-853b-45f6-ac3a-55b8690f5905/logo-logo.png",
+      "https://isteam.wsimg.com/genai-assistant/logoagent/customer/e3040ef1-36a1-4299-af2f-032b1475d287/session/1cacf18a-a4cb-483d-a82c-66ff6073dcfd/favicon-transparent-a7d0c88d-89f8-4013-992d-1420ea1f12ca/logo-logo.png": "https://isteam.wsimg.com/genai-assistant/logoagent/customer/e3040ef1-36a1-4299-af2f-032b1475d287/session/1cacf18a-a4cb-483d-a82c-66ff6073dcfd/favicon-original-a7d0c88d-89f8-4013-992d-1420ea1f12ca/logo-logo.png",
+      "https://isteam.wsimg.com/genai-assistant/logoagent/customer/e3040ef1-36a1-4299-af2f-032b1475d287/session/aaa98a55-dbef-4942-8fc8-885b9605d52d/favicon-transparent-4ba27018-9cf0-49c4-a11f-a18a4561a3c9/logo-logo.png": "https://isteam.wsimg.com/genai-assistant/logoagent/customer/e3040ef1-36a1-4299-af2f-032b1475d287/session/aaa98a55-dbef-4942-8fc8-885b9605d52d/favicon-original-4ba27018-9cf0-49c4-a11f-a18a4561a3c9/logo-logo.png"
+    },
+    "userModified": false,
+    "createdAt": "2026-11-17T06:30:33.366Z",
+    "lastUpdated": "2026-11-22T16:14:41.092Z"
+  },
+  "pages/home/category-bracelets": {
+    "orientations": "square",
+    "graphicalStyles": "photography",
+    "minimumSize": "large",
+    "mediaType": "image",
+    "currentUrl": "https://img1.wsimg.com/isteam/getty/2229952715",
+    "searchQuery": "gold diamond bracelet jewellery luxury flat lay",
+    "alternatives": [
+      "https://img1.wsimg.com/isteam/getty/1955626778",
+      "https://img1.wsimg.com/isteam/getty/2253222991"
+    ],
+    "userModified": false,
+    "createdAt": "2026-11-17T06:31:55.228Z",
+    "lastUpdated": "2026-11-17T06:31:55.228Z",
+    "gettyId": "2229952715",
+    "alternativeGettyIds": [
+      "1955626778",
+      "2253222991"
+    ]
+  },
+  "pages/home/category-rings": {
+    "orientations": "square",
+    "graphicalStyles": "photography",
+    "minimumSize": "large",
+    "mediaType": "image",
+    "currentUrl": "https://img1.wsimg.com/isteam/getty/2251641097",
+    "searchQuery": "gold diamond rings jewellery flat lay luxury",
+    "alternatives": [
+      "https://img1.wsimg.com/isteam/getty/2229952715",
+      "https://img1.wsimg.com/isteam/getty/2198819526"
+    ],
+    "userModified": false,
+    "createdAt": "2026-11-17T06:31:55.692Z",
+    "lastUpdated": "2026-11-17T06:31:55.692Z",
+    "gettyId": "2251641097",
+    "alternativeGettyIds": [
+      "2229952715",
+      "2198819526"
+    ]
+  },
+  "pages/home/category-bangles": {
+    "orientations": "square",
+    "graphicalStyles": "photography",
+    "minimumSize": "large",
+    "mediaType": "image",
+    "currentUrl": "https://img1.wsimg.com/isteam/getty/2169446823",
+    "searchQuery": "gold bangles Indian jewellery elegant luxury",
+    "alternatives": [
+      "https://img1.wsimg.com/isteam/getty/2270289912",
+      "https://img1.wsimg.com/isteam/getty/1569972088"
+    ],
+    "userModified": false,
+    "createdAt": "2026-11-17T06:31:56.142Z",
+    "lastUpdated": "2026-11-17T06:31:56.142Z",
+    "gettyId": "2169446823",
+    "alternativeGettyIds": [
+      "2270289912",
+      "1569972088"
+    ]
+  },
+  "pages/home/category-earrings": {
+    "orientations": "square",
+    "graphicalStyles": "photography",
+    "minimumSize": "large",
+    "mediaType": "image",
+    "currentUrl": "https://img1.wsimg.com/isteam/getty/898890034",
+    "searchQuery": "gold diamond earrings jewellery flat lay elegant",
+    "alternatives": [
+      "https://img1.wsimg.com/isteam/getty/1474789549",
+      "https://img1.wsimg.com/isteam/getty/1580791638"
+    ],
+    "userModified": false,
+    "createdAt": "2026-11-17T06:31:56.574Z",
+    "lastUpdated": "2026-11-17T06:31:56.574Z",
+    "gettyId": "898890034",
+    "alternativeGettyIds": [
+      "1474789549",
+      "1580791638"
+    ]
+  },
+  "pages/home/category-gemstone": {
+    "orientations": "square",
+    "graphicalStyles": "photography",
+    "minimumSize": "large",
+    "mediaType": "image",
+    "currentUrl": "https://img1.wsimg.com/isteam/getty/861678368",
+    "searchQuery": "gemstone jewellery gold ruby emerald sapphire luxury",
+    "alternatives": [
+      "https://img1.wsimg.com/isteam/getty/2161354881",
+      "https://img1.wsimg.com/isteam/getty/1829408201"
+    ],
+    "userModified": false,
+    "createdAt": "2026-11-17T06:31:57.009Z",
+    "lastUpdated": "2026-11-17T06:31:57.009Z",
+    "gettyId": "861678368",
+    "alternativeGettyIds": [
+      "2161354881",
+      "1829408201"
+    ]
+  },
+  "pages/home/category-mangalsutra": {
+    "orientations": "square",
+    "graphicalStyles": "photography",
+    "minimumSize": "large",
+    "mediaType": "image",
+    "currentUrl": "https://img1.wsimg.com/isteam/getty/1680262610",
+    "searchQuery": "gold mangalsutra Indian bridal jewellery elegant",
+    "alternatives": [
+      "https://img1.wsimg.com/isteam/getty/2229952715",
+      "https://img1.wsimg.com/isteam/getty/582305890"
+    ],
+    "userModified": false,
+    "createdAt": "2026-11-17T06:31:57.025Z",
+    "lastUpdated": "2026-11-17T06:31:57.025Z",
+    "gettyId": "1680262610",
+    "alternativeGettyIds": [
+      "2229952715",
+      "582305890"
+    ]
+  },
+  "pages/home/hero": {
+    "orientations": "vertical",
+    "graphicalStyles": "photography",
+    "minimumSize": "large",
+    "mediaType": "image",
+    "currentUrl": "https://img1.wsimg.com/isteam/getty/2211710705",
+    "searchQuery": "luxury diamond gold jewellery editorial woman elegant",
+    "alternatives": [
+      "https://img1.wsimg.com/isteam/getty/1483643002",
+      "https://img1.wsimg.com/isteam/getty/1475006662",
+      "https://img1.wsimg.com/isteam/getty/2259299217",
+      "https://img1.wsimg.com/isteam/getty/2253503838"
+    ],
+    "userModified": false,
+    "createdAt": "2026-11-17T06:31:57.032Z",
+    "lastUpdated": "2026-11-17T06:31:57.032Z",
+    "gettyId": "2211710705",
+    "alternativeGettyIds": [
+      "1483643002",
+      "1475006662",
+      "2259299217",
+      "2253503838"
+    ]
+  },
+  "pages/home/category-bridal": {
+    "orientations": "square",
+    "graphicalStyles": "photography",
+    "minimumSize": "large",
+    "mediaType": "image",
+    "currentUrl": "https://img1.wsimg.com/isteam/getty/1167923410",
+    "searchQuery": "Indian bridal jewellery set gold diamond luxury wedding",
+    "alternatives": [
+      "https://img1.wsimg.com/isteam/getty/2229952715",
+      "https://img1.wsimg.com/isteam/getty/1680262610"
+    ],
+    "userModified": false,
+    "createdAt": "2026-11-17T06:31:58.258Z",
+    "lastUpdated": "2026-11-17T06:31:58.258Z",
+    "gettyId": "1167923410",
+    "alternativeGettyIds": [
+      "2229952715",
+      "1680262610"
+    ]
+  },
+  "pages/home/category-necklaces": {
+    "orientations": "square",
+    "graphicalStyles": "photography",
+    "minimumSize": "large",
+    "mediaType": "image",
+    "currentUrl": "https://img1.wsimg.com/isteam/getty/2253221832",
+    "searchQuery": "gold diamond necklace pendant jewellery elegant",
+    "alternatives": [
+      "https://img1.wsimg.com/isteam/getty/1861922686",
+      "https://img1.wsimg.com/isteam/getty/1818860993"
+    ],
+    "userModified": false,
+    "createdAt": "2026-11-17T06:31:58.267Z",
+    "lastUpdated": "2026-11-17T06:31:58.267Z",
+    "gettyId": "2253221832",
+    "alternativeGettyIds": [
+      "1861922686",
+      "1818860993"
+    ]
+  },
+  "pages/home/gallery-1": {
+    "orientations": "square",
+    "graphicalStyles": "photography",
+    "minimumSize": "large",
+    "mediaType": "image",
+    "currentUrl": "https://img1.wsimg.com/isteam/getty/1500600902",
+    "searchQuery": "Indian jewellery lifestyle woman portrait gold",
+    "alternatives": [
+      "https://img1.wsimg.com/isteam/getty/1528157373",
+      "https://img1.wsimg.com/isteam/getty/1465470451"
+    ],
+    "userModified": false,
+    "createdAt": "2026-11-17T06:32:21.746Z",
+    "lastUpdated": "2026-11-17T06:32:21.746Z",
+    "gettyId": "1500600902",
+    "alternativeGettyIds": [
+      "1528157373",
+      "1465470451"
+    ]
+  },
+  "pages/home/product-3": {
+    "orientations": "square",
+    "graphicalStyles": "photography",
+    "minimumSize": "large",
+    "mediaType": "image",
+    "currentUrl": "https://img1.wsimg.com/isteam/getty/1365669099",
+    "searchQuery": "gold diamond pendant necklace delicate jewellery",
+    "alternatives": [
+      "https://img1.wsimg.com/isteam/getty/1861922686",
+      "https://img1.wsimg.com/isteam/getty/1818860993"
+    ],
+    "userModified": false,
+    "createdAt": "2026-11-17T06:32:22.222Z",
+    "lastUpdated": "2026-11-17T06:32:22.222Z",
+    "gettyId": "1365669099",
+    "alternativeGettyIds": [
+      "1861922686",
+      "1818860993"
+    ]
+  },
+  "pages/home/product-4": {
+    "orientations": "square",
+    "graphicalStyles": "photography",
+    "minimumSize": "large",
+    "mediaType": "image",
+    "currentUrl": "https://img1.wsimg.com/isteam/getty/1394129491",
+    "searchQuery": "gold diamond bracelet delicate luxury jewellery",
+    "alternatives": [
+      "https://img1.wsimg.com/isteam/getty/2270289912",
+      "https://img1.wsimg.com/isteam/getty/2229952715"
+    ],
+    "userModified": false,
+    "createdAt": "2026-11-17T06:32:22.679Z",
+    "lastUpdated": "2026-11-17T06:32:22.679Z",
+    "gettyId": "1394129491",
+    "alternativeGettyIds": [
+      "2270289912",
+      "2229952715"
+    ]
+  },
+  "pages/home/product-5": {
+    "orientations": "square",
+    "graphicalStyles": "photography",
+    "minimumSize": "large",
+    "mediaType": "image",
+    "currentUrl": "https://img1.wsimg.com/isteam/getty/2197758898",
+    "searchQuery": "gold hoop earrings diamond luxury jewellery",
+    "alternatives": [
+      "https://img1.wsimg.com/isteam/getty/1835248215",
+      "https://img1.wsimg.com/isteam/getty/2257636935"
+    ],
+    "userModified": false,
+    "createdAt": "2026-11-17T06:32:22.694Z",
+    "lastUpdated": "2026-11-17T06:32:22.694Z",
+    "gettyId": "2197758898",
+    "alternativeGettyIds": [
+      "1835248215",
+      "2257636935"
+    ]
+  },
+  "pages/home/gallery-3": {
+    "orientations": "square",
+    "graphicalStyles": "photography",
+    "minimumSize": "large",
+    "mediaType": "image",
+    "currentUrl": "https://img1.wsimg.com/isteam/getty/2197315068",
+    "searchQuery": "woman wearing gold earrings close up portrait beauty",
+    "alternatives": [
+      "https://img1.wsimg.com/isteam/getty/1500600902",
+      "https://img1.wsimg.com/isteam/getty/1041692156"
+    ],
+    "userModified": false,
+    "createdAt": "2026-11-17T06:32:23.592Z",
+    "lastUpdated": "2026-11-17T06:32:23.592Z",
+    "gettyId": "2197315068",
+    "alternativeGettyIds": [
+      "1500600902",
+      "1041692156"
+    ]
+  },
+  "pages/home/mood-boardroom": {
+    "orientations": "vertical",
+    "graphicalStyles": "photography",
+    "minimumSize": "large",
+    "mediaType": "image",
+    "currentUrl": "https://img1.wsimg.com/isteam/getty/2288632279",
+    "searchQuery": "professional woman elegant office minimal jewellery confident",
+    "alternatives": [
+      "https://img1.wsimg.com/isteam/getty/1803777142",
+      "https://img1.wsimg.com/isteam/getty/2154762897"
+    ],
+    "userModified": false,
+    "createdAt": "2026-11-17T06:32:23.601Z",
+    "lastUpdated": "2026-11-17T06:32:23.601Z",
+    "gettyId": "2288632279",
+    "alternativeGettyIds": [
+      "1803777142",
+      "2154762897"
+    ]
+  },
+  "pages/home/mood-mama": {
+    "orientations": "vertical",
+    "graphicalStyles": "photography",
+    "minimumSize": "large",
+    "mediaType": "image",
+    "currentUrl": "https://img1.wsimg.com/isteam/getty/1731035412",
+    "searchQuery": "mother woman soft warm home lifestyle jewellery",
+    "alternatives": [
+      "https://img1.wsimg.com/isteam/getty/2242132176",
+      "https://img1.wsimg.com/isteam/getty/2237307956"
+    ],
+    "userModified": false,
+    "createdAt": "2026-11-17T06:32:23.611Z",
+    "lastUpdated": "2026-11-17T06:32:23.611Z",
+    "gettyId": "1731035412",
+    "alternativeGettyIds": [
+      "2242132176",
+      "2237307956"
+    ]
+  },
+  "pages/home/mood-metime": {
+    "orientations": "vertical",
+    "graphicalStyles": "photography",
+    "minimumSize": "large",
+    "mediaType": "image",
+    "currentUrl": "https://img1.wsimg.com/isteam/getty/1550103833",
+    "searchQuery": "woman self care relaxing home cozy jewellery solo",
+    "alternatives": [
+      "https://img1.wsimg.com/isteam/getty/2267415024",
+      "https://img1.wsimg.com/isteam/getty/2240104839"
+    ],
+    "userModified": false,
+    "createdAt": "2026-11-17T06:32:23.620Z",
+    "lastUpdated": "2026-11-17T06:32:23.620Z",
+    "gettyId": "1550103833",
+    "alternativeGettyIds": [
+      "2267415024",
+      "2240104839"
+    ]
+  },
+  "pages/home/product-2": {
+    "orientations": "square",
+    "graphicalStyles": "photography",
+    "minimumSize": "large",
+    "mediaType": "image",
+    "currentUrl": "https://img1.wsimg.com/isteam/getty/1949346126",
+    "searchQuery": "gold solitaire diamond ring elegant jewellery",
+    "alternatives": [
+      "https://img1.wsimg.com/isteam/getty/2229952715",
+      "https://img1.wsimg.com/isteam/getty/2220448333"
+    ],
+    "userModified": false,
+    "createdAt": "2026-11-17T06:32:23.628Z",
+    "lastUpdated": "2026-11-17T06:32:23.628Z",
+    "gettyId": "1949346126",
+    "alternativeGettyIds": [
+      "2229952715",
+      "2220448333"
+    ]
+  },
+  "pages/home/product-1": {
+    "orientations": "square",
+    "graphicalStyles": "photography",
+    "minimumSize": "large",
+    "mediaType": "image",
+    "currentUrl": "https://img1.wsimg.com/isteam/getty/872537398",
+    "searchQuery": "gold diamond stud earrings luxury jewellery white background",
+    "alternatives": [
+      "https://img1.wsimg.com/isteam/getty/517362069",
+      "https://img1.wsimg.com/isteam/getty/1207537528"
+    ],
+    "userModified": false,
+    "createdAt": "2026-11-17T06:32:23.639Z",
+    "lastUpdated": "2026-11-17T06:32:23.639Z",
+    "gettyId": "872537398",
+    "alternativeGettyIds": [
+      "517362069",
+      "1207537528"
+    ]
+  },
+  "pages/home/gallery-2": {
+    "orientations": "square",
+    "graphicalStyles": "photography",
+    "minimumSize": "large",
+    "mediaType": "image",
+    "currentUrl": "https://img1.wsimg.com/isteam/getty/1449117354",
+    "searchQuery": "jewellery flat lay gold diamond elegant minimal",
+    "alternatives": [
+      "https://img1.wsimg.com/isteam/getty/898890034",
+      "https://img1.wsimg.com/isteam/getty/2229952715"
+    ],
+    "userModified": false,
+    "createdAt": "2026-11-17T06:32:23.652Z",
+    "lastUpdated": "2026-11-17T06:32:23.652Z",
+    "gettyId": "1449117354",
+    "alternativeGettyIds": [
+      "898890034",
+      "2229952715"
+    ]
+  },
+  "pages/home/mood-us": {
+    "orientations": "vertical",
+    "graphicalStyles": "photography",
+    "minimumSize": "large",
+    "mediaType": "image",
+    "currentUrl": "https://img1.wsimg.com/isteam/getty/2223267626",
+    "searchQuery": "couple romantic love jewellery elegant intimate",
+    "alternatives": [
+      "https://img1.wsimg.com/isteam/getty/907570650",
+      "https://img1.wsimg.com/isteam/getty/2169850234"
+    ],
+    "userModified": false,
+    "createdAt": "2026-11-17T06:32:23.661Z",
+    "lastUpdated": "2026-11-17T06:32:23.661Z",
+    "gettyId": "2223267626",
+    "alternativeGettyIds": [
+      "907570650",
+      "2169850234"
+    ]
+  },
+  "pages/home/mood-afterdark": {
+    "orientations": "vertical",
+    "graphicalStyles": "photography",
+    "minimumSize": "large",
+    "mediaType": "image",
+    "currentUrl": "https://img1.wsimg.com/isteam/getty/2302054687",
+    "searchQuery": "woman evening glamour night out jewellery luxury dark",
+    "alternatives": [
+      "https://img1.wsimg.com/isteam/getty/1980170919",
+      "https://img1.wsimg.com/isteam/getty/2302675539"
+    ],
+    "userModified": false,
+    "createdAt": "2026-11-17T06:32:23.685Z",
+    "lastUpdated": "2026-11-17T06:32:23.685Z",
+    "gettyId": "2302054687",
+    "alternativeGettyIds": [
+      "1980170919",
+      "2302675539"
+    ]
+  },
+  "pages/home/mood-girlgang": {
+    "orientations": "vertical",
+    "graphicalStyles": "photography",
+    "minimumSize": "large",
+    "mediaType": "image",
+    "currentUrl": "https://img1.wsimg.com/isteam/getty/2244796400",
+    "searchQuery": "group women friends fun celebration jewellery happy",
+    "alternatives": [
+      "https://img1.wsimg.com/isteam/getty/1178343019",
+      "https://img1.wsimg.com/isteam/getty/2300912841"
+    ],
+    "userModified": false,
+    "createdAt": "2026-11-17T06:32:23.695Z",
+    "lastUpdated": "2026-11-17T06:32:23.695Z",
+    "gettyId": "2244796400",
+    "alternativeGettyIds": [
+      "1178343019",
+      "2300912841"
+    ]
+  },
+  "pages/home/editorial-diamonds": {
+    "orientations": "horizontal",
+    "graphicalStyles": "photography",
+    "minimumSize": "large",
+    "mediaType": "image",
+    "currentUrl": "https://img1.wsimg.com/isteam/getty/965851154",
+    "searchQuery": "diamond jewellery close up luxury sparkle gold",
+    "alternatives": [
+      "https://img1.wsimg.com/isteam/getty/962400444",
+      "https://img1.wsimg.com/isteam/getty/979620122"
+    ],
+    "userModified": false,
+    "createdAt": "2026-11-17T06:32:23.710Z",
+    "lastUpdated": "2026-11-17T06:32:23.710Z",
+    "gettyId": "965851154",
+    "alternativeGettyIds": [
+      "962400444",
+      "979620122"
+    ]
+  },
+  "pages/home/product-7": {
+    "orientations": "square",
+    "graphicalStyles": "photography",
+    "minimumSize": "large",
+    "mediaType": "image",
+    "currentUrl": "https://img1.wsimg.com/isteam/getty/2251543934",
+    "searchQuery": "gold diamond mangalsutra modern Indian jewellery",
+    "alternatives": [
+      "https://img1.wsimg.com/isteam/getty/1449117354",
+      "https://img1.wsimg.com/isteam/getty/2220448259"
+    ],
+    "userModified": false,
+    "createdAt": "2026-11-17T06:32:23.719Z",
+    "lastUpdated": "2026-11-17T06:32:23.719Z",
+    "gettyId": "2251543934",
+    "alternativeGettyIds": [
+      "1449117354",
+      "2220448259"
+    ]
+  },
+  "pages/home/product-8": {
+    "orientations": "square",
+    "graphicalStyles": "photography",
+    "minimumSize": "large",
+    "mediaType": "image",
+    "currentUrl": "https://img1.wsimg.com/isteam/getty/1479423753",
+    "searchQuery": "gold diamond nose pin stud Indian jewellery",
+    "alternatives": [
+      "https://img1.wsimg.com/isteam/getty/178114150",
+      "https://img1.wsimg.com/isteam/getty/1934214076"
+    ],
+    "userModified": false,
+    "createdAt": "2026-11-17T06:32:23.727Z",
+    "lastUpdated": "2026-11-17T06:32:23.727Z",
+    "gettyId": "1479423753",
+    "alternativeGettyIds": [
+      "178114150",
+      "1934214076"
+    ]
+  },
+  "pages/home/gallery-6": {
+    "orientations": "square",
+    "graphicalStyles": "photography",
+    "minimumSize": "large",
+    "mediaType": "image",
+    "currentUrl": "https://img1.wsimg.com/isteam/getty/1499263215",
+    "searchQuery": "gold bracelet wrist woman jewellery lifestyle",
+    "alternatives": [
+      "https://img1.wsimg.com/isteam/getty/1147606118",
+      "https://img1.wsimg.com/isteam/getty/1209002624"
+    ],
+    "userModified": false,
+    "createdAt": "2026-11-17T06:32:27.176Z",
+    "lastUpdated": "2026-11-17T06:32:27.176Z",
+    "gettyId": "1499263215",
+    "alternativeGettyIds": [
+      "1147606118",
+      "1209002624"
+    ]
+  },
+  "pages/home/product-6": {
+    "orientations": "square",
+    "graphicalStyles": "photography",
+    "minimumSize": "large",
+    "mediaType": "image",
+    "currentUrl": "https://img1.wsimg.com/isteam/getty/1894518669",
+    "searchQuery": "gold diamond cocktail ring gemstone luxury",
+    "alternatives": [
+      "https://img1.wsimg.com/isteam/getty/1809913555",
+      "https://img1.wsimg.com/isteam/getty/840923808"
+    ],
+    "userModified": false,
+    "createdAt": "2026-11-17T06:32:29.977Z",
+    "lastUpdated": "2026-11-17T06:32:29.977Z",
+    "gettyId": "1894518669",
+    "alternativeGettyIds": [
+      "1809913555",
+      "840923808"
+    ]
+  },
+  "pages/home/mood-flow": {
+    "orientations": "vertical",
+    "graphicalStyles": "photography",
+    "minimumSize": "large",
+    "mediaType": "image",
+    "currentUrl": "https://img1.wsimg.com/isteam/getty/2279182120",
+    "searchQuery": "woman yoga wellness serene nature minimal jewellery",
+    "alternatives": [
+      "https://img1.wsimg.com/isteam/getty/2179438437",
+      "https://img1.wsimg.com/isteam/getty/2219930472"
+    ],
+    "userModified": false,
+    "createdAt": "2026-11-17T06:32:29.988Z",
+    "lastUpdated": "2026-11-17T06:32:29.988Z",
+    "gettyId": "2279182120",
+    "alternativeGettyIds": [
+      "2179438437",
+      "2219930472"
+    ]
+  },
+  "pages/home/gallery-4": {
+    "orientations": "square",
+    "graphicalStyles": "photography",
+    "minimumSize": "large",
+    "mediaType": "image",
+    "currentUrl": "https://img1.wsimg.com/isteam/getty/2068678264",
+    "searchQuery": "gold ring hand close up jewellery elegant",
+    "alternatives": [
+      "https://img1.wsimg.com/isteam/getty/1068903656",
+      "https://img1.wsimg.com/isteam/getty/698217878"
+    ],
+    "userModified": false,
+    "createdAt": "2026-11-17T06:32:29.998Z",
+    "lastUpdated": "2026-11-17T06:32:29.998Z",
+    "gettyId": "2068678264",
+    "alternativeGettyIds": [
+      "1068903656",
+      "698217878"
+    ]
+  },
+  "pages/home/gallery-5": {
+    "orientations": "square",
+    "graphicalStyles": "photography",
+    "minimumSize": "large",
+    "mediaType": "image",
+    "currentUrl": "https://img1.wsimg.com/isteam/getty/681800570",
+    "searchQuery": "diamond necklace woman neck close up luxury",
+    "alternatives": [
+      "https://img1.wsimg.com/isteam/getty/1680262610",
+      "https://img1.wsimg.com/isteam/getty/860614730"
+    ],
+    "userModified": false,
+    "createdAt": "2026-11-17T06:32:30.008Z",
+    "lastUpdated": "2026-11-17T06:32:30.008Z",
+    "gettyId": "681800570",
+    "alternativeGettyIds": [
+      "1680262610",
+      "860614730"
+    ]
+  },
+  "pages/home/product-15": {
+    "orientations": "square",
+    "graphicalStyles": "photography",
+    "minimumSize": "large",
+    "mediaType": "image",
+    "currentUrl": "https://img1.wsimg.com/isteam/getty/2270289912",
+    "searchQuery": "gold diamond bangle Indian jewellery luxury",
+    "alternatives": [
+      "https://img1.wsimg.com/isteam/getty/1631704078",
+      "https://img1.wsimg.com/isteam/getty/2194008461"
+    ],
+    "userModified": false,
+    "createdAt": "2026-11-17T06:32:46.928Z",
+    "lastUpdated": "2026-11-17T06:32:46.928Z",
+    "gettyId": "2270289912",
+    "alternativeGettyIds": [
+      "1631704078",
+      "2194008461"
+    ]
+  },
+  "pages/home/product-16": {
+    "orientations": "square",
+    "graphicalStyles": "photography",
+    "minimumSize": "large",
+    "mediaType": "image",
+    "currentUrl": "https://img1.wsimg.com/isteam/getty/1680262610",
+    "searchQuery": "gold diamond bridal necklace set Indian luxury",
+    "alternatives": [
+      "https://img1.wsimg.com/isteam/getty/2251543934",
+      "https://img1.wsimg.com/isteam/getty/2253221832"
+    ],
+    "userModified": false,
+    "createdAt": "2026-11-17T06:32:47.375Z",
+    "lastUpdated": "2026-11-17T06:32:47.375Z",
+    "gettyId": "1680262610",
+    "alternativeGettyIds": [
+      "2251543934",
+      "2253221832"
+    ]
+  },
+  "pages/home/product-11": {
+    "orientations": "square",
+    "graphicalStyles": "photography",
+    "minimumSize": "large",
+    "mediaType": "image",
+    "currentUrl": "https://img1.wsimg.com/isteam/getty/599694692",
+    "searchQuery": "gold diamond tennis bracelet luxury jewellery",
+    "alternatives": [
+      "https://img1.wsimg.com/isteam/getty/2270289912",
+      "https://img1.wsimg.com/isteam/getty/2251641082"
+    ],
+    "userModified": false,
+    "createdAt": "2026-11-17T06:32:48.077Z",
+    "lastUpdated": "2026-11-17T06:32:48.077Z",
+    "gettyId": "599694692",
+    "alternativeGettyIds": [
+      "2270289912",
+      "2251641082"
+    ]
+  },
+  "pages/home/product-14": {
+    "orientations": "square",
+    "graphicalStyles": "photography",
+    "minimumSize": "large",
+    "mediaType": "image",
+    "currentUrl": "https://img1.wsimg.com/isteam/getty/2176130184",
+    "searchQuery": "gold diamond chain necklace layered luxury jewellery",
+    "alternatives": [
+      "https://img1.wsimg.com/isteam/getty/2253221832",
+      "https://img1.wsimg.com/isteam/getty/1434766291"
+    ],
+    "userModified": false,
+    "createdAt": "2026-11-17T06:32:48.518Z",
+    "lastUpdated": "2026-11-17T06:32:48.518Z",
+    "gettyId": "2176130184",
+    "alternativeGettyIds": [
+      "2253221832",
+      "1434766291"
+    ]
+  },
+  "pages/home/product-10": {
+    "orientations": "square",
+    "graphicalStyles": "photography",
+    "minimumSize": "large",
+    "mediaType": "image",
+    "currentUrl": "https://img1.wsimg.com/isteam/getty/1871758277",
+    "searchQuery": "gold diamond eternity band ring luxury jewellery",
+    "alternatives": [
+      "https://img1.wsimg.com/isteam/getty/1492613299",
+      "https://img1.wsimg.com/isteam/getty/1492613301"
+    ],
+    "userModified": false,
+    "createdAt": "2026-11-17T06:32:48.530Z",
+    "lastUpdated": "2026-11-17T06:32:48.530Z",
+    "gettyId": "1871758277",
+    "alternativeGettyIds": [
+      "1492613299",
+      "1492613301"
+    ]
+  },
+  "pages/home/product-12": {
+    "orientations": "square",
+    "graphicalStyles": "photography",
+    "minimumSize": "large",
+    "mediaType": "image",
+    "currentUrl": "https://img1.wsimg.com/isteam/getty/1012060688",
+    "searchQuery": "gold diamond drop earrings elegant luxury jewellery",
+    "alternatives": [
+      "https://img1.wsimg.com/isteam/getty/2270289905",
+      "https://img1.wsimg.com/isteam/getty/898976722"
+    ],
+    "userModified": false,
+    "createdAt": "2026-11-17T06:32:48.540Z",
+    "lastUpdated": "2026-11-17T06:32:48.540Z",
+    "gettyId": "1012060688",
+    "alternativeGettyIds": [
+      "2270289905",
+      "898976722"
+    ]
+  },
+  "pages/home/product-9": {
+    "orientations": "square",
+    "graphicalStyles": "photography",
+    "minimumSize": "large",
+    "mediaType": "image",
+    "currentUrl": "https://img1.wsimg.com/isteam/getty/1488742215",
+    "searchQuery": "gold diamond jhumka earrings Indian traditional luxury",
+    "alternatives": [
+      "https://img1.wsimg.com/isteam/getty/1488555883",
+      "https://img1.wsimg.com/isteam/getty/1488556020"
+    ],
+    "userModified": false,
+    "createdAt": "2026-11-17T06:32:48.548Z",
+    "lastUpdated": "2026-11-17T06:32:48.548Z",
+    "gettyId": "1488742215",
+    "alternativeGettyIds": [
+      "1488555883",
+      "1488556020"
+    ]
+  },
+  "pages/home/product-13": {
+    "orientations": "square",
+    "graphicalStyles": "photography",
+    "minimumSize": "large",
+    "mediaType": "image",
+    "currentUrl": "https://img1.wsimg.com/isteam/getty/1809915174",
+    "searchQuery": "gold emerald gemstone ring luxury jewellery",
+    "alternatives": [
+      "https://img1.wsimg.com/isteam/getty/2161354881",
+      "https://img1.wsimg.com/isteam/getty/2217894255"
+    ],
+    "userModified": false,
+    "createdAt": "2026-11-17T06:32:50.285Z",
+    "lastUpdated": "2026-11-17T06:32:50.285Z",
+    "gettyId": "1809915174",
+    "alternativeGettyIds": [
+      "2161354881",
+      "2217894255"
+    ]
+  },
+  "logo/primary": {
+    "mediaType": "logo",
+    "currentUrl": "/airo-assets/uploads/logo-primary-7d5dfd9d.png",
+    "searchQuery": "",
+    "alternatives": [
+      "/airo-assets/uploads/logo-primary-dc924db9.png",
+      "https://isteam.wsimg.com/genai-assistant/logoagent/customer/e3040ef1-36a1-4299-af2f-032b1475d287/session/f52d4593-190a-40a8-9119-46f2f273cb61/transparent-532d070f-1422-4ad9-a975-cbc94478812b/logo-logo.png",
+      "https://isteam.wsimg.com/genai-assistant/logoagent/customer/e3040ef1-36a1-4299-af2f-032b1475d287/session/c2d9b1bc-812f-44b9-b915-acb7d48e8cfa/transparent-ba9d739e-47fe-4243-89f8-c97b5001df17/logo-logo.png"
+    ],
+    "productMockupsMap": {
+      "https://isteam.wsimg.com/genai-assistant/logoagent/customer/e3040ef1-36a1-4299-af2f-032b1475d287/session/32410948-8fa6-4a8e-81ec-5d7cab00cc4a/transparent-45889ee3-befd-4e36-b10c-d63bac60dacc/logo-logo.png": [
+        {
+          "type": "mug",
+          "label": "Mug",
+          "url": "https://isteam.wsimg.com/genai-assistant/logoagent/customer/e3040ef1-36a1-4299-af2f-032b1475d287/session/32410948-8fa6-4a8e-81ec-5d7cab00cc4a/mockup-mug-45889ee3-befd-4e36-b10c-d63bac60dacc/logo-logo.png"
+        },
+        {
+          "type": "card",
+          "label": "Business Card",
+          "url": "https://isteam.wsimg.com/genai-assistant/logoagent/customer/e3040ef1-36a1-4299-af2f-032b1475d287/session/32410948-8fa6-4a8e-81ec-5d7cab00cc4a/mockup-card-45889ee3-befd-4e36-b10c-d63bac60dacc/logo-logo.png"
+        },
+        {
+          "type": "tshirt",
+          "label": "T-Shirt",
+          "url": "https://isteam.wsimg.com/genai-assistant/logoagent/customer/e3040ef1-36a1-4299-af2f-032b1475d287/session/32410948-8fa6-4a8e-81ec-5d7cab00cc4a/mockup-tshirt-45889ee3-befd-4e36-b10c-d63bac60dacc/logo-logo.png"
+        },
+        {
+          "type": "box",
+          "label": "Packaging",
+          "url": "https://isteam.wsimg.com/genai-assistant/logoagent/customer/e3040ef1-36a1-4299-af2f-032b1475d287/session/32410948-8fa6-4a8e-81ec-5d7cab00cc4a/mockup-box-45889ee3-befd-4e36-b10c-d63bac60dacc/logo-logo.png"
+        }
+      ]
+    },
+    "userModified": true,
+    "createdAt": "2026-11-22T10:25:59.215Z",
+    "lastUpdated": "2026-11-22T16:14:27.295Z",
+    "lightSurfaceUrl": "/airo-assets/uploads/logo-primary-7d5dfd9d.png",
+    "surfaceMode": "light",
+    "uploadSources": {
+      "/airo-assets/uploads/logo-primary-dc924db9.png": "gq6ezg9bno_1795363785495_file_LIt2ce7Owc.png",
+      "/airo-assets/uploads/logo-primary-7d5dfd9d.png": "gq6ezg9bno_1795364037769_file_9CYE-MKqPf.png"
+    },
+    "uploadContentHash": "15d16294c4f3101f9aab23730d5b9bcab11c0793a9ad36c10b79effe4863de80",
+    "naturalOrientation": "square"
+  },
+  "logo/vertical": {
+    "lightSurfaceUrl": "/airo-assets/uploads/logo-vertical-bde76427.png",
+    "surfaceMode": "light",
+    "currentUrl": "/airo-assets/uploads/logo-vertical-bde76427.png",
+    "userModified": true,
+    "mediaType": "logo",
+    "searchQuery": "",
+    "alternatives": [
+      "/airo-assets/uploads/logo-vertical-54d4dd10.png"
+    ],
+    "uploadSources": {
+      "/airo-assets/uploads/logo-vertical-54d4dd10.png": "gq6ezg9bno_1795363785495_file_LIt2ce7Owc.png",
+      "/airo-assets/uploads/logo-vertical-bde76427.png": "gq6ezg9bno_1795364037769_file_9CYE-MKqPf.png"
+    },
+    "uploadContentHash": "15d16294c4f3101f9aab23730d5b9bcab11c0793a9ad36c10b79effe4863de80",
+    "createdAt": "2026-11-22T16:10:14.262Z",
+    "lastUpdated": "2026-11-22T16:14:27.295Z",
+    "naturalOrientation": "vertical"
+  }
+}

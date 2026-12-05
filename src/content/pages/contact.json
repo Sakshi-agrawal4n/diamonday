@@ -1,0 +1,42 @@
+{
+  "hero": {
+    "eyebrow": "Get in Touch",
+    "title": "We'd Love to Hear from You",
+    "subtitle": "Questions about an order, a custom piece, or just want to know more? Our team is here."
+  },
+  "formTitle": "Send Us a Message",
+  "formSubtitle": "We typically respond within one business day.",
+  "successTitle": "Message Received",
+  "successBody": "Thank you for reaching out. Our team will get back to you within one business day.",
+  "topicOptions": [
+    "General Enquiry",
+    "Order Status",
+    "Custom / Bespoke Jewellery",
+    "Returns & Exchanges",
+    "Product Information",
+    "Wholesale & Partnerships",
+    "Other"
+  ],
+  "details": [
+    {
+      "id": "d1",
+      "label": "Email",
+      "value": "hello@diamonday.in"
+    },
+    {
+      "id": "d2",
+      "label": "WhatsApp",
+      "value": "+91 98765 43210"
+    },
+    {
+      "id": "d3",
+      "label": "Hours",
+      "value": "Mon – Sat, 10 AM – 7 PM IST"
+    },
+    {
+      "id": "d4",
+      "label": "Atelier",
+      "value": "Surat, Gujarat, India"
+    }
+  ]
+}

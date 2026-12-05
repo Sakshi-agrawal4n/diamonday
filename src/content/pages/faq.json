@@ -1,0 +1,127 @@
+{
+  "hero": {
+    "eyebrow": "Help Centre",
+    "title": "Frequently Asked Questions",
+    "subtitle": "Everything you need to know about Diamonday, lab-grown diamonds, and your order."
+  },
+  "categories": [
+    {
+      "id": "cat1",
+      "title": "Lab-Grown Diamonds",
+      "items": [
+        {
+          "id": "q1",
+          "question": "Are lab-grown diamonds real diamonds?",
+          "answer": "Yes — completely. Lab-grown diamonds have the same chemical composition (pure carbon), crystal structure, and physical properties as mined diamonds. The only difference is their origin. They are graded by the same international gemological institutes (IGI, GIA) using the same 4C standards."
+        },
+        {
+          "id": "q2",
+          "question": "How are lab-grown diamonds made?",
+          "answer": "Our diamonds are created using two methods: HPHT (High Pressure High Temperature) and CVD (Chemical Vapour Deposition). Both replicate the natural conditions under which diamonds form, producing stones that are identical to mined diamonds at the atomic level."
+        },
+        {
+          "id": "q3",
+          "question": "Do lab-grown diamonds hold their value?",
+          "answer": "Lab-grown diamonds are priced significantly lower than mined diamonds of equivalent quality, which is precisely the point — you get a larger, better stone for the same budget. Like all jewellery, resale value depends on market conditions, but the intrinsic beauty and durability of the stone are permanent."
+        },
+        {
+          "id": "q4",
+          "question": "Can you tell the difference between a lab-grown and a mined diamond?",
+          "answer": "Not with the naked eye — and not with standard gemological tools either. Only specialised equipment can detect the difference, and even then only by identifying trace growth characteristics. To a jeweller, a customer, or anyone admiring your piece, they are indistinguishable."
+        }
+      ]
+    },
+    {
+      "id": "cat2",
+      "title": "Orders & Shipping",
+      "items": [
+        {
+          "id": "q5",
+          "question": "How long does delivery take?",
+          "answer": "Most orders are dispatched within 3–5 business days and delivered within 7–10 business days across India. Custom and bespoke orders may take 2–4 weeks. You will receive tracking details by email once your order is dispatched."
+        },
+        {
+          "id": "q6",
+          "question": "Is shipping free?",
+          "answer": "Yes — we offer free shipping on all orders above ₹5,000. Orders below that threshold attract a flat shipping fee of ₹199."
+        },
+        {
+          "id": "q7",
+          "question": "Do you ship internationally?",
+          "answer": "Currently we ship within India only. International shipping is on our roadmap — sign up for our newsletter to be notified when it launches."
+        },
+        {
+          "id": "q8",
+          "question": "How is my jewellery packaged?",
+          "answer": "Every Diamonday piece is packed in our signature ivory and gold gift box, wrapped in tissue, and sealed with our wax stamp. It arrives ready to gift — no extra wrapping needed."
+        }
+      ]
+    },
+    {
+      "id": "cat3",
+      "title": "Returns & Exchanges",
+      "items": [
+        {
+          "id": "q9",
+          "question": "What is your return policy?",
+          "answer": "We accept returns within 7 days of delivery for unworn, unaltered pieces in their original packaging. Custom and personalised pieces are not eligible for return unless they arrive damaged or defective."
+        },
+        {
+          "id": "q10",
+          "question": "How do I initiate a return?",
+          "answer": "Email us at hello@diamonday.in with your order number and reason for return. Our team will arrange a pickup and process your refund within 5–7 business days of receiving the piece."
+        },
+        {
+          "id": "q11",
+          "question": "Can I exchange a piece for a different size?",
+          "answer": "Yes — size exchanges are available for rings and bangles within 15 days of delivery, subject to availability. Contact us and we will guide you through the process."
+        }
+      ]
+    },
+    {
+      "id": "cat4",
+      "title": "Payments & Pricing",
+      "items": [
+        {
+          "id": "q12",
+          "question": "What payment methods do you accept?",
+          "answer": "We accept all major payment methods via Razorpay — UPI (GPay, PhonePe, Paytm), credit and debit cards (Visa, Mastercard, Amex), net banking, and popular wallets."
+        },
+        {
+          "id": "q13",
+          "question": "Is my payment secure?",
+          "answer": "Absolutely. All payments are processed by Razorpay, which is PCI DSS Level 1 certified. We never store your card details on our servers."
+        },
+        {
+          "id": "q14",
+          "question": "How is jewellery priced?",
+          "answer": "Our prices are based on the live gold rate (updated daily), the weight of metal used, making charges, and the quality and carat weight of the diamonds or gemstones. This means prices may vary slightly day to day, reflecting the true market value of your piece."
+        },
+        {
+          "id": "q15",
+          "question": "Do you offer EMI?",
+          "answer": "EMI options are available on orders above ₹3,000 through select banks and credit cards via Razorpay. The available EMI options will be shown at checkout based on your card."
+        }
+      ]
+    },
+    {
+      "id": "cat5",
+      "title": "Custom & Bespoke",
+      "items": [
+        {
+          "id": "q16",
+          "question": "Can I order a custom piece?",
+          "answer": "Yes — we love creating bespoke jewellery. Whether it is an engagement ring, a family heirloom reimagined, or a completely original design, our team will work with you from concept to creation. Reach out via our contact page to begin."
+        },
+        {
+          "id": "q17",
+          "question": "How long does a custom order take?",
+          "answer": "Custom orders typically take 3–6 weeks depending on complexity. We will give you a precise timeline after the initial consultation and design approval."
+        }
+      ]
+    }
+  ],
+  "ctaTitle": "Still have questions?",
+  "ctaBody": "Our team is happy to help.",
+  "ctaBtn": "Contact Us"
+}

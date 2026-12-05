@@ -1,0 +1,15 @@
+{
+  "pageTitle": "Your Cart",
+  "emptyTitle": "Your cart is empty",
+  "emptySubtitle": "Discover our collections and find something you love.",
+  "emptyCta": "Continue Shopping",
+  "continueShopping": "← Continue Shopping",
+  "orderSummaryTitle": "Order Summary",
+  "subtotalLabel": "Subtotal",
+  "shippingLabel": "Shipping",
+  "shippingFree": "Free",
+  "gstLabel": "GST (3%)",
+  "totalLabel": "Total",
+  "checkoutCta": "Proceed to Checkout",
+  "secureNote": "Secure checkout · BIS Hallmarked · IGI Certified"
+}

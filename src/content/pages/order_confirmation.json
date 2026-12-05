@@ -1,0 +1,17 @@
+{
+  "title": "Order Confirmed",
+  "subtitle": "Thank you for your purchase",
+  "orderNumberLabel": "Order Number",
+  "whatNextTitle": "What happens next?",
+  "step1": "Order confirmation email sent",
+  "step2": "Our team will verify your payment",
+  "step3": "Your jewellery will be carefully packed",
+  "step4": "Shipped within 5–7 business days",
+  "trackOrderBtn": "Track Order",
+  "continueShopping": "Continue Shopping",
+  "orderSummaryTitle": "Order Summary",
+  "deliveryTitle": "Delivery Address",
+  "paymentTitle": "Payment Details",
+  "paidLabel": "Paid",
+  "paymentIdLabel": "Payment ID"
+}

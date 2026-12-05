@@ -1,0 +1,254 @@
+{
+  "categories": [
+    {
+      "label": "Earrings",
+      "image": "/airo-assets/images/pages/home/category-earrings",
+      "id": "qf1n3yKcuraNR7kc30Rg_"
+    },
+    {
+      "label": "Rings",
+      "image": "/airo-assets/images/pages/home/category-rings",
+      "id": "UVEiPc6cJNLjYiTHstiUS"
+    },
+    {
+      "label": "Necklaces & Pendants",
+      "image": "/airo-assets/images/pages/home/category-necklaces",
+      "id": "KdP0kHIM-rQBPf_sLcA0Z"
+    },
+    {
+      "label": "Bracelets",
+      "image": "/airo-assets/images/pages/home/category-bracelets",
+      "id": "dhTSkpjBowLDCt-JEY4wO"
+    },
+    {
+      "label": "Bangles",
+      "image": "/airo-assets/images/pages/home/category-bangles",
+      "id": "DnsxmWOduzAKUs0LAD1G9"
+    },
+    {
+      "label": "Mangalsutra",
+      "image": "/airo-assets/images/pages/home/category-mangalsutra",
+      "id": "6mTg2BVcaY8z4hq3TjHKN"
+    },
+    {
+      "label": "Bridal Jewellery",
+      "image": "/airo-assets/images/pages/home/category-bridal",
+      "id": "E79gGG0KYi_malnCJMKNd"
+    },
+    {
+      "label": "Gemstone Jewellery",
+      "image": "/airo-assets/images/pages/home/category-gemstone",
+      "id": "0O82VaoAoVFdNtayNYmB5"
+    }
+  ],
+  "newArrivals": [
+    {
+      "name": "Solitaire Diamond Stud Earrings",
+      "price": "₹18,500",
+      "image": "/airo-assets/images/pages/home/product-1",
+      "badge": "New",
+      "category": "Earrings",
+      "id": "tEbCVnm7tvV4vAtn-Epv4"
+    },
+    {
+      "name": "Priya Solitaire Ring 14K",
+      "price": "₹32,000",
+      "image": "/airo-assets/images/pages/home/product-2",
+      "badge": "New",
+      "category": "Rings",
+      "id": "oWd9Gyx6kowHJ_ojMaTlH"
+    },
+    {
+      "name": "Dewdrop Diamond Pendant",
+      "price": "₹14,500",
+      "image": "/airo-assets/images/pages/home/product-3",
+      "badge": "New",
+      "category": "Necklaces",
+      "id": "hbZZtfHsujy3NPcz4DHJv"
+    },
+    {
+      "name": "Celestial Diamond Bracelet",
+      "price": "₹28,000",
+      "image": "/airo-assets/images/pages/home/product-4",
+      "badge": "New",
+      "category": "Bracelets",
+      "id": "rUbPABT0mIFuFzQ1wNN-9"
+    },
+    {
+      "name": "Halo Diamond Hoops 18K",
+      "price": "₹24,500",
+      "image": "/airo-assets/images/pages/home/product-5",
+      "badge": "New",
+      "category": "Earrings",
+      "id": "jnkn_2QGsaqJKPLUoNvyo"
+    },
+    {
+      "name": "Emerald Cocktail Ring",
+      "price": "₹45,000",
+      "image": "/airo-assets/images/pages/home/product-6",
+      "badge": "New",
+      "category": "Rings",
+      "id": "E3d09UeZo_daUNk6Z2C1c"
+    },
+    {
+      "name": "Modern Mangalsutra 18K",
+      "price": "₹38,500",
+      "image": "/airo-assets/images/pages/home/product-7",
+      "badge": "New",
+      "category": "Mangalsutra",
+      "id": "FAw9DT4vn2LoQAcOJvBnd"
+    },
+    {
+      "name": "Diamond Nose Pin 14K",
+      "price": "₹8,500",
+      "image": "/airo-assets/images/pages/home/product-8",
+      "badge": "New",
+      "category": "Nose Pins",
+      "id": "45m0F8e2hef6QKDIV2X2N"
+    }
+  ],
+  "bestSellers": [
+    {
+      "name": "Jhumka Diamond Earrings",
+      "price": "₹22,000",
+      "originalPrice": "₹26,000",
+      "image": "/airo-assets/images/pages/home/product-9",
+      "badge": "Bestseller",
+      "category": "Earrings",
+      "id": "tjQU9IcSpzj56gdC0ZPd-"
+    },
+    {
+      "name": "Eternity Diamond Band",
+      "price": "₹41,000",
+      "originalPrice": "",
+      "image": "/airo-assets/images/pages/home/product-10",
+      "badge": "Bestseller",
+      "category": "Rings",
+      "id": "QpOsD0I7OAvBeoSRyI4Jx"
+    },
+    {
+      "name": "Tennis Diamond Bracelet",
+      "price": "₹65,000",
+      "originalPrice": "",
+      "image": "/airo-assets/images/pages/home/product-11",
+      "badge": "Bestseller",
+      "category": "Bracelets",
+      "id": "1mow4gRKusMq7HKUFuMCY"
+    },
+    {
+      "name": "Cascade Drop Earrings",
+      "price": "₹19,500",
+      "originalPrice": "",
+      "image": "/airo-assets/images/pages/home/product-12",
+      "badge": "Bestseller",
+      "category": "Earrings",
+      "id": "jToqfpimHswsZT6PtbfsS"
+    },
+    {
+      "name": "Emerald Halo Ring 18K",
+      "price": "₹58,000",
+      "originalPrice": "",
+      "image": "/airo-assets/images/pages/home/product-13",
+      "badge": "Bestseller",
+      "category": "Rings",
+      "id": "y4oramKSiKVWXkDmRdp3w"
+    },
+    {
+      "name": "Layered Diamond Necklace",
+      "price": "₹52,000",
+      "originalPrice": "",
+      "image": "/airo-assets/images/pages/home/product-14",
+      "badge": "Bestseller",
+      "category": "Necklaces",
+      "id": "ewrChoV7d2JIkR90bnIAc"
+    },
+    {
+      "name": "Diamond Bangle Set 22K",
+      "price": "₹1,25,000",
+      "originalPrice": "",
+      "image": "/airo-assets/images/pages/home/product-15",
+      "badge": "Bestseller",
+      "category": "Bangles",
+      "id": "9p5MnEk4-EfiWYfTS2d5J"
+    },
+    {
+      "name": "Bridal Diamond Set 18K",
+      "price": "₹2,85,000",
+      "originalPrice": "",
+      "image": "/airo-assets/images/pages/home/product-16",
+      "badge": "Bestseller",
+      "category": "Bridal",
+      "id": "UO-8Dn2KUMD1nvwRNxw4f"
+    }
+  ],
+  "moods": [
+    {
+      "label": "Boardroom",
+      "tagline": "Power, polished.",
+      "image": "/airo-assets/images/pages/home/mood-boardroom",
+      "id": "fKwmW4u6EArf1evAkNfRk"
+    },
+    {
+      "label": "Mama",
+      "tagline": "Love, layered.",
+      "image": "/airo-assets/images/pages/home/mood-mama",
+      "id": "7mbHa21NVdb6kmfGHYeMp"
+    },
+    {
+      "label": "Us",
+      "tagline": "For the two of you.",
+      "image": "/airo-assets/images/pages/home/mood-us",
+      "id": "jveO8tEphVqaSyWBoFUSa"
+    },
+    {
+      "label": "After Dark",
+      "tagline": "Shine after sunset.",
+      "image": "/airo-assets/images/pages/home/mood-afterdark",
+      "id": "UEBIafJFVPGGKvDAlquC6"
+    },
+    {
+      "label": "Girl Gang",
+      "tagline": "Celebrate together.",
+      "image": "/airo-assets/images/pages/home/mood-girlgang",
+      "id": "vG47J51JnqcOCbbuXcneh"
+    },
+    {
+      "label": "Flow",
+      "tagline": "Move freely, shine always.",
+      "image": "/airo-assets/images/pages/home/mood-flow",
+      "id": "sIAazj-cVVM2NxMvg2Qe_"
+    },
+    {
+      "label": "Me Time",
+      "tagline": "Just you, adorned.",
+      "image": "/airo-assets/images/pages/home/mood-metime",
+      "id": "Y-4fhPNg_ON2ZhF2C689Z"
+    }
+  ],
+  "galleryImages": [
+    {
+      "src": "/airo-assets/images/pages/home/gallery-1",
+      "id": "UmDYy5iAu5V0vDK_GN3ao"
+    },
+    {
+      "src": "/airo-assets/images/pages/home/gallery-2",
+      "id": "i7yFoNCPNWVJ295GTVIWL"
+    },
+    {
+      "src": "/airo-assets/images/pages/home/gallery-3",
+      "id": "7davAC9KSR3Qb9ZKjrhbc"
+    },
+    {
+      "src": "/airo-assets/images/pages/home/gallery-4",
+      "id": "7nNO5GrM5K3s1lJProWkM"
+    },
+    {
+      "src": "/airo-assets/images/pages/home/gallery-5",
+      "id": "wciFrZKVr-OEAYyy397sG"
+    },
+    {
+      "src": "/airo-assets/images/pages/home/gallery-6",
+      "id": "_-pkIkoQ-J81pJzZxjVKK"
+    }
+  ]
+}

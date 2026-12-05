@@ -1,0 +1,48 @@
+{
+  "breadcrumbHome": "Home",
+  "notFoundTitle": "Product not found",
+  "notFoundCta": "Back to Shop",
+  "youMayAlsoLike": "You May Also Like",
+  "addToCart": "Add to Cart",
+  "trustBadges": [
+    {
+      "id": "tb1",
+      "label": "Free Shipping",
+      "sub": "On orders ₹5,000+"
+    },
+    {
+      "id": "tb2",
+      "label": "15-Day Returns",
+      "sub": "Hassle-free"
+    },
+    {
+      "id": "tb3",
+      "label": "BIS Hallmarked",
+      "sub": "IGI Certified"
+    }
+  ],
+  "accordions": [
+    {
+      "id": "acc1",
+      "title": "Product Details",
+      "body": "All Diamonday pieces are crafted with IGI-certified lab-grown diamonds and BIS hallmarked gold. Each piece is made-to-order and ships within 7–10 business days."
+    },
+    {
+      "id": "acc2",
+      "title": "Shipping & Returns",
+      "body": "Free shipping on orders above ₹5,000. Standard delivery in 7–10 business days. Express delivery available at checkout. 15-day hassle-free returns on unworn pieces."
+    },
+    {
+      "id": "acc3",
+      "title": "Care Instructions",
+      "body": "Store in the provided jewellery pouch. Avoid contact with perfumes, lotions, and chemicals. Clean gently with a soft cloth. Professional cleaning recommended every 6 months."
+    },
+    {
+      "id": "acc4",
+      "title": "Certification",
+      "body": "Every diamond is IGI (International Gemological Institute) certified. All gold is BIS hallmarked. Certificates are included with every purchase."
+    }
+  ],
+  "shippingNote": "Taxes & shipping calculated at checkout",
+  "certNote": "Secure checkout · BIS Hallmarked · IGI Certified"
+}

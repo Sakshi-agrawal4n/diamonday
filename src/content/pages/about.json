@@ -1,0 +1,57 @@
+{
+  "hero": {
+    "eyebrow": "Our Story",
+    "title": "Born from a Love of Light",
+    "subtitle": "Diamonday was founded on a simple belief — that every woman deserves to wear diamonds, not just dream of them."
+  },
+  "mission": {
+    "title": "The Diamonday Promise",
+    "body": [
+      {
+        "id": "m1",
+        "text": "We started Diamonday because we were tired of choosing between beauty and conscience. Mined diamonds carry a hidden cost — to the earth, to communities, and to your wallet."
+      },
+      {
+        "id": "m2",
+        "text": "Lab-grown diamonds are chemically, physically, and optically identical to mined diamonds. The only difference? They are created in a controlled environment, with a fraction of the environmental impact and at a price that makes everyday luxury genuinely possible."
+      },
+      {
+        "id": "m3",
+        "text": "Every piece in our collection is crafted in India, by artisans who have shaped gold for generations. We pair their craft with the finest lab-grown diamonds and gemstones to create jewellery that is as meaningful as it is beautiful."
+      }
+    ]
+  },
+  "pillars": [
+    {
+      "id": "p1",
+      "title": "Real Diamonds",
+      "body": "Every stone is certified lab-grown — identical to mined diamonds in every measurable way."
+    },
+    {
+      "id": "p2",
+      "title": "Hallmarked Gold",
+      "body": "All our gold is BIS hallmarked — 22K, 18K, or 14K — with purity you can verify."
+    },
+    {
+      "id": "p3",
+      "title": "Ethical & Sustainable",
+      "body": "No mining, no conflict. Our diamonds are grown with renewable energy wherever possible."
+    },
+    {
+      "id": "p4",
+      "title": "Crafted in India",
+      "body": "Designed and handcrafted by master karigars in India's finest jewellery ateliers."
+    },
+    {
+      "id": "p5",
+      "title": "Transparent Pricing",
+      "body": "Our pricing is tied to live gold rates. You always know exactly what you are paying for."
+    }
+  ],
+  "pillarsTitle": "Why Diamonday",
+  "teamTitle": "The People Behind the Pieces",
+  "teamBody": "Diamonday is built by a small team of jewellery lovers, gemologists, and technologists who believe that luxury should be honest. We are based in Mumbai, with our atelier in Surat — India's diamond capital.",
+  "ctaTitle": "Ready to find your piece?",
+  "ctaBody": "Explore our full collection of lab-grown diamond jewellery.",
+  "ctaBtn": "Shop the Collection"
+}

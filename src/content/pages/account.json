@@ -1,0 +1,23 @@
+{
+  "pageEyebrow": "My Account",
+  "profileTab": "Profile",
+  "ordersTab": "Orders",
+  "addressesTab": "Addresses",
+  "wishlistTab": "Wishlist",
+  "signOutLabel": "Sign Out",
+  "profileHeading": "Profile",
+  "ordersHeading": "Order History",
+  "addressesHeading": "Saved Addresses",
+  "wishlistHeading": "Wishlist",
+  "ordersEmpty": "No orders yet",
+  "ordersEmptySub": "Your order history will appear here.",
+  "addressesEmpty": "No saved addresses",
+  "addressesEmptySub": "Add an address to speed up checkout.",
+  "wishlistEmpty": "Your wishlist is empty",
+  "wishlistEmptySub": "Save pieces you love and find them here.",
+  "addAddressLabel": "Add New",
+  "saveAddressLabel": "Save Address",
+  "cancelLabel": "Cancel",
+  "defaultBadge": "Default",
+  "removeLabel": "Remove"
+}

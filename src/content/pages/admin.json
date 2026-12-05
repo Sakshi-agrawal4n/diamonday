@@ -1,0 +1,8 @@
+{
+  "brandLabel": "Diamonday",
+  "panelTitle": "Admin",
+  "accessDeniedTitle": "Access Denied",
+  "accessDeniedSub": "Admin access required.",
+  "pricingFormulaLabel": "Pricing Formula",
+  "pricingFormulaText": "Product Price = (Metal Weight × Gold Rate) × (1 + Making% + Wastage%) + (Diamond Carat × Diamond Rate) + (Gemstone Carat × Gemstone Rate). Final Price = Product Price × (1 + GST%)"
+}

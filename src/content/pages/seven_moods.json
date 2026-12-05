@@ -1,0 +1,53 @@
+{
+  "MOODS": [
+    {
+      "slug": "boardroom",
+      "label": "Boardroom",
+      "tagline": "Power, refined",
+      "description": "Minimal, architectural pieces for the woman who commands the room.",
+      "id": "PfTQcfhwBPKLXA-fBZgmh"
+    },
+    {
+      "slug": "mama",
+      "label": "Mama",
+      "tagline": "Love, worn",
+      "description": "Soft, meaningful jewellery that carries the warmth of motherhood.",
+      "id": "3O-3vUdFQ75WCdkK_TN7o"
+    },
+    {
+      "slug": "us",
+      "label": "Us",
+      "tagline": "Together, always",
+      "description": "Romantic pieces for the moments that matter most.",
+      "id": "LzS7HsAZLvNaU7zaYsMyi"
+    },
+    {
+      "slug": "after-dark",
+      "label": "After Dark",
+      "tagline": "Glamour, unleashed",
+      "description": "Statement pieces for evenings that deserve to be remembered.",
+      "id": "9RPbFfHZi53TKpPfvGlAg"
+    },
+    {
+      "slug": "girl-gang",
+      "label": "Girl Gang",
+      "tagline": "Joy, amplified",
+      "description": "Bold, playful jewellery for celebrating with your people.",
+      "id": "qxZp_MCej47WzxO9Go592"
+    },
+    {
+      "slug": "flow",
+      "label": "Flow",
+      "tagline": "Ease, embodied",
+      "description": "Effortless, wearable pieces for your most grounded self.",
+      "id": "cXhl9FGOohAqPYKFcCgpS"
+    },
+    {
+      "slug": "me-time",
+      "label": "Me Time",
+      "tagline": "Self, celebrated",
+      "description": "Quiet luxury for the moments you give entirely to yourself.",
+      "id": "h4QIPFDTXnVQFQ90xxkdX"
+    }
+  ]
+}
