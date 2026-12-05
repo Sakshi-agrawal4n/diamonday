@@ -3,6 +3,7 @@ import { Helmet } from '@dr.pogodin/react-helmet';
 import { Link, useNavigate } from 'react-router';
 import { Check, ChevronRight, Lock, Tag, X, Truck, ShieldCheck, RotateCcw, AlertCircle } from 'lucide-react';
 import { useCartStore } from '@/lib/cart-store';
+import { useCartQuote, cartItemsForServer, type CartQuote } from '@/lib/cart-quote';
 import { formatPrice } from '@/lib/catalog-types';
 import { useSession } from '@/lib/auth/auth-client';
 import { checkout } from 'virtual:content';
@@ -12,9 +13,7 @@ interface Address {
   city: string; state: string; pincode: string; country: string;
 }
 
-interface CouponResult {
-  id: number; code: string; type: string; value: string; discount: number;
-}
+type CouponResult = NonNullable<CartQuote['coupon']>;
 
 declare global {
   interface Window {
@@ -31,8 +30,6 @@ interface RazorpayOptions {
   modal?: { ondismiss?: () => void };
 }
 
-const FREE_SHIPPING_THRESHOLD = 5000;
-const GST_RATE = 0.03;
 
 /** Read the brand gold hex from the CSS variable at runtime — never hardcode it. */
 function getBrandGoldHex(): string {
@@ -51,13 +48,6 @@ function getBrandGoldHex(): string {
   return `#${f(0)}${f(8)}${f(4)}`;
 }
 
-function calcTotals(subtotal: number, discount: number) {
-  const afterDiscount = Math.max(0, subtotal - discount);
-  const shipping = afterDiscount >= FREE_SHIPPING_THRESHOLD ? 0 : 199;
-  const gst = Math.round(afterDiscount * GST_RATE);
-  const total = afterDiscount + shipping + gst;
-  return { afterDiscount, shipping, gst, total };
-}
 
 function StepIndicator({ current, steps }: { current: number; steps: string[] }) {
   return (
@@ -120,17 +110,17 @@ function Field({ label, value, onChange, placeholder, required, type = 'text', h
 }
 
 function OrderSummaryPanel({
-  subtotal, discount, coupon, couponCode, setCouponCode, onApplyCoupon, onRemoveCoupon,
+  subtotal, discount, coupon, shipping, gst, total, couponCode, setCouponCode, onApplyCoupon, onRemoveCoupon,
   couponLoading, couponError, guestEmail, setGuestEmail, isLoggedIn, notes, setNotes,
 }: {
   subtotal: number; discount: number; coupon: CouponResult | null;
+  shipping: number; gst: number; total: number;
   couponCode: string; setCouponCode: (v: string) => void;
   onApplyCoupon: () => void; onRemoveCoupon: () => void;
   couponLoading: boolean; couponError: string;
   guestEmail: string; setGuestEmail: (v: string) => void;
   isLoggedIn: boolean; notes: string; setNotes: (v: string) => void;
 }) {
-  const { shipping, gst, total } = calcTotals(subtotal, discount);
   const { items } = useCartStore();
 
   return (
@@ -254,7 +244,8 @@ export default function CheckoutPage() {
     fullName: '', phone: '', line1: '', line2: '', city: '', state: '', pincode: '', country: 'India',
   });
   const [couponCode, setCouponCode] = useState('');
-  const [coupon, setCoupon] = useState<CouponResult | null>(null);
+  // Code the customer applied; the server quote decides the discount
+  const [appliedCode, setAppliedCode] = useState<string | null>(null);
   const [couponLoading, setCouponLoading] = useState(false);
   const [couponError, setCouponError] = useState('');
   const [guestEmail, setGuestEmail] = useState('');
@@ -262,9 +253,14 @@ export default function CheckoutPage() {
   const [paymentLoading, setPaymentLoading] = useState(false);
   const [paymentError, setPaymentError] = useState('');
 
-  const subtotal = cartTotal();
-  const discount = coupon?.discount ?? 0;
-  const { shipping, gst, total } = calcTotals(subtotal, discount);
+  // All amounts come from the server — the same quote the payment is created from
+  const { quote, error: quoteError, loading: quoteLoading } = useCartQuote(appliedCode);
+  const coupon = quote?.coupon ?? null;
+  const subtotal = quote?.subtotal ?? cartTotal();
+  const discount = quote?.discount ?? 0;
+  const shipping = quote?.shipping ?? 0;
+  const gst = quote?.gstIncluded ?? 0;
+  const total = quote?.total ?? subtotal;
 
   useEffect(() => {
     if (user) setAddress((a) => ({ ...a, fullName: user.name ?? '' }));
@@ -283,18 +279,19 @@ export default function CheckoutPage() {
     if (!couponCode) return;
     setCouponLoading(true); setCouponError('');
     try {
-      const res = await fetch('/api/checkout/coupon', {
+      // Validate against the real cart before applying
+      const res = await fetch('/api/checkout/quote', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ code: couponCode, subtotal }),
+        body: JSON.stringify({ items: cartItemsForServer(items), couponCode }),
       });
       const data = await res.json();
       if (!res.ok) { setCouponError(data.error); return; }
-      setCoupon(data.coupon); setCouponCode('');
+      setAppliedCode(couponCode); setCouponCode('');
     } catch { setCouponError('Failed to apply coupon'); }
     finally { setCouponLoading(false); }
   }
 
-  function removeCoupon() { setCoupon(null); setCouponCode(''); setCouponError(''); }
+  function removeCoupon() { setAppliedCode(null); setCouponCode(''); setCouponError(''); }
 
   function validateAddress(): boolean {
     const required: (keyof Address)[] = ['fullName', 'phone', 'line1', 'city', 'state', 'pincode'];
@@ -304,27 +301,24 @@ export default function CheckoutPage() {
   async function handlePayment() {
     if (!validateAddress()) { setPaymentError('Please fill all required address fields'); return; }
     if (!user && !guestEmail) { setPaymentError('Please enter your email for order updates'); return; }
+    if (!quote) { setPaymentError(quoteError || 'Still calculating your total, please wait a moment.'); return; }
     setPaymentLoading(true); setPaymentError('');
     try {
       const rzpRes = await fetch('/api/checkout/razorpay', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ amount: total * 100, receipt: `rcpt_${Date.now()}` }),
+        credentials: 'include',
+        // Only what was ordered — the server prices it and creates the order
+        body: JSON.stringify({
+          items: cartItemsForServer(items),
+          couponCode: appliedCode,
+          shippingAddress: address,
+          guestEmail: user ? undefined : guestEmail,
+          notes: notes || undefined,
+        }),
       });
       const rzpData = await rzpRes.json();
       if (!rzpRes.ok) { setPaymentError(rzpData.error ?? 'Could not initiate payment'); setPaymentLoading(false); return; }
 
-      const orderData = {
-        items: items.map((i) => ({
-          productSlug: i.productSlug, productName: i.productName, image: i.image,
-          basePrice: i.basePrice, goldPurity: i.goldPurity, goldColour: i.goldColour,
-          size: i.size, quantity: i.quantity,
-        })),
-        shippingAddress: address,
-        subtotal, shippingAmount: shipping, gstAmount: gst, totalAmount: total,
-        couponId: coupon?.id, couponCode: coupon?.code, discountAmount: discount,
-        notes: notes || undefined,
-        guestEmail: user ? undefined : guestEmail,
-      };
 
       const options: RazorpayOptions = {
         key: rzpData.keyId, amount: rzpData.amount, currency: rzpData.currency,
@@ -338,7 +332,7 @@ export default function CheckoutPage() {
           try {
             const verifyRes = await fetch('/api/checkout/verify', {
               method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'include',
-              body: JSON.stringify({ ...response, orderData }),
+              body: JSON.stringify(response),
             });
             const verifyData = await verifyRes.json();
             if (!verifyRes.ok) { setPaymentError(verifyData.error ?? 'Payment verification failed'); setPaymentLoading(false); return; }
@@ -465,10 +459,10 @@ export default function CheckoutPage() {
                   <p className="text-sm font-light mb-1" style={{ fontFamily: 'var(--font-heading)', color: 'var(--plum)' }}>Powered by Razorpay</p>
                   <p className="text-[11px] opacity-50" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>UPI · Cards · Net Banking · Wallets — all accepted</p>
                 </div>
-                {paymentError && (
+                {(paymentError || quoteError) && (
                   <div className="border p-4 mb-5 flex items-start gap-3" style={{ borderColor: 'hsl(var(--destructive) / 0.3)', background: 'hsl(var(--destructive) / 0.05)' }}>
                     <AlertCircle size={16} className="flex-shrink-0 mt-0.5" style={{ color: 'hsl(var(--destructive))' }} />
-                    <p className="text-xs" style={{ fontFamily: 'var(--font-sans)', color: 'hsl(var(--destructive))' }}>{paymentError}</p>
+                    <p className="text-xs" style={{ fontFamily: 'var(--font-sans)', color: 'hsl(var(--destructive))' }}>{paymentError || quoteError}</p>
                   </div>
                 )}
                 <div className="flex gap-3">
@@ -476,7 +470,7 @@ export default function CheckoutPage() {
                     style={{ borderColor: 'var(--gold-border-30)', color: 'var(--plum)', fontFamily: 'var(--font-sans)', background: 'transparent' }}>
                     {checkout.backBtn}
                   </button>
-                  <button onClick={handlePayment} disabled={paymentLoading}
+                  <button onClick={handlePayment} disabled={paymentLoading || !quote || quoteLoading}
                     className="flex-[2] py-4 text-[12px] tracking-widest uppercase flex items-center justify-center gap-2 disabled:opacity-60 transition-opacity"
                     style={{ background: 'var(--gold)', color: 'var(--plum)', fontFamily: 'var(--font-sans)' }}>
                     <Lock size={13} />
@@ -489,6 +483,7 @@ export default function CheckoutPage() {
 
           <OrderSummaryPanel
             subtotal={subtotal} discount={discount} coupon={coupon}
+            shipping={shipping} gst={gst} total={total}
             couponCode={couponCode} setCouponCode={setCouponCode}
             onApplyCoupon={applyCoupon} onRemoveCoupon={removeCoupon}
             couponLoading={couponLoading} couponError={couponError}

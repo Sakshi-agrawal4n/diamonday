@@ -1,5 +1,7 @@
 import { home } from 'virtual:content';
-import { useState } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
+import ProductCard from '@/components/catalog/ProductCard';
+import type { Product } from '@/lib/catalog-types';
 import { Link } from 'react-router';
 import { Helmet } from '@dr.pogodin/react-helmet';
 import { motion } from 'motion/react';
@@ -9,8 +11,6 @@ import {
   Sparkles,
   BadgeIndianRupee,
   Star,
-  Heart,
-  ShoppingBag,
   Instagram,
   ArrowRight,
 } from 'lucide-react';
@@ -78,25 +78,35 @@ function SectionHeading({
   );
 }
 
-// ── Inline wishlist button (stateful, per product) ─────────────────────────
-function WishlistButton() {
-  const [wishlisted, setWishlisted] = useState(false);
+// ── Home product rows: real catalog products (same data as /new-arrivals and /best-sellers) ──
+function HomeProductGrid({ collection }: { collection: 'new-arrivals' | 'best-sellers' }) {
+  const [items, setItems] = useState<Product[] | null>(null);
+  useEffect(() => {
+    let cancelled = false;
+    const sort = collection === 'new-arrivals' ? 'newest' : 'popularity';
+    fetch(`/api/products?category=${collection}&sort=${sort}&limit=8`)
+      .then((r) => (r.ok ? r.json() : { products: [] }))
+      .then((d: { products: Product[] }) => { if (!cancelled) setItems(d.products ?? []); })
+      .catch(() => { if (!cancelled) setItems([]); });
+    return () => { cancelled = true; };
+  }, [collection]);
+
   return (
-    <button
-      aria-label={wishlisted ? 'Remove from wishlist' : 'Add to wishlist'}
-      onClick={() => {
-        setWishlisted(!wishlisted);
-        toast(wishlisted ? 'Removed from wishlist' : 'Added to wishlist');
-      }}
-      className="absolute top-3 right-3 w-8 h-8 flex items-center justify-center rounded-full transition-all duration-200 opacity-0 group-hover:opacity-100"
-      style={{ background: 'var(--ivory)' }}
-    >
-      <Heart
-        size={14}
-        fill={wishlisted ? 'var(--gold)' : 'none'}
-        style={{ color: wishlisted ? 'var(--gold)' : 'var(--plum)' }}
-      />
-    </button>
+    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 md:gap-8">
+      {items === null
+        ? Array.from({ length: 4 }, (_, i) => (
+            <div key={i} className="flex flex-col gap-3" aria-hidden>
+              <div className="aspect-square animate-pulse" style={{ background: 'var(--pearl)' }} />
+              <div className="h-3 w-2/3 animate-pulse" style={{ background: 'var(--pearl)' }} />
+              <div className="h-3 w-1/3 animate-pulse" style={{ background: 'var(--pearl)' }} />
+            </div>
+          ))
+        : items.map((product, i) => (
+            <FadeIn key={product.id} delay={i * 0.06}>
+              <ProductCard product={product} />
+            </FadeIn>
+          ))}
+    </div>
   );
 }
 
@@ -134,11 +144,22 @@ export default function HomePage() {
   const [email, setEmail] = useState('');
   const [subscribed, setSubscribed] = useState(false);
 
-  function handleSubscribe(e: React.FormEvent) {
+  async function handleSubscribe(e: FormEvent) {
     e.preventDefault();
     if (!email) return;
-    setSubscribed(true);
-    toast.success("You're on the list! Welcome to Diamonday.");
+    try {
+      const res = await fetch('/api/newsletter', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) { toast.error(data.error ?? 'Could not subscribe. Please try again.'); return; }
+      setSubscribed(true);
+      toast.success("You're on the list! Welcome to Diamonday.");
+    } catch {
+      toast.error('Could not subscribe. Please try again.');
+    }
   }
 
   return (
@@ -260,36 +281,7 @@ export default function HomePage() {
                 </Link>
               </div>
             </FadeIn>
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 md:gap-8">
-              {(home.newArrivals as Array<typeof home.newArrivals[0] & { originalPrice?: string }>).map((product, i) => (
-                <FadeIn key={product.id} delay={i * 0.06}>
-                  <motion.div whileHover={{ y: -4 }} transition={{ duration: 0.25 }} className="group relative flex flex-col">
-                    <div className="relative overflow-hidden aspect-square mb-4" style={{ background: 'var(--pearl)' }}>
-                      <img src={product.image} alt={product.name} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" width={400} height={400} />
-                      {product.badge && (
-                        <span className="absolute top-3 left-3 px-2.5 py-1 text-[11px] tracking-widest uppercase" style={{ background: 'var(--plum)', color: 'var(--gold-light)', fontFamily: 'var(--font-sans)' }}>{product.badge}</span>
-                      )}
-                      <WishlistButton />
-                      <div className="absolute bottom-0 left-0 right-0 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
-                        <button onClick={() => toast('Added to cart')} className="w-full py-3 text-xs tracking-widest uppercase flex items-center justify-center gap-2" style={{ background: 'var(--plum)', color: 'var(--gold-light)', fontFamily: 'var(--font-sans)' }}>
-                          <ShoppingBag size={13} /> Add to Cart
-                        </button>
-                      </div>
-                    </div>
-                    <div className="flex flex-col gap-1 px-1">
-                      <p className="text-[11px] tracking-widest uppercase opacity-60" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>{product.category}</p>
-                      <h3 className="text-base leading-snug" style={{ fontFamily: 'var(--font-heading)', color: 'var(--plum)' }}>{product.name}</h3>
-                      <div className="flex items-center gap-2 mt-1">
-                        <span className="text-sm font-medium" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>{product.price}</span>
-                        {product.originalPrice ? (
-                          <span className="text-xs line-through opacity-50" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>{product.originalPrice}</span>
-                        ) : null}
-                      </div>
-                    </div>
-                  </motion.div>
-                </FadeIn>
-              ))}
-            </div>
+            <HomeProductGrid collection="new-arrivals" />
             <div className="mt-10 flex justify-center md:hidden">
               <Link to="/new-arrivals" className="px-8 py-3 text-xs tracking-widest uppercase border" style={{ borderColor: 'var(--gold)', color: 'var(--gold)', fontFamily: 'var(--font-sans)' }}>
                 View All New Arrivals
@@ -312,36 +304,7 @@ export default function HomePage() {
                 </Link>
               </div>
             </FadeIn>
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 md:gap-8">
-              {home.bestSellers.map((product, i) => (
-                <FadeIn key={product.id} delay={i * 0.06}>
-                  <motion.div whileHover={{ y: -4 }} transition={{ duration: 0.25 }} className="group relative flex flex-col">
-                    <div className="relative overflow-hidden aspect-square mb-4" style={{ background: 'var(--ivory)' }}>
-                      <img src={product.image} alt={product.name} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" width={400} height={400} />
-                      {product.badge && (
-                        <span className="absolute top-3 left-3 px-2.5 py-1 text-[11px] tracking-widest uppercase" style={{ background: 'var(--plum)', color: 'var(--gold-light)', fontFamily: 'var(--font-sans)' }}>{product.badge}</span>
-                      )}
-                      <WishlistButton />
-                      <div className="absolute bottom-0 left-0 right-0 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
-                        <button onClick={() => toast('Added to cart')} className="w-full py-3 text-xs tracking-widest uppercase flex items-center justify-center gap-2" style={{ background: 'var(--plum)', color: 'var(--gold-light)', fontFamily: 'var(--font-sans)' }}>
-                          <ShoppingBag size={13} /> Add to Cart
-                        </button>
-                      </div>
-                    </div>
-                    <div className="flex flex-col gap-1 px-1">
-                      <p className="text-[11px] tracking-widest uppercase opacity-60" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>{product.category}</p>
-                      <h3 className="text-base leading-snug" style={{ fontFamily: 'var(--font-heading)', color: 'var(--plum)' }}>{product.name}</h3>
-                      <div className="flex items-center gap-2 mt-1">
-                        <span className="text-sm font-medium" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>{product.price}</span>
-                        {product.originalPrice && (
-                          <span className="text-xs line-through opacity-50" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>{product.originalPrice}</span>
-                        )}
-                      </div>
-                    </div>
-                  </motion.div>
-                </FadeIn>
-              ))}
-            </div>
+            <HomeProductGrid collection="best-sellers" />
           </div>
         </section>
 

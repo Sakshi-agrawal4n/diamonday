@@ -11,10 +11,12 @@ interface OrderDetail {
   paymentStatus: string;
   items: Array<{ productSlug: string; productName: string; image: string; basePrice: number; goldPurity: string; goldColour: string; size?: string; quantity: number }>;
   subtotal: string;
+  discountAmount?: string | null;
   shippingAmount: string;
   gstAmount: string;
   totalAmount: string;
-  shippingAddress: { fullName: string; phone: string; line1: string; line2?: string; city: string; state: string; pincode: string; country: string };
+  // Full address only for the signed-in owner; others get city/state only
+  shippingAddress: { fullName?: string; phone?: string; line1?: string; line2?: string; city: string; state: string; pincode?: string; country?: string } | null;
   createdAt: string;
 }
 
@@ -112,8 +114,9 @@ export default function OrderConfirmationPage() {
               <div className="mt-5 pt-4 border-t space-y-2" style={{ borderColor: 'var(--gold-border-15)' }}>
                 {[
                   { label: 'Subtotal', value: formatPrice(parseFloat(order.subtotal)) },
+                  ...(parseFloat(order.discountAmount ?? '0') > 0 ? [{ label: 'Discount', value: `−${formatPrice(parseFloat(order.discountAmount ?? '0'))}` }] : []),
                   { label: 'Shipping', value: parseFloat(order.shippingAmount) === 0 ? 'Free' : formatPrice(parseFloat(order.shippingAmount)) },
-                  { label: 'GST (3%)', value: formatPrice(parseFloat(order.gstAmount)) },
+                  { label: 'GST (included)', value: formatPrice(parseFloat(order.gstAmount)) },
                 ].map(({ label, value }) => (
                   <div key={label} className="flex justify-between text-xs opacity-70" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>
                     <span>{label}</span><span>{value}</span>
@@ -130,12 +133,16 @@ export default function OrderConfirmationPage() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
               <div className="border p-5" style={{ borderColor: 'var(--gold-border-20)', background: 'var(--pearl)' }}>
                 <p className="text-[10px] tracking-widest uppercase opacity-60 mb-3" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>{order_confirmation.deliveryTitle}</p>
-                <p className="text-sm font-medium" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>{order.shippingAddress.fullName}</p>
-                <p className="text-xs opacity-70 mt-1 leading-relaxed" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>
-                  {order.shippingAddress.line1}{order.shippingAddress.line2 ? `, ${order.shippingAddress.line2}` : ''}<br />
-                  {order.shippingAddress.city}, {order.shippingAddress.state} — {order.shippingAddress.pincode}<br />
-                  {order.shippingAddress.phone}
-                </p>
+                {order.shippingAddress?.fullName && (
+                  <p className="text-sm font-medium" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>{order.shippingAddress.fullName}</p>
+                )}
+                {order.shippingAddress && (
+                  <p className="text-xs opacity-70 mt-1 leading-relaxed" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>
+                    {order.shippingAddress.line1 && (<>{order.shippingAddress.line1}{order.shippingAddress.line2 ? `, ${order.shippingAddress.line2}` : ''}<br /></>)}
+                    {order.shippingAddress.city}, {order.shippingAddress.state}{order.shippingAddress.pincode ? ` — ${order.shippingAddress.pincode}` : ''}
+                    {order.shippingAddress.phone && (<><br />{order.shippingAddress.phone}</>)}
+                  </p>
+                )}
               </div>
               <div className="border p-5" style={{ borderColor: 'var(--gold-border-20)', background: 'var(--pearl)' }}>
                 <p className="text-[10px] tracking-widest uppercase opacity-60 mb-3" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>{order_confirmation.paymentTitle}</p>

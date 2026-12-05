@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Helmet } from '@dr.pogodin/react-helmet';
-import { Link, Navigate } from 'react-router';
+import { Link, Navigate, useSearchParams } from 'react-router';
 import { User, MapPin, ShoppingBag, Heart, LogOut, Plus, Trash2, Package } from 'lucide-react';
 import { useSession, signOut } from '@/lib/auth/auth-client';
 import { formatPrice } from '@/lib/catalog-types';
@@ -142,7 +142,11 @@ function AddressForm({ onSave, onCancel }: { onSave: () => void; onCancel: () =>
 // ── Main Account Page ─────────────────────────────────────────────────────────
 export default function AccountPage() {
   const { user, isPending } = useSession();
-  const [tab, setTab] = useState<Tab>('profile');
+  const [searchParams] = useSearchParams();
+  const [tab, setTab] = useState<Tab>(() => {
+    const t = searchParams.get('tab');
+    return t === 'orders' || t === 'addresses' || t === 'wishlist' ? t : 'profile';
+  });
   const [addresses, setAddresses] = useState<Address[]>([]);
   const [orders, setOrders] = useState<Order[]>([]);
   const [wishlistProducts, setWishlistProducts] = useState<Product[]>([]);
@@ -175,7 +179,11 @@ export default function AccountPage() {
     );
   }
 
-  if (!user) return <Navigate to="/login?redirect=/account" replace />;
+  if (!user) {
+    const qs = searchParams.toString();
+    const back = encodeURIComponent(`/account${qs ? `?${qs}` : ''}`);
+    return <Navigate to={`/login?from=${back}`} replace />;
+  }
 
   const tabs: { id: Tab; label: string; icon: React.ReactNode }[] = [
     { id: 'profile', label: 'Profile', icon: <User size={15} /> },

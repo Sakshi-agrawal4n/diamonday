@@ -1,10 +1,10 @@
 import { useState } from 'react';
 import { ChevronDown, ChevronUp, X } from 'lucide-react';
-import type { CatalogFilters } from '@/lib/catalog-types';
+import type { CatalogFilters as Filters } from '@/lib/catalog-types';
 
 interface CatalogFiltersProps {
-  filters: CatalogFilters;
-  onFiltersChange: (filters: CatalogFilters) => void;
+  filters: Filters;
+  onFiltersChange: (filters: Filters) => void;
   onClose?: () => void;
 }
 

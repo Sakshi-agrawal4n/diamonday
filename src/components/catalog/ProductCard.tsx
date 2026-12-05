@@ -1,10 +1,13 @@
-import { Link } from 'react-router';
+import type { MouseEvent } from 'react';
+import { Link, useNavigate } from 'react-router';
 import { ShoppingBag, Heart } from 'lucide-react';
 import { toast } from 'sonner';
 import { motion } from 'motion/react';
 import type { Product } from '@/lib/catalog-types';
 import { formatPrice } from '@/lib/catalog-types';
 import { useLivePrice } from '@/lib/use-live-price';
+import { useCartStore } from '@/lib/cart-store';
+import { useWishlist } from '@/lib/wishlist-store';
 
 interface ProductCardProps {
   product: Product;
@@ -21,6 +24,33 @@ export default function ProductCard({ product }: ProductCardProps) {
   });
   const shownPrice = displayPrice ?? Number(product.basePrice);
   const shownOriginal = liveOriginal ?? (product.originalPrice ? Number(product.originalPrice) : null);
+  const navigate = useNavigate();
+  const addItem = useCartStore((s) => s.addItem);
+  const { isWishlisted, toggle } = useWishlist();
+  const wishlisted = isWishlisted(product.slug);
+  const needsSize = (product.availableSizes?.length ?? 0) > 0;
+
+  function handleAddToCart(e: MouseEvent) {
+    e.preventDefault();
+    if (needsSize) {
+      // Rings, bangles etc. need a size, which is picked on the product page
+      toast('Choose your size to add this to your cart');
+      navigate(`/product/${product.slug}`);
+      return;
+    }
+    // Same item shape and defaults as the product page's Add to Cart
+    addItem({
+      productSlug: product.slug,
+      productName: product.name,
+      image,
+      basePrice: shownPrice, // the live price shown on this card
+      goldPurity: product.goldPurity ?? '18K',
+      goldColour: product.goldColour ?? 'Yellow',
+      quantity: 1,
+      categorySlug: product.categorySlug,
+    });
+    toast.success('Added to cart');
+  }
 
   return (
     <motion.div
@@ -57,20 +87,18 @@ export default function ProductCard({ product }: ProductCardProps) {
           <button
             onClick={(e) => {
               e.preventDefault();
-              toast('Added to wishlist');
+              void toggle(product.slug);
             }}
-            className="absolute top-3 right-3 w-8 h-8 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200 bg-white/90"
-            aria-label="Add to wishlist"
+            className={`absolute top-3 right-3 w-8 h-8 flex items-center justify-center transition-opacity duration-200 bg-white/90 ${wishlisted ? 'opacity-100' : 'opacity-0 group-hover:opacity-100 focus-visible:opacity-100'}`}
+            aria-label={wishlisted ? 'Remove from wishlist' : 'Add to wishlist'}
+            aria-pressed={wishlisted}
           >
-            <Heart size={14} style={{ color: 'var(--plum)' }} />
+            <Heart size={14} fill={wishlisted ? 'currentColor' : 'none'} style={{ color: 'var(--plum)' }} />
           </button>
           {/* Add to cart overlay */}
           <div className="absolute bottom-0 left-0 right-0 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
             <button
-              onClick={(e) => {
-                e.preventDefault();
-                toast('Added to cart');
-              }}
+              onClick={handleAddToCart}
               className="w-full py-3 text-xs tracking-widest uppercase flex items-center justify-center gap-2"
               style={{
                 background: 'var(--plum)',
@@ -78,7 +106,7 @@ export default function ProductCard({ product }: ProductCardProps) {
                 fontFamily: 'var(--font-sans)',
               }}
             >
-              <ShoppingBag size={13} /> Add to Cart
+              <ShoppingBag size={13} /> {needsSize ? 'Select Size' : 'Add to Cart'}
             </button>
           </div>
         </div>

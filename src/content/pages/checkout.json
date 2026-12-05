@@ -26,7 +26,7 @@
   "orderSummaryTitle": "Order Summary",
   "subtotalLabel": "Subtotal",
   "shippingLabel": "Shipping",
-  "gstLabel": "GST (3%)",
+  "gstLabel": "GST (included)",
   "discountLabel": "Coupon Discount",
   "totalLabel": "Total",
   "freeShippingBadge": "FREE",

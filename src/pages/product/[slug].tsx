@@ -5,6 +5,7 @@ import { ChevronRight, Heart, ShoppingBag, ChevronDown, ChevronUp } from 'lucide
 import { motion, AnimatePresence } from 'motion/react';
 import { toast } from 'sonner';
 import { useCartStore } from '@/lib/cart-store';
+import { useWishlist } from '@/lib/wishlist-store';
 import type { Product } from '@/lib/catalog-types';
 import { formatPrice } from '@/lib/catalog-types';
 import { useLivePrice } from '@/lib/use-live-price';
@@ -59,8 +60,9 @@ export default function ProductDetailPage() {
   const [selectedPurity, setSelectedPurity] = useState('');
   const [selectedColour, setSelectedColour] = useState('');
   const [selectedSize, setSelectedSize] = useState('');
-  const [wishlisted, setWishlisted] = useState(false);
+  const { isWishlisted, toggle: toggleWishlist } = useWishlist();
   const { addItem } = useCartStore();
+  const wishlisted = product ? isWishlisted(product.slug) : false;
   const { displayPrice, originalPrice: liveOriginal, isLive, breakdown, goldRateUsed } = useLivePrice({
     metalWeight: product?.metalWeight ? Number(product.metalWeight) : null,
     goldPurity: selectedPurity || product?.goldPurity,
@@ -100,7 +102,7 @@ export default function ProductDetailPage() {
       productSlug: product.slug,
       productName: product.name,
       image: product.images?.[0] ?? '',
-      basePrice: parseFloat(product.basePrice),
+      basePrice: displayPrice ?? parseFloat(product.basePrice), // live price shown for the selected purity
       goldPurity: selectedPurity,
       goldColour: selectedColour,
       size: selectedSize || undefined,
@@ -421,14 +423,15 @@ export default function ProductDetailPage() {
                 <ShoppingBag size={14} /> {product_detail.addToCart}
               </button>
               <button
-                onClick={() => { setWishlisted(!wishlisted); toast(wishlisted ? 'Removed from wishlist' : 'Added to wishlist'); }}
+                onClick={() => { if (product) void toggleWishlist(product.slug); }}
                 className="w-14 border flex items-center justify-center transition-colors"
                 style={{
                   borderColor: wishlisted ? 'var(--plum)' : 'var(--gold-border-30)',
                   background: wishlisted ? 'var(--plum)' : 'transparent',
                   color: wishlisted ? 'var(--gold-light)' : 'var(--plum)',
                 }}
-                aria-label="Add to wishlist"
+                aria-label={wishlisted ? 'Remove from wishlist' : 'Add to wishlist'}
+                aria-pressed={wishlisted}
               >
                 <Heart size={16} fill={wishlisted ? 'currentColor' : 'none'} />
               </button>

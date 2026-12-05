@@ -2,16 +2,20 @@ import { Link } from 'react-router';
 import { Helmet } from '@dr.pogodin/react-helmet';
 import { Minus, Plus, ShoppingBag, ArrowRight } from 'lucide-react';
 import { useCartStore } from '@/lib/cart-store';
+import { useCartQuote } from '@/lib/cart-quote';
 import { formatPrice } from '@/lib/catalog-types';
 import { cart } from 'virtual:content';
 
 export default function CartPage() {
-  const { items, removeItem, updateQty, total, formattedTotal } = useCartStore();
+  const { items, removeItem, updateQty, total } = useCartStore();
+  // Server-priced totals: identical to what checkout charges (prices include GST)
+  const { quote, error: quoteError } = useCartQuote(null);
 
-  const subtotal = total();
-  const shipping = subtotal >= 5000 ? 0 : 299;
-  const gst = Math.round(subtotal * 0.03);
-  const grandTotal = subtotal + shipping + gst;
+  const subtotal = quote?.subtotal ?? total();
+  const shipping = quote?.shipping ?? 0;
+  const gst = quote?.gstIncluded ?? 0;
+  const grandTotal = quote?.total ?? subtotal;
+  const freeShippingThreshold = 5000;
 
   return (
     <>
@@ -162,7 +166,7 @@ export default function CartPage() {
                 <div className="flex flex-col gap-3 mb-5">
                   <div className="flex justify-between text-sm" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>
                     <span className="opacity-70">{cart.subtotalLabel}</span>
-                    <span>{formattedTotal()}</span>
+                    <span>{formatPrice(subtotal)}</span>
                   </div>
                   <div className="flex justify-between text-sm" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>
                     <span className="opacity-70">{cart.shippingLabel}</span>
@@ -186,7 +190,13 @@ export default function CartPage() {
                     className="text-[11px] opacity-60 mb-4 text-center"
                     style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}
                   >
-                    Add {formatPrice(5000 - subtotal)} more for free shipping
+                    Add {formatPrice(freeShippingThreshold - subtotal)} more for free shipping
+                  </p>
+                )}
+
+                {quoteError && (
+                  <p className="text-[11px] mb-4 text-center" style={{ fontFamily: 'var(--font-sans)', color: 'hsl(var(--destructive))' }}>
+                    {quoteError}
                   </p>
                 )}
 
