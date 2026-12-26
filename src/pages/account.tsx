@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Helmet } from '@dr.pogodin/react-helmet';
-import { Link, Navigate } from 'react-router';
+import { Link, Navigate, useSearchParams } from 'react-router';
 import { User, MapPin, ShoppingBag, Heart, LogOut, Plus, Trash2, Package } from 'lucide-react';
 import { useSession, signOut } from '@/lib/auth/auth-client';
 import { formatPrice } from '@/lib/catalog-types';
@@ -79,37 +79,37 @@ function AddressForm({ onSave, onCancel }: { onSave: () => void; onCancel: () =>
       {error && <p className="text-xs text-red-600 mb-3">{error}</p>}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mb-3">
         <div>
-          <label className="block text-[10px] tracking-widest uppercase mb-1 opacity-60" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>Label</label>
+          <label className="block text-[11px] tracking-widest uppercase mb-1 opacity-60" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>Label</label>
           <select className={inputCls} style={{ borderColor: 'var(--gold-border-30)', background: 'transparent', fontFamily: 'var(--font-sans)', color: 'var(--plum)' }} value={form.label} onChange={(e) => set('label', e.target.value)}>
             {['Home', 'Work', 'Other'].map((l) => <option key={l}>{l}</option>)}
           </select>
         </div>
         <div>
-          <label className="block text-[10px] tracking-widest uppercase mb-1 opacity-60" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>Full Name *</label>
+          <label className="block text-[11px] tracking-widest uppercase mb-1 opacity-60" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>Full Name *</label>
           <input required className={inputCls} style={{ borderColor: 'var(--gold-border-30)', background: 'transparent', fontFamily: 'var(--font-sans)', color: 'var(--plum)' }} value={form.fullName} onChange={(e) => set('fullName', e.target.value)} placeholder="As on ID" />
         </div>
         <div>
-          <label className="block text-[10px] tracking-widest uppercase mb-1 opacity-60" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>Phone *</label>
+          <label className="block text-[11px] tracking-widest uppercase mb-1 opacity-60" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>Phone *</label>
           <input required className={inputCls} style={{ borderColor: 'var(--gold-border-30)', background: 'transparent', fontFamily: 'var(--font-sans)', color: 'var(--plum)' }} value={form.phone} onChange={(e) => set('phone', e.target.value)} placeholder="+91 98765 43210" />
         </div>
         <div>
-          <label className="block text-[10px] tracking-widest uppercase mb-1 opacity-60" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>Pincode *</label>
+          <label className="block text-[11px] tracking-widest uppercase mb-1 opacity-60" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>Pincode *</label>
           <input required className={inputCls} style={{ borderColor: 'var(--gold-border-30)', background: 'transparent', fontFamily: 'var(--font-sans)', color: 'var(--plum)' }} value={form.pincode} onChange={(e) => set('pincode', e.target.value)} placeholder="400001" />
         </div>
         <div className="md:col-span-2">
-          <label className="block text-[10px] tracking-widest uppercase mb-1 opacity-60" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>Address Line 1 *</label>
+          <label className="block text-[11px] tracking-widest uppercase mb-1 opacity-60" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>Address Line 1 *</label>
           <input required className={inputCls} style={{ borderColor: 'var(--gold-border-30)', background: 'transparent', fontFamily: 'var(--font-sans)', color: 'var(--plum)' }} value={form.line1} onChange={(e) => set('line1', e.target.value)} placeholder="Flat / House No., Street" />
         </div>
         <div className="md:col-span-2">
-          <label className="block text-[10px] tracking-widest uppercase mb-1 opacity-60" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>Address Line 2</label>
+          <label className="block text-[11px] tracking-widest uppercase mb-1 opacity-60" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>Address Line 2</label>
           <input className={inputCls} style={{ borderColor: 'var(--gold-border-30)', background: 'transparent', fontFamily: 'var(--font-sans)', color: 'var(--plum)' }} value={form.line2} onChange={(e) => set('line2', e.target.value)} placeholder="Landmark, Area (optional)" />
         </div>
         <div>
-          <label className="block text-[10px] tracking-widest uppercase mb-1 opacity-60" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>City *</label>
+          <label className="block text-[11px] tracking-widest uppercase mb-1 opacity-60" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>City *</label>
           <input required className={inputCls} style={{ borderColor: 'var(--gold-border-30)', background: 'transparent', fontFamily: 'var(--font-sans)', color: 'var(--plum)' }} value={form.city} onChange={(e) => set('city', e.target.value)} placeholder="Mumbai" />
         </div>
         <div>
-          <label className="block text-[10px] tracking-widest uppercase mb-1 opacity-60" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>State *</label>
+          <label className="block text-[11px] tracking-widest uppercase mb-1 opacity-60" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>State *</label>
           <input required className={inputCls} style={{ borderColor: 'var(--gold-border-30)', background: 'transparent', fontFamily: 'var(--font-sans)', color: 'var(--plum)' }} value={form.state} onChange={(e) => set('state', e.target.value)} placeholder="Maharashtra" />
         </div>
       </div>
@@ -142,7 +142,11 @@ function AddressForm({ onSave, onCancel }: { onSave: () => void; onCancel: () =>
 // ── Main Account Page ─────────────────────────────────────────────────────────
 export default function AccountPage() {
   const { user, isPending } = useSession();
-  const [tab, setTab] = useState<Tab>('profile');
+  const [searchParams] = useSearchParams();
+  const [tab, setTab] = useState<Tab>(() => {
+    const t = searchParams.get('tab');
+    return t === 'orders' || t === 'addresses' || t === 'wishlist' ? t : 'profile';
+  });
   const [addresses, setAddresses] = useState<Address[]>([]);
   const [orders, setOrders] = useState<Order[]>([]);
   const [wishlistProducts, setWishlistProducts] = useState<Product[]>([]);
@@ -175,7 +179,11 @@ export default function AccountPage() {
     );
   }
 
-  if (!user) return <Navigate to="/login?redirect=/account" replace />;
+  if (!user) {
+    const qs = searchParams.toString();
+    const back = encodeURIComponent(`/account${qs ? `?${qs}` : ''}`);
+    return <Navigate to={`/login?from=${back}`} replace />;
+  }
 
   const tabs: { id: Tab; label: string; icon: React.ReactNode }[] = [
     { id: 'profile', label: 'Profile', icon: <User size={15} /> },
@@ -195,7 +203,7 @@ export default function AccountPage() {
       <main style={{ background: 'var(--ivory)' }}>
         {/* Page header */}
         <div className="py-10 text-center border-b" style={{ borderColor: 'var(--gold-border-20)' }}>
-          <p className="text-[10px] tracking-widest uppercase opacity-60 mb-2" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>
+          <p className="text-[11px] tracking-widest uppercase opacity-60 mb-2" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>
             My Account
           </p>
           <h1 className="text-4xl font-light" style={{ fontFamily: 'var(--font-heading)', color: 'var(--plum)' }}>
@@ -249,7 +257,7 @@ export default function AccountPage() {
                       { label: 'Account Type', value: (user as { isAdmin?: boolean }).isAdmin ? 'Administrator' : 'Customer' },
                     ].map((f) => (
                       <div key={f.label}>
-                        <p className="text-[10px] tracking-widest uppercase opacity-60 mb-1" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>{f.label}</p>
+                        <p className="text-[11px] tracking-widest uppercase opacity-60 mb-1" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>{f.label}</p>
                         <p className="text-sm" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>{f.value}</p>
                       </div>
                     ))}
@@ -264,7 +272,7 @@ export default function AccountPage() {
                   ].map((s) => (
                     <div key={s.label} className="border p-5 text-center" style={{ borderColor: 'var(--gold-border-20)', background: 'var(--pearl)' }}>
                       <p className="text-3xl font-light mb-1" style={{ fontFamily: 'var(--font-heading)', color: 'var(--plum)' }}>{s.value}</p>
-                      <p className="text-[10px] tracking-widest uppercase opacity-60" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>{s.label}</p>
+                      <p className="text-[11px] tracking-widest uppercase opacity-60" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>{s.label}</p>
                     </div>
                   ))}
                 </div>
@@ -284,13 +292,13 @@ export default function AccountPage() {
                         <div className="flex items-start justify-between mb-3">
                           <div>
                             <p className="text-xs font-medium" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>#{order.orderNumber}</p>
-                            <p className="text-[10px] opacity-60 mt-0.5" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>
+                            <p className="text-[11px] opacity-60 mt-0.5" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>
                               {order.createdAt ? new Date(order.createdAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : ''}
                             </p>
                           </div>
                           <div className="flex items-center gap-3">
                             <span
-                              className="px-2.5 py-1 text-[10px] tracking-widest uppercase"
+                              className="px-2.5 py-1 text-[11px] tracking-widest uppercase"
                               style={{ background: STATUS_COLOURS[order.status ?? 'pending'] + '20', color: STATUS_COLOURS[order.status ?? 'pending'], fontFamily: 'var(--font-sans)' }}
                             >
                               {order.status}
@@ -356,11 +364,11 @@ export default function AccountPage() {
                     {addresses.map((addr) => (
                       <div key={addr.id} className="border p-5 relative" style={{ borderColor: addr.isDefault ? 'var(--gold)' : 'var(--gold-border-20)', background: 'var(--pearl)' }}>
                         {addr.isDefault && (
-                          <span className="absolute top-3 right-3 text-[9px] tracking-widest uppercase px-2 py-0.5" style={{ background: 'var(--gold)', color: 'white', fontFamily: 'var(--font-sans)' }}>
+                          <span className="absolute top-3 right-3 text-[10px] tracking-widest uppercase px-2 py-0.5" style={{ background: 'var(--gold)', color: 'white', fontFamily: 'var(--font-sans)' }}>
                             Default
                           </span>
                         )}
-                        <p className="text-[10px] tracking-widest uppercase opacity-60 mb-2" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>{addr.label}</p>
+                        <p className="text-[11px] tracking-widest uppercase opacity-60 mb-2" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>{addr.label}</p>
                         <p className="text-sm font-medium mb-1" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>{addr.fullName}</p>
                         <p className="text-xs opacity-70 leading-relaxed" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>
                           {addr.line1}{addr.line2 ? ', ' + addr.line2 : ''}<br />
@@ -369,7 +377,7 @@ export default function AccountPage() {
                         </p>
                         <button
                           onClick={() => deleteAddress(addr.id)}
-                          className="mt-3 flex items-center gap-1 text-[10px] tracking-widest uppercase opacity-40 hover:opacity-80 transition-opacity"
+                          className="mt-3 flex items-center gap-1 text-[11px] tracking-widest uppercase opacity-40 hover:opacity-80 transition-opacity"
                           style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}
                         >
                           <Trash2 size={11} /> Remove

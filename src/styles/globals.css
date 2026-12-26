@@ -94,6 +94,7 @@
 
   body {
     @apply bg-background text-foreground font-sans;
+    font-size: calc(1rem + 1px);
   
     font-family: var(--font-sans);
   }
@@ -108,7 +109,7 @@
    blog posts match the rest of the customer's site. */
 @layer components {
   .page-title {
-    font-size: clamp(1.875rem, 2vw + 1rem, 2.25rem);
+    font-size: clamp(calc(1.875rem + 1px), calc(2vw + 1rem + 1px), calc(2.25rem + 1px));
     font-weight: 700;
     line-height: 1.15;
     letter-spacing: normal;
@@ -117,13 +118,13 @@
 
   .rich-text {
     color: hsl(var(--muted-foreground));
-    font-size: 1rem;
+    font-size: calc(1rem + 1px);
     line-height: 1.75;
   }
   /* Defensive: a stray body H1 renders one step below .page-title and is
      visually distinct from the real page title above it. */
   .rich-text h1 {
-    font-size: clamp(1.5rem, 1.5vw + 1rem, 1.875rem);
+    font-size: clamp(calc(1.5rem + 1px), calc(1.5vw + 1rem + 1px), calc(1.875rem + 1px));
     font-weight: 700;
     line-height: 1.3;
     color: hsl(var(--foreground));
@@ -131,7 +132,7 @@
     margin-bottom: 1rem;
   }
   .rich-text h2 {
-    font-size: clamp(1.5rem, 1.5vw + 1rem, 1.875rem);
+    font-size: clamp(calc(1.5rem + 1px), calc(1.5vw + 1rem + 1px), calc(1.875rem + 1px));
     font-weight: 700;
     line-height: 1.3;
     color: hsl(var(--foreground));
@@ -139,14 +140,14 @@
     margin-bottom: 1rem;
   }
   .rich-text h3 {
-    font-size: clamp(1.25rem, 1vw + 0.9rem, 1.5rem);
+    font-size: clamp(calc(1.25rem + 1px), calc(1vw + 0.9rem + 1px), calc(1.5rem + 1px));
     font-weight: 700;
     color: hsl(var(--foreground));
     margin-top: 2rem;
     margin-bottom: 0.75rem;
   }
   .rich-text h4 {
-    font-size: 1.125rem;
+    font-size: calc(1.125rem + 1px);
     font-weight: 600;
     color: hsl(var(--foreground));
     margin-top: 1.5rem;

@@ -6,11 +6,6 @@ import { sendApiError } from '@/server/api-errors';
 import { getSessionUser } from '@/server/session';
 import { isLegacyOrderNumber } from '@/server/services/checkout.service';
 
-function maskPhone(phone: string): string {
-  const digits = phone.replace(/\D/g, '');
-  return digits.length > 4 ? `${'•'.repeat(digits.length - 4)}${digits.slice(-4)}` : phone;
-}
-
 export default async function handler(req: Request<{ orderNumber: string }>, res: Response): Promise<void> {
   try {
     const orderNumber = String(req.params.orderNumber ?? '').toUpperCase();
@@ -40,8 +35,11 @@ export default async function handler(req: Request<{ orderNumber: string }>, res
       shippingAmount: order.shippingAmount,
       gstAmount: order.gstAmount,
       totalAmount: order.totalAmount,
-      // Only the owner (or an admin) sees the full phone number.
-      shippingAddress: address && !isOwner && !isAdmin ? { ...address, phone: maskPhone(address.phone) } : address,
+      // Anyone with the order number can open this page, so only the owner (or an
+      // admin) sees the name, street, pincode and phone; others get city/state.
+      shippingAddress: address && !isOwner && !isAdmin
+        ? { city: address.city, state: address.state, country: address.country }
+        : address,
       createdAt: order.createdAt,
     });
   } catch (err) {

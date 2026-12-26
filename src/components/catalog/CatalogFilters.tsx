@@ -118,7 +118,7 @@ export default function CatalogFilters({ filters, onFiltersChange, onClose }: Ca
           </span>
           {activeCount > 0 && (
             <span
-              className="w-5 h-5 rounded-full text-[10px] flex items-center justify-center"
+              className="w-5 h-5 rounded-full text-[11px] flex items-center justify-center"
               style={{ background: 'var(--plum)', color: 'var(--gold-light)', fontFamily: 'var(--font-sans)' }}
             >
               {activeCount}
@@ -129,7 +129,7 @@ export default function CatalogFilters({ filters, onFiltersChange, onClose }: Ca
           {activeCount > 0 && (
             <button
               onClick={clearAll}
-              className="text-[10px] tracking-widest uppercase underline opacity-60 hover:opacity-100 transition-opacity"
+              className="text-[11px] tracking-widest uppercase underline opacity-60 hover:opacity-100 transition-opacity"
               style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}
             >
               Clear All

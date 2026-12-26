@@ -143,6 +143,14 @@ export const addresses = mysqlTable('addresses', {
   createdAt: timestamp('created_at').defaultNow(),
 });
 
+// ─── Newsletter ───────────────────────────────────────────────────────────────
+
+export const newsletterSubscribers = mysqlTable('newsletter_subscribers', {
+  id: int('id').primaryKey().autoincrement(),
+  email: varchar('email', { length: 255 }).notNull().unique(),
+  createdAt: timestamp('created_at').defaultNow(),
+});
+
 // ─── Wishlist ─────────────────────────────────────────────────────────────────
 
 export const wishlist = mysqlTable('wishlist', {

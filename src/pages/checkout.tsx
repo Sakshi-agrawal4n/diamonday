@@ -82,7 +82,7 @@ function StepIndicator({ current, steps }: { current: number; steps: string[] })
               {i < current ? <Check size={14} /> : <span style={{ fontFamily: 'var(--font-sans)' }}>{i + 1}</span>}
             </div>
             <span
-              className="text-[9px] tracking-widest uppercase mt-1.5 hidden sm:block"
+              className="text-[10px] tracking-widest uppercase mt-1.5 hidden sm:block"
               style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)', opacity: i === current ? 1 : 0.45 }}
             >
               {label}
@@ -99,7 +99,7 @@ function StepIndicator({ current, steps }: { current: number; steps: string[] })
 
 function FieldLabel({ children, required }: { children: React.ReactNode; required?: boolean }) {
   return (
-    <label className="block text-[9px] tracking-widest uppercase mb-1.5 opacity-60" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>
+    <label className="block text-[10px] tracking-widest uppercase mb-1.5 opacity-60" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>
       {children}{required && <span className="ml-0.5 opacity-70">*</span>}
     </label>
   );
@@ -145,14 +145,14 @@ function OrderSummaryPanel({
   return (
     <div className="space-y-5">
       <div className="border p-5" style={{ borderColor: 'var(--gold-border-20)', background: 'var(--pearl)' }}>
-        <p className="text-[10px] tracking-widest uppercase mb-4 opacity-60" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>{checkout.orderSummaryTitle}</p>
+        <p className="text-[11px] tracking-widest uppercase mb-4 opacity-60" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>{checkout.orderSummaryTitle}</p>
         <div className="space-y-3">
           {items.map((item, index) => (
             <div key={item.id} className="flex gap-3 items-start">
               <img src={item.image} alt={item.productName} className="w-14 h-14 object-cover flex-shrink-0" width={56} height={56} loading="lazy" />
               <div className="flex-1 min-w-0">
                 <p className="text-xs font-medium leading-snug truncate" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>{item.productName}</p>
-                <p className="text-[10px] opacity-50 mt-0.5" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>
+                <p className="text-[11px] opacity-50 mt-0.5" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>
                   {item.goldPurity} · {item.goldColour}{item.size ? ` · Size ${item.size}` : ''} · Qty {item.quantity}
                 </p>
               </div>
@@ -168,7 +168,7 @@ function OrderSummaryPanel({
             <div className="flex items-center gap-2">
               <Tag size={13} style={{ color: 'var(--gold)' }} />
               <span className="text-xs font-medium" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>{coupon.code}</span>
-              <span className="text-[10px] opacity-60" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>−{formatPrice(coupon.discount)}</span>
+              <span className="text-[11px] opacity-60" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>−{formatPrice(coupon.discount)}</span>
             </div>
             <button onClick={onRemoveCoupon} className="opacity-50 hover:opacity-100 transition-opacity">
               <X size={14} style={{ color: 'var(--plum)' }} />
@@ -186,13 +186,13 @@ function OrderSummaryPanel({
               />
               <button
                 onClick={onApplyCoupon} disabled={couponLoading || !couponCode}
-                className="px-4 py-2 text-[10px] tracking-widest uppercase disabled:opacity-40 transition-opacity"
+                className="px-4 py-2 text-[11px] tracking-widest uppercase disabled:opacity-40 transition-opacity"
                 style={{ background: 'var(--plum)', color: 'var(--gold-light)', fontFamily: 'var(--font-sans)' }}
               >
                 {couponLoading ? '…' : checkout.couponApply}
               </button>
             </div>
-            {couponError && <p className="text-[10px] mt-1.5" style={{ color: 'hsl(var(--destructive))', fontFamily: 'var(--font-sans)' }}>{couponError}</p>}
+            {couponError && <p className="text-[11px] mt-1.5" style={{ color: 'hsl(var(--destructive))', fontFamily: 'var(--font-sans)' }}>{couponError}</p>}
           </div>
         )}
       </div>
@@ -213,7 +213,7 @@ function OrderSummaryPanel({
           <span className="text-sm font-medium" style={{ fontFamily: 'var(--font-heading)', color: 'var(--plum)' }}>{quoteLoading && !quote ? '…' : formatPrice(total)}</span>
         </div>
         {quoteError && (
-          <p className="text-[10px] pt-1" style={{ color: 'hsl(var(--destructive))', fontFamily: 'var(--font-sans)' }}>{quoteError}</p>
+          <p className="text-[11px] pt-1" style={{ color: 'hsl(var(--destructive))', fontFamily: 'var(--font-sans)' }}>{quoteError}</p>
         )}
       </div>
 
@@ -247,8 +247,8 @@ function OrderSummaryPanel({
         ].map(({ icon, label, sub }) => (
           <div key={label} className="text-center p-3 border" style={{ borderColor: 'var(--gold-border-15)', background: 'var(--pearl)' }}>
             <div className="flex justify-center mb-1.5 opacity-60" style={{ color: 'var(--gold)' }}>{icon}</div>
-            <p className="text-[8px] tracking-widest uppercase leading-tight" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>{label}</p>
-            <p className="text-[8px] opacity-50 mt-0.5 leading-tight" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>{sub}</p>
+            <p className="text-[9px] tracking-widest uppercase leading-tight" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>{label}</p>
+            <p className="text-[9px] opacity-50 mt-0.5 leading-tight" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>{sub}</p>
           </div>
         ))}
       </div>
@@ -410,7 +410,7 @@ export default function CheckoutPage() {
         <main className="min-h-[60vh] flex flex-col items-center justify-center px-4 py-20">
           <p className="text-2xl font-light mb-3" style={{ fontFamily: 'var(--font-heading)', color: 'var(--plum)' }}>{checkout.emptyCart}</p>
           <p className="text-sm opacity-60 mb-8" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>{checkout.emptyCartSub}</p>
-          <Link to="/shop" className="px-8 py-3 text-[10px] tracking-widest uppercase" style={{ background: 'var(--plum)', color: 'var(--gold-light)', fontFamily: 'var(--font-sans)' }}>
+          <Link to="/shop" className="px-8 py-3 text-[11px] tracking-widest uppercase" style={{ background: 'var(--plum)', color: 'var(--gold-light)', fontFamily: 'var(--font-sans)' }}>
             {checkout.shopNow}
           </Link>
         </main>
@@ -447,7 +447,7 @@ export default function CheckoutPage() {
                 </div>
                 <button
                   onClick={() => { if (validateAddress()) { setStep(1); setPaymentError(''); } else { setPaymentError('Please fill all required fields'); } }}
-                  className="mt-8 w-full py-4 text-[11px] tracking-widest uppercase flex items-center justify-center gap-2"
+                  className="mt-8 w-full py-4 text-[12px] tracking-widest uppercase flex items-center justify-center gap-2"
                   style={{ background: 'var(--plum)', color: 'var(--gold-light)', fontFamily: 'var(--font-sans)' }}
                 >
                   {checkout.continueBtn} <ChevronRight size={14} />
@@ -465,8 +465,8 @@ export default function CheckoutPage() {
                 <h2 className="text-xl font-light mb-6" style={{ fontFamily: 'var(--font-heading)', color: 'var(--plum)' }}>{checkout.reviewTitle}</h2>
                 <div className="border p-5 mb-6" style={{ borderColor: 'var(--gold-border-20)', background: 'var(--pearl)' }}>
                   <div className="flex justify-between items-start mb-3">
-                    <p className="text-[9px] tracking-widest uppercase opacity-60" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>Delivery Address</p>
-                    <button onClick={() => setStep(0)} className="text-[9px] tracking-widest uppercase opacity-60 hover:opacity-100" style={{ fontFamily: 'var(--font-sans)', color: 'var(--gold)' }}>Edit</button>
+                    <p className="text-[10px] tracking-widest uppercase opacity-60" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>Delivery Address</p>
+                    <button onClick={() => setStep(0)} className="text-[10px] tracking-widest uppercase opacity-60 hover:opacity-100" style={{ fontFamily: 'var(--font-sans)', color: 'var(--gold)' }}>Edit</button>
                   </div>
                   <p className="text-sm font-medium" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>{address.fullName}</p>
                   <p className="text-xs opacity-70 mt-0.5 leading-relaxed" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>
@@ -476,13 +476,13 @@ export default function CheckoutPage() {
                   </p>
                 </div>
                 <div className="border p-5 mb-6 space-y-4" style={{ borderColor: 'var(--gold-border-20)', background: 'var(--pearl)' }}>
-                  <p className="text-[9px] tracking-widest uppercase opacity-60" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>Items ({items.length})</p>
+                  <p className="text-[10px] tracking-widest uppercase opacity-60" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>Items ({items.length})</p>
                   {items.map((item, index) => (
                     <div key={item.id} className="flex gap-4 items-start">
                       <img src={item.image} alt={item.productName} className="w-16 h-16 object-cover flex-shrink-0" width={64} height={64} loading="lazy" />
                       <div className="flex-1">
                         <p className="text-sm font-medium" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>{item.productName}</p>
-                        <p className="text-[10px] opacity-50 mt-0.5" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>
+                        <p className="text-[11px] opacity-50 mt-0.5" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>
                           {item.goldPurity} · {item.goldColour}{item.size ? ` · Size ${item.size}` : ''} · Qty {item.quantity}
                         </p>
                         <p className="text-xs mt-1" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>{formatPrice((quote && quote.lines.length === items.length ? quote.lines[index].lineTotal : undefined) ?? item.basePrice * item.quantity)}</p>
@@ -491,11 +491,11 @@ export default function CheckoutPage() {
                   ))}
                 </div>
                 <div className="flex gap-3">
-                  <button onClick={() => setStep(0)} className="flex-1 py-4 text-[11px] tracking-widest uppercase border"
+                  <button onClick={() => setStep(0)} className="flex-1 py-4 text-[12px] tracking-widest uppercase border"
                     style={{ borderColor: 'var(--gold-border-30)', color: 'var(--plum)', fontFamily: 'var(--font-sans)', background: 'transparent' }}>
                     {checkout.backBtn}
                   </button>
-                  <button onClick={() => setStep(2)} className="flex-[2] py-4 text-[11px] tracking-widest uppercase flex items-center justify-center gap-2"
+                  <button onClick={() => setStep(2)} className="flex-[2] py-4 text-[12px] tracking-widest uppercase flex items-center justify-center gap-2"
                     style={{ background: 'var(--plum)', color: 'var(--gold-light)', fontFamily: 'var(--font-sans)' }}>
                     {checkout.continueBtn} <ChevronRight size={14} />
                   </button>
@@ -509,7 +509,7 @@ export default function CheckoutPage() {
                 <div className="border p-6 mb-6 text-center" style={{ borderColor: 'var(--gold-border-20)', background: 'var(--pearl)' }}>
                   <Lock size={24} className="mx-auto mb-3 opacity-60" style={{ color: 'var(--gold)' }} />
                   <p className="text-sm font-light mb-1" style={{ fontFamily: 'var(--font-heading)', color: 'var(--plum)' }}>Powered by Razorpay</p>
-                  <p className="text-[10px] opacity-50" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>UPI · Cards · Net Banking · Wallets — all accepted</p>
+                  <p className="text-[11px] opacity-50" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>UPI · Cards · Net Banking · Wallets — all accepted</p>
                 </div>
                 {paymentError && (
                   <div className="border p-4 mb-5 flex items-start gap-3" style={{ borderColor: 'hsl(var(--destructive) / 0.3)', background: 'hsl(var(--destructive) / 0.05)' }}>
@@ -518,12 +518,12 @@ export default function CheckoutPage() {
                   </div>
                 )}
                 <div className="flex gap-3">
-                  <button onClick={() => setStep(1)} className="flex-1 py-4 text-[11px] tracking-widest uppercase border"
+                  <button onClick={() => setStep(1)} className="flex-1 py-4 text-[12px] tracking-widest uppercase border"
                     style={{ borderColor: 'var(--gold-border-30)', color: 'var(--plum)', fontFamily: 'var(--font-sans)', background: 'transparent' }}>
                     {checkout.backBtn}
                   </button>
                   <button onClick={handlePayment} disabled={paymentLoading || quoteLoading || !quote}
-                    className="flex-[2] py-4 text-[11px] tracking-widest uppercase flex items-center justify-center gap-2 disabled:opacity-60 transition-opacity"
+                    className="flex-[2] py-4 text-[12px] tracking-widest uppercase flex items-center justify-center gap-2 disabled:opacity-60 transition-opacity"
                     style={{ background: 'var(--gold)', color: 'var(--plum)', fontFamily: 'var(--font-sans)' }}>
                     <Lock size={13} />
                     {paymentLoading ? 'Processing…' : `${checkout.placeOrderBtn} ${formatPrice(total)}`}

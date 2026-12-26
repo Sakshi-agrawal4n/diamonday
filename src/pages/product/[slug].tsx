@@ -5,6 +5,7 @@ import { ChevronRight, Heart, ShoppingBag, ChevronDown, ChevronUp } from 'lucide
 import { motion, AnimatePresence } from 'motion/react';
 import { toast } from 'sonner';
 import { useCartStore } from '@/lib/cart-store';
+import { useWishlist } from '@/lib/wishlist-store';
 import type { Product } from '@/lib/catalog-types';
 import { formatPrice } from '@/lib/catalog-types';
 import { useLivePrice } from '@/lib/use-live-price';
@@ -59,8 +60,9 @@ export default function ProductDetailPage() {
   const [selectedPurity, setSelectedPurity] = useState('');
   const [selectedColour, setSelectedColour] = useState('');
   const [selectedSize, setSelectedSize] = useState('');
-  const [wishlisted, setWishlisted] = useState(false);
+  const { isWishlisted, toggle: toggleWishlist } = useWishlist();
   const { addItem } = useCartStore();
+  const wishlisted = product ? isWishlisted(product.slug) : false;
   const { displayPrice, originalPrice: liveOriginal, isLive, breakdown, goldRateUsed } = useLivePrice({
     metalWeight: product?.metalWeight ? Number(product.metalWeight) : null,
     goldPurity: selectedPurity || product?.goldPurity,
@@ -100,8 +102,7 @@ export default function ProductDetailPage() {
       productSlug: product.slug,
       productName: product.name,
       image: product.images?.[0] ?? '',
-      // Price shown on this page (live, GST-inclusive). Display only: the server re-prices at checkout.
-      basePrice: displayPrice ?? parseFloat(product.basePrice),
+      basePrice: displayPrice ?? parseFloat(product.basePrice), // live price shown for the selected purity
       goldPurity: selectedPurity,
       goldColour: selectedColour,
       size: selectedSize || undefined,
@@ -161,14 +162,14 @@ export default function ProductDetailPage() {
               {i < arr.length - 1 ? (
                 <Link
                   to={crumb.href}
-                  className="text-[10px] tracking-widest uppercase opacity-60 hover:opacity-100 transition-opacity capitalize"
+                  className="text-[11px] tracking-widest uppercase opacity-60 hover:opacity-100 transition-opacity capitalize"
                   style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}
                 >
                   {crumb.label}
                 </Link>
               ) : (
                 <span
-                  className="text-[10px] tracking-widest uppercase opacity-40 capitalize"
+                  className="text-[11px] tracking-widest uppercase opacity-40 capitalize"
                   style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}
                 >
                   {crumb.label}
@@ -204,7 +205,7 @@ export default function ProductDetailPage() {
               </AnimatePresence>
               {product.badge && (
                 <span
-                  className="absolute top-4 left-4 px-3 py-1 text-[10px] tracking-widest uppercase"
+                  className="absolute top-4 left-4 px-3 py-1 text-[11px] tracking-widest uppercase"
                   style={{ background: 'var(--plum)', color: 'var(--gold-light)', fontFamily: 'var(--font-sans)' }}
                 >
                   {product.badge}
@@ -233,7 +234,7 @@ export default function ProductDetailPage() {
           {/* Product info */}
           <div className="flex flex-col pt-2">
             <p
-              className="text-[10px] tracking-widest uppercase opacity-60 mb-2 capitalize"
+              className="text-[11px] tracking-widest uppercase opacity-60 mb-2 capitalize"
               style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}
             >
               {product.categorySlug.replace(/-/g, ' ')}
@@ -272,7 +273,7 @@ export default function ProductDetailPage() {
                 )}
                 {isLive && (
                   <span
-                    className="text-[9px] px-1.5 py-0.5 tracking-widest uppercase"
+                    className="text-[10px] px-1.5 py-0.5 tracking-widest uppercase"
                     style={{ background: 'var(--gold-border-15)', color: 'var(--gold)', fontFamily: 'var(--font-sans)' }}
                   >
                     Live Price
@@ -282,31 +283,31 @@ export default function ProductDetailPage() {
               {isLive && breakdown && goldRateUsed && (
                 <div className="flex flex-wrap gap-x-4 gap-y-1 mt-2">
                   {breakdown.goldValue > 0 && (
-                    <span className="text-[10px] opacity-50" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>
+                    <span className="text-[11px] opacity-50" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>
                       Gold ₹{breakdown.goldValue.toLocaleString('en-IN')}
                     </span>
                   )}
                   {breakdown.diamondValue > 0 && (
-                    <span className="text-[10px] opacity-50" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>
+                    <span className="text-[11px] opacity-50" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>
                       Diamond ₹{breakdown.diamondValue.toLocaleString('en-IN')}
                     </span>
                   )}
                   {breakdown.makingCharges > 0 && (
-                    <span className="text-[10px] opacity-50" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>
+                    <span className="text-[11px] opacity-50" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>
                       Making ₹{breakdown.makingCharges.toLocaleString('en-IN')}
                     </span>
                   )}
                   {breakdown.gst > 0 && (
-                    <span className="text-[10px] opacity-50" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>
+                    <span className="text-[11px] opacity-50" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>
                       GST ₹{breakdown.gst.toLocaleString('en-IN')}
                     </span>
                   )}
-                  <span className="text-[10px] opacity-40" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>
+                  <span className="text-[11px] opacity-40" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>
                     @ ₹{goldRateUsed.toLocaleString('en-IN')}/g
                   </span>
                 </div>
               )}
-              <p className="text-[10px] opacity-40 mt-1" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>
+              <p className="text-[11px] opacity-40 mt-1" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>
                 Incl. 3% GST · Free shipping above ₹5,000
               </p>
             </div>
@@ -322,7 +323,7 @@ export default function ProductDetailPage() {
             {(product.availablePurities?.length ?? 0) > 1 && (
               <div className="mb-5">
                 <p
-                  className="text-[10px] tracking-widest uppercase mb-2"
+                  className="text-[11px] tracking-widest uppercase mb-2"
                   style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}
                 >
                   Gold Purity — <span className="opacity-60">{PURITY_LABELS[selectedPurity] ?? selectedPurity}</span>
@@ -351,7 +352,7 @@ export default function ProductDetailPage() {
             {(product.availableColours?.length ?? 0) > 1 && (
               <div className="mb-5">
                 <p
-                  className="text-[10px] tracking-widest uppercase mb-2"
+                  className="text-[11px] tracking-widest uppercase mb-2"
                   style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}
                 >
                   Gold Colour — <span className="opacity-60">{selectedColour} Gold</span>
@@ -387,7 +388,7 @@ export default function ProductDetailPage() {
             {(product.availableSizes?.length ?? 0) > 0 && (
               <div className="mb-5">
                 <p
-                  className="text-[10px] tracking-widest uppercase mb-2"
+                  className="text-[11px] tracking-widest uppercase mb-2"
                   style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}
                 >
                   Size {selectedSize ? <span className="opacity-60">— {selectedSize}</span> : <span className="text-red-500 opacity-80"> *</span>}
@@ -422,14 +423,15 @@ export default function ProductDetailPage() {
                 <ShoppingBag size={14} /> {product_detail.addToCart}
               </button>
               <button
-                onClick={() => { setWishlisted(!wishlisted); toast(wishlisted ? 'Removed from wishlist' : 'Added to wishlist'); }}
+                onClick={() => { if (product) void toggleWishlist(product.slug); }}
                 className="w-14 border flex items-center justify-center transition-colors"
                 style={{
                   borderColor: wishlisted ? 'var(--plum)' : 'var(--gold-border-30)',
                   background: wishlisted ? 'var(--plum)' : 'transparent',
                   color: wishlisted ? 'var(--gold-light)' : 'var(--plum)',
                 }}
-                aria-label="Add to wishlist"
+                aria-label={wishlisted ? 'Remove from wishlist' : 'Add to wishlist'}
+                aria-pressed={wishlisted}
               >
                 <Heart size={16} fill={wishlisted ? 'currentColor' : 'none'} />
               </button>
@@ -442,8 +444,8 @@ export default function ProductDetailPage() {
             >
               {product_detail.trustBadges.map((b) => (
                 <div key={b.id} className="flex flex-col items-center text-center gap-1">
-                  <span className="text-[10px] font-medium" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>{b.label}</span>
-                  <span className="text-[9px] opacity-50" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>{b.sub}</span>
+                  <span className="text-[11px] font-medium" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>{b.label}</span>
+                  <span className="text-[10px] opacity-50" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>{b.sub}</span>
                 </div>
               ))}
             </div>

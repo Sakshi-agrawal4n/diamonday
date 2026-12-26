@@ -7,6 +7,7 @@ export interface CartItem {
   productSlug: string;
   productName: string;
   image: string;
+  /** GST-inclusive unit price in rupees, as shown on the site. Display only: checkout re-prices server-side. */
   basePrice: number;
   goldPurity: string;
   goldColour: string;
@@ -22,6 +23,8 @@ interface CartState {
   removeItem: (id: string) => void;
   updateQty: (id: string, qty: number) => void;
   clearCart: () => void;
+  /** Update unit prices from a server quote (lines keyed like cart items). */
+  syncPrices: (lines: Array<Pick<CartItem, 'productSlug' | 'goldPurity' | 'goldColour' | 'size' | 'basePrice'>>) => void;
   openCart: () => void;
   closeCart: () => void;
   toggleCart: () => void;
@@ -30,7 +33,7 @@ interface CartState {
   formattedTotal: () => string;
 }
 
-function makeId(item: Omit<CartItem, 'id'>): string {
+function makeId(item: Pick<CartItem, 'productSlug' | 'goldPurity' | 'goldColour' | 'size'>): string {
   return `${item.productSlug}__${item.goldPurity}__${item.goldColour}__${item.size ?? 'ns'}`;
 }
 
@@ -70,6 +73,15 @@ export const useCartStore = create<CartState>()(
       },
 
       clearCart: () => set({ items: [] }),
+
+      syncPrices: (lines) => {
+        const priceById = new Map(lines.map((l) => [makeId(l), l.basePrice]));
+        const changed = get().items.some((i) => priceById.has(i.id) && priceById.get(i.id) !== i.basePrice);
+        if (!changed) return;
+        set((state) => ({
+          items: state.items.map((i) => (priceById.has(i.id) ? { ...i, basePrice: priceById.get(i.id)! } : i)),
+        }));
+      },
       openCart: () => set({ isOpen: true }),
       closeCart: () => set({ isOpen: false }),
       toggleCart: () => set((s) => ({ isOpen: !s.isOpen })),
@@ -82,6 +94,15 @@ export const useCartStore = create<CartState>()(
 
       formattedTotal: () => formatPrice(get().total()),
     }),
-    { name: 'diamonday-cart' }
+    // Persist only the items: saving isOpen re-opened the drawer on every page load
+    {
+      name: 'diamonday-cart',
+      partialize: (s) => ({ items: s.items }),
+      // Ignore any isOpen saved by older versions of this store
+      merge: (persisted, current) => ({
+        ...current,
+        items: (persisted as Partial<CartState> | undefined)?.items ?? current.items,
+      }),
+    }
   )
 );

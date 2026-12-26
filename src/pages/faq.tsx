@@ -25,7 +25,7 @@ export default function FaqPage() {
       <main>
         {/* Hero */}
         <section className="py-20 px-4 text-center" style={{ background: 'var(--plum)' }}>
-          <p className="text-[9px] tracking-widest uppercase mb-4" style={{ fontFamily: 'var(--font-sans)', color: 'var(--gold)' }}>{faq.hero.eyebrow}</p>
+          <p className="text-[10px] tracking-widest uppercase mb-4" style={{ fontFamily: 'var(--font-sans)', color: 'var(--gold)' }}>{faq.hero.eyebrow}</p>
           <h1 className="text-4xl font-light mb-4" style={{ fontFamily: 'var(--font-heading)', color: 'var(--ivory)' }}>{faq.hero.title}</h1>
           <div className="w-10 h-px mx-auto mb-5" style={{ background: 'var(--gold)' }} />
           <p className="text-sm opacity-75 max-w-md mx-auto" style={{ fontFamily: 'var(--font-sans)', color: 'var(--ivory)' }}>{faq.hero.subtitle}</p>
@@ -38,7 +38,7 @@ export default function FaqPage() {
               <button
                 key={cat.id}
                 onClick={() => { setActiveCategory(cat.id); setOpenItem(null); }}
-                className="px-5 py-2 text-[10px] tracking-widest uppercase border transition-all"
+                className="px-5 py-2 text-[11px] tracking-widest uppercase border transition-all"
                 style={{
                   borderColor: activeCategory === cat.id ? 'var(--plum)' : 'var(--gold-border-30)',
                   background: activeCategory === cat.id ? 'var(--plum)' : 'transparent',
@@ -91,7 +91,7 @@ export default function FaqPage() {
           <p className="text-sm opacity-60 mb-6" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>{faq.ctaBody}</p>
           <Link
             to="/contact"
-            className="inline-block px-8 py-3 text-[10px] tracking-widest uppercase"
+            className="inline-block px-8 py-3 text-[11px] tracking-widest uppercase"
             style={{ background: 'var(--plum)', color: 'var(--gold-light)', fontFamily: 'var(--font-sans)' }}
           >
             {faq.ctaBtn}

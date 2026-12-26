@@ -3,6 +3,7 @@ import { type ReactElement } from 'react';
 import { ScrollRestoration } from 'react-router';
 
 import HomepageSameAsJsonLd from '@/components/HomepageSameAsJsonLd';
+import { Toaster } from '@/components/ui/sonner';
 import Footer from '@/layouts/parts/Footer';
 import Header from '@/layouts/parts/Header';
 import Website from '@/layouts/Website';
@@ -32,6 +33,8 @@ export default function RootLayout({ children }: RootLayoutProps) {
       <Header />
       {children}
       <Footer />
+      {/* Renders toast() messages (cart, wishlist, form errors) site-wide */}
+      <Toaster theme="light" position="bottom-right" />
     </Website>
   );
 }

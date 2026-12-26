@@ -14,7 +14,7 @@ export default function LoginPage() {
         <div className="w-full max-w-md">
           {/* Brand header */}
           <div className="text-center mb-8">
-            <p className="text-[10px] tracking-widest uppercase mb-3 opacity-60" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>
+            <p className="text-[11px] tracking-widest uppercase mb-3 opacity-60" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>
               {auth.loginEyebrow}
             </p>
             <h1 className="text-4xl font-light" style={{ fontFamily: 'var(--font-heading)', color: 'var(--plum)' }}>

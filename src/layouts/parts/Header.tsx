@@ -188,7 +188,7 @@ export default function Header() {
             >
               <User size={18} />
               {user && (
-                <span className="text-[10px] tracking-wide max-w-[80px] truncate" style={{ fontFamily: 'var(--font-sans)' }}>
+                <span className="text-[11px] tracking-wide max-w-[80px] truncate" style={{ fontFamily: 'var(--font-sans)' }}>
                   {user.name?.split(' ')[0] ?? 'Account'}
                 </span>
               )}
@@ -202,7 +202,7 @@ export default function Header() {
               <ShoppingBag size={18} />
               {cartCount > 0 && (
                 <span
-                  className="absolute -top-0.5 -right-0.5 w-4 h-4 rounded-full text-[10px] flex items-center justify-center font-medium"
+                  className="absolute -top-0.5 -right-0.5 w-4 h-4 rounded-full text-[11px] flex items-center justify-center font-medium"
                   style={{ background: 'var(--gold)', color: 'white', fontFamily: 'var(--font-sans)' }}
                 >
                   {cartCount}

@@ -42,6 +42,7 @@ import checkout__coupon__post from "./api/checkout/coupon/POST";
 import checkout__quote__post from "./api/checkout/quote/POST";
 import checkout__razorpay__post from "./api/checkout/razorpay/POST";
 import checkout__verify__post from "./api/checkout/verify/POST";
+import newsletter__post from "./api/newsletter/POST";
 import contact__formName__post from "./api/contact/[formName]/POST";
 import health__get from "./api/health/GET";
 import orders__orderNumber__get from "./api/orders/[orderNumber]/GET";
@@ -310,6 +311,7 @@ app.use((_req, res, next) => {
 app.use("/api/checkout", rateLimit("checkout", 60));
 app.use("/api/orders", rateLimit("order-lookup", 30));
 app.use("/api/pricing", rateLimit("pricing", 120));
+app.use("/api/newsletter", rateLimit("newsletter", 10));
 
 // <api-registrations>
 app.get("/api/account/addresses", account__addresses__get);
@@ -349,6 +351,7 @@ app.post("/api/checkout/coupon", checkout__coupon__post);
 app.post("/api/checkout/quote", checkout__quote__post);
 app.post("/api/checkout/razorpay", checkout__razorpay__post);
 app.post("/api/checkout/verify", checkout__verify__post);
+app.post("/api/newsletter", newsletter__post);
 app.post("/api/contact/:formName", contact__formName__post);
 app.get("/api/health", health__get);
 app.get("/api/orders/:orderNumber", orders__orderNumber__get);

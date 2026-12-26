@@ -28,7 +28,7 @@ export default function AboutPage() {
       <main>
         {/* Hero */}
         <section className="py-24 px-4 text-center" style={{ background: 'var(--plum)' }}>
-          <p className="text-[9px] tracking-widest uppercase mb-4" style={{ fontFamily: 'var(--font-sans)', color: 'var(--gold)' }}>{about.hero.eyebrow}</p>
+          <p className="text-[10px] tracking-widest uppercase mb-4" style={{ fontFamily: 'var(--font-sans)', color: 'var(--gold)' }}>{about.hero.eyebrow}</p>
           <h1 className="text-4xl md:text-5xl font-light mb-5 max-w-2xl mx-auto leading-tight" style={{ fontFamily: 'var(--font-heading)', color: 'var(--ivory)' }}>
             {about.hero.title}
           </h1>
@@ -83,7 +83,7 @@ export default function AboutPage() {
           <p className="text-sm opacity-70 mb-8" style={{ fontFamily: 'var(--font-sans)', color: 'var(--ivory)' }}>{about.ctaBody}</p>
           <Link
             to="/shop"
-            className="inline-block px-10 py-4 text-[10px] tracking-widest uppercase"
+            className="inline-block px-10 py-4 text-[11px] tracking-widest uppercase"
             style={{ background: 'var(--gold)', color: 'var(--plum)', fontFamily: 'var(--font-sans)' }}
           >
             {about.ctaBtn}
