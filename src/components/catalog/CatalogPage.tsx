@@ -81,7 +81,7 @@ export default function CatalogPage({ title, subtitle, categorySlug }: CatalogPa
         >
           <div className="max-w-2xl mx-auto px-6">
             <p
-              className="text-[11px] tracking-widest uppercase mb-3 opacity-60"
+              className="text-[10px] tracking-widest uppercase mb-3 opacity-60"
               style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}
             >
               Diamonday Collection
@@ -127,7 +127,7 @@ export default function CatalogPage({ title, subtitle, categorySlug }: CatalogPa
               Filters
               {activeFilterCount > 0 && (
                 <span
-                  className="w-4 h-4 rounded-full text-[10px] flex items-center justify-center"
+                  className="w-4 h-4 rounded-full text-[9px] flex items-center justify-center"
                   style={{ background: 'var(--plum)', color: 'var(--gold-light)' }}
                 >
                   {activeFilterCount}

@@ -1,4 +1,4 @@
-import { Navigate, RouteObject } from 'react-router';
+import { RouteObject } from 'react-router';
 import { lazy } from 'react';
 import HomePage from './pages/index';
 import ProdNotFoundPage from './pages/_404';
@@ -67,8 +67,6 @@ export const routes: RouteObject[] = [
   { path: '/login', element: <LoginPage /> },
   { path: '/signup', element: <SignupPage /> },
   { path: '/account', element: <AccountPage /> },
-  // Header links here; the wishlist lives as a tab on the account page
-  { path: '/wishlist', element: <Navigate to="/account?tab=wishlist" replace /> },
   { path: '/admin', element: <AdminPage /> },
   { path: '/checkout', element: <CheckoutPage /> },
   { path: '/about', element: <AboutPage /> },
@@ -109,7 +107,6 @@ export type Path =
   | '/login'
   | '/signup'
   | '/account'
-  | '/wishlist'
   | '/admin'
   | '/checkout'
   | '/order-confirmation/:orderNumber'

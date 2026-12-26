@@ -2,6 +2,7 @@ import type { Request, Response } from 'express';
 import { db } from '../../db/client.js';
 import { categories } from '../../db/schema.js';
 import { eq, asc } from 'drizzle-orm';
+import { sendApiError } from '@/server/api-errors';
 
 export default async function handler(_req: Request, res: Response) {
   try {
@@ -12,6 +13,6 @@ export default async function handler(_req: Request, res: Response) {
       .orderBy(asc(categories.displayOrder));
     res.json(rows);
   } catch (error) {
-    res.status(500).json({ error: 'Failed to fetch categories', message: String(error) });
+    sendApiError(res, error, 'categories.get.failed');
   }
 }

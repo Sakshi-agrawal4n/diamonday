@@ -11,6 +11,12 @@ Diamonday is a React 19 + Vite + Express (SSR) jewellery storefront with a MySQL
 | MySQL | 8.x (or MariaDB 10.6+) | Easiest via Docker (below) |
 | Docker Desktop | any recent | Optional — only if you want MySQL in a container |
 
+## Fastest start (Mac)
+
+Double-click **start-local.command** (or run `bash start-local.command` in Terminal).
+It checks Node and Docker, starts MySQL, installs packages, loads the catalogue and opens
+http://localhost:5173. If macOS blocks it the first time, right-click the file → Open.
+
 ## Quick start (5 commands)
 
 ```bash
@@ -56,6 +62,19 @@ For a cloud database that requires TLS, set `DB_SSL=true`.
 Browsing, cart, accounts and admin work without keys. To test checkout, add your Razorpay
 **test** keys to `.env` (`RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`) and restart `npm run dev`.
 
+How checkout is secured (see `src/server/services/checkout.service.ts`):
+
+- The browser only sends **what** is wanted (product, purity, size, quantity, coupon code).
+  The **server** works out prices, coupon discount, shipping, GST and the total, and that
+  exact amount is what Razorpay charges.
+- Prices are **GST-inclusive**. Checkout never adds GST on top; it only shows how much is included.
+- After payment, `/api/checkout/verify` needs both Razorpay's signature **and** a server-signed
+  token tied to that Razorpay order. The order is written from the token, never from browser data,
+  and replaying the same payment returns the same order.
+- Shipping rules (free from ₹5,000, otherwise ₹199) live in `src/lib/checkout-config.ts`.
+- Not built yet: a Razorpay **webhook**. If a customer pays and closes the tab before the
+  confirmation step runs, no order is created. Add a webhook before taking real payments.
+
 ## All scripts
 
 | Command | What it does |
@@ -78,6 +97,21 @@ Browsing, cart, accounts and admin work without keys. To test checkout, add your
 - **`npm install` fails with an engine error** — upgrade Node to 22.22+ (`nvm install 22`).
 - **Gold rates show `"source":"fallback"`** — the live rate feed couldn't be reached; the site uses built-in fallback rates. Not an error.
 - **Never put `NODE_ENV=development` in `.env`** — Vite honours it and `npm run build` silently produces a non-production bundle that won't start.
+
+## Review fixes (checkout & security)
+
+On top of the local-setup changes below, the project was reviewed and these were fixed:
+
+- **Server-priced checkout** (see Payments above): a customer can no longer pay ₹1 for an expensive order.
+- **Order numbers** are now unguessable (`DM` + date + 8 random characters). Old-format numbers
+  are only visible to the order's owner or an admin, and phone numbers are masked for guests.
+- **Rate limits** on checkout (60/min), coupon attempts (10/min), order lookup (30/min), pricing (120/min).
+- **API errors** no longer leak database or internal text to the browser.
+- **Admin pricing** only accepts known settings with sane numbers (a typo could price jewellery at ₹0).
+- **Sitemap** no longer lists `/cart`, `/checkout`, `/login`, `/signup`, `/account`, `/admin` and now lists every active product.
+- **Cart, checkout and product page agree** on price, shipping and GST.
+- **Custom domain login**: set `BETTER_AUTH_TRUSTED_ORIGINS` (see `env.example`).
+- **Tests**: `npm test` (41 tests, including the payment-tampering scenarios). `npm run lint` has 0 errors.
 
 ## What was changed from the original export
 

@@ -2,6 +2,7 @@ import type { Request, Response } from 'express';
 import { db } from '../../db/client.js';
 import { products } from '../../db/schema.js';
 import { eq, and, gte, lte, like, or, asc, desc, SQL } from 'drizzle-orm';
+import { sendApiError } from '@/server/api-errors';
 
 export default async function handler(req: Request, res: Response) {
   try {
@@ -79,6 +80,6 @@ export default async function handler(req: Request, res: Response) {
       totalPages: Math.ceil(allRows.length / limitNum),
     });
   } catch (error) {
-    res.status(500).json({ error: 'Failed to fetch products', message: String(error) });
+    sendApiError(res, error, 'products.get.failed');
   }
 }

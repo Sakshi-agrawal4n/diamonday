@@ -15,13 +15,9 @@ export default defineConfig({
     setupFiles: './src/test/setup.ts',
     // Use forks pool to isolate memory per test file (prevents OOM)
     pool: 'forks',
-    poolOptions: {
-      forks: {
-        minForks: 1,
-        maxForks: 4, // Limit parallelism to prevent memory exhaustion
-        isolate: true, // Each test file runs in fresh process
-      },
-    },
+    // Limit parallelism to prevent memory exhaustion (Vitest 4: top-level option)
+    maxWorkers: 4,
+    isolate: true,
     // Limit concurrent tests within each file
     maxConcurrency: 5,
     coverage: {
@@ -50,6 +46,9 @@ export default defineConfig({
       '@/pages': path.resolve(__dirname, './src/pages'),
       '@/hooks': path.resolve(__dirname, './src/hooks'),
       '@/styles': path.resolve(__dirname, './src/styles'),
+      // Catch-all so every `@/...` import (e.g. `@/server/...`) resolves. The `'@/'` key above
+      // never matched sub-paths, so server code could not be imported from tests.
+      '@': path.resolve(__dirname, './src'),
     },
   },
 });

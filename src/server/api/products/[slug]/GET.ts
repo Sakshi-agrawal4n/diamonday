@@ -2,6 +2,7 @@ import type { Request, Response } from 'express';
 import { db } from '../../../db/client.js';
 import { products } from '../../../db/schema.js';
 import { eq } from 'drizzle-orm';
+import { sendApiError } from '@/server/api-errors';
 
 export default async function handler(req: Request<{ slug: string }>, res: Response) {
   try {
@@ -10,6 +11,6 @@ export default async function handler(req: Request<{ slug: string }>, res: Respo
     if (!rows.length) return res.status(404).json({ error: 'Product not found' });
     res.json(rows[0]);
   } catch (error) {
-    res.status(500).json({ error: 'Failed to fetch product', message: String(error) });
+    sendApiError(res, error, 'products.slug.get.failed');
   }
 }

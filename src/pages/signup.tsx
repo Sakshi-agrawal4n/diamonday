@@ -13,7 +13,7 @@ export default function SignupPage() {
       <main style={{ background: 'var(--ivory)', minHeight: '80vh' }} className="flex items-center justify-center py-16 px-4">
         <div className="w-full max-w-md">
           <div className="text-center mb-8">
-            <p className="text-[11px] tracking-widest uppercase mb-3 opacity-60" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>
+            <p className="text-[10px] tracking-widest uppercase mb-3 opacity-60" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>
               {auth.signupEyebrow}
             </p>
             <h1 className="text-4xl font-light" style={{ fontFamily: 'var(--font-heading)', color: 'var(--plum)' }}>

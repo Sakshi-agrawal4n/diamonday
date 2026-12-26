@@ -1,6 +1,7 @@
 import type { Request, Response } from 'express';
 import { getGoldRates } from '@/server/services/gold-rate.service';
 import { calculatePrice } from '@/server/services/pricing-calculator.service';
+import { sendApiError } from '@/server/api-errors';
 
 export default async function handler(req: Request, res: Response): Promise<void> {
   try {
@@ -16,6 +17,6 @@ export default async function handler(req: Request, res: Response): Promise<void
     );
     res.json({ ...result, rates });
   } catch (error) {
-    res.status(500).json({ error: 'Failed to calculate price', message: String(error) });
+    sendApiError(res, error, 'pricing.calculate.post.failed');
   }
 }

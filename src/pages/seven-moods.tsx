@@ -19,7 +19,7 @@ export default function SevenMoodsPage() {
         >
           <div className="max-w-2xl mx-auto px-6">
             <p
-              className="text-[11px] tracking-widest uppercase mb-3 opacity-60"
+              className="text-[10px] tracking-widest uppercase mb-3 opacity-60"
               style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}
             >
               Editorial Collections
@@ -57,7 +57,7 @@ export default function SevenMoodsPage() {
                 >
                   <div className="p-8 md:p-10">
                     <p
-                      className="text-[11px] tracking-widest uppercase mb-3 opacity-60"
+                      className="text-[10px] tracking-widest uppercase mb-3 opacity-60"
                       style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}
                     >
                       {mood.tagline}

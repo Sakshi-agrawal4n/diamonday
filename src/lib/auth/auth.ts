@@ -68,7 +68,7 @@ function createAuth() {
     },
 
     // CORS: Trusts .airoapp.ai subdomains and localhost by default.
-    // If your app has a custom domain, add it here or set BETTER_AUTH_TRUSTED_ORIGINS.
+    // For a custom domain, set BETTER_AUTH_TRUSTED_ORIGINS (comma-separated origins).
     trustedOrigins: (request?: Request) => {
       if (!request) return [];
 
@@ -86,6 +86,18 @@ function createAuth() {
 
         // Trust localhost for development
         if (hostname === 'localhost' || hostname === '127.0.0.1') {
+          return [origin];
+        }
+
+        // Trust the store's own domain(s). Without this, login/signup is rejected
+        // on a custom domain (e.g. https://www.diamonday.in).
+        // BETTER_AUTH_TRUSTED_ORIGINS is a comma-separated list of full origins:
+        //   https://diamonday.in,https://www.diamonday.in
+        const configured = String(getSecret('BETTER_AUTH_TRUSTED_ORIGINS') ?? '')
+          .split(',')
+          .map((o) => o.trim().replace(/\/+$/, ''))
+          .filter(Boolean);
+        if (configured.includes(originUrl.origin)) {
           return [origin];
         }
 

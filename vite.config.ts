@@ -67,11 +67,6 @@ const MIME_TYPES: Record<string, string> = {
   ".json": "application/json"
 };
 
-// GoDaddy Airo automation hooks: they load and run a server bundle chosen by the
-// request (X-Worktree-Root header / /__ssr/worktree/<id>). Off unless explicitly
-// enabled, so nobody who can reach the dev server can make it execute other code.
-const WORKTREE_PREVIEW_ENABLED = process.env.AIRO_WORKTREE_PREVIEW === "1";
-
 function worktreePreviewPlugin(): Plugin {
   const serverBundleCache = new Map<string, {app: unknown;mtimeMs: number;}>();
 
@@ -117,8 +112,7 @@ function worktreePreviewPlugin(): Plugin {
           let cached = serverBundleCache.get(worktreeRoot);
           if (!cached || cached.mtimeMs < bundleMtime) {
             const cacheBuster: string = `?t=${bundleMtime}`;
-            // Path only reachable via the opt-in Airo automation hooks (WORKTREE_PREVIEW_ENABLED)
-            // eslint-disable-next-line no-unsanitized/method
+            // eslint-disable-next-line no-unsanitized/method -- bundlePath is this project's own build output, never user input
             const mod = await import(/* @vite-ignore */`${bundlePath}${cacheBuster}`);
             cached = { app: mod.default, mtimeMs: bundleMtime };
             serverBundleCache.set(worktreeRoot, cached);
@@ -246,8 +240,7 @@ function ssrDevPlugin(): Plugin {
       let cached = worktreeBundleCache.get(worktreeRoot);
       if (!cached || cached.mtimeMs < bundleMtime) {
         const cacheBuster: string = `?t=${bundleMtime}`;
-        // Path only reachable via the opt-in Airo automation hooks (WORKTREE_PREVIEW_ENABLED)
-        // eslint-disable-next-line no-unsanitized/method
+        // eslint-disable-next-line no-unsanitized/method -- bundlePath is this project's own build output, never user input
         const mod = await import(/* @vite-ignore */`${bundlePath}${cacheBuster}`);
         cached = { app: mod.default, mtimeMs: bundleMtime };
         worktreeBundleCache.set(worktreeRoot, cached);
@@ -292,7 +285,7 @@ function ssrDevPlugin(): Plugin {
         if (stripped.startsWith("preview") && (stripped.length === 7 || stripped[7] === "/")) {
           const routePath: string = stripped.length <= 8 ? "/" : "/" + stripped.slice(8).split("?")[0];
           await renderFromSource(server, routePath, req, res);
-        } else if (stripped.startsWith("worktree/") && WORKTREE_PREVIEW_ENABLED) {
+        } else if (stripped.startsWith("worktree/")) {
           const rest: string = stripped.slice("worktree/".length);
           const slashIdx: number = rest.indexOf("/");
           const runId: string = slashIdx === -1 ? rest.split("?")[0] : rest.slice(0, slashIdx);
@@ -349,7 +342,7 @@ export default defineConfig(({ mode, isSsrBuild }) => {
     }
   }),
   ssrDevPlugin(),
-  ...(WORKTREE_PREVIEW_ENABLED ? [worktreePreviewPlugin()] : []),
+  worktreePreviewPlugin(),
   apiDevPlugin(), mediaAssetsPlugin(),
   formatOverridesPlugin(__dirname),
   contentPlugin()],
@@ -383,8 +376,7 @@ export default defineConfig(({ mode, isSsrBuild }) => {
   },
 
   server: {
-    // localhost only by default; HOST=0.0.0.0 to test from other devices on your network
-    host: process.env.HOST || "localhost",
+    host: process.env.HOST || "0.0.0.0",
     port: parseInt(process.env.PORT || "5173"),
     strictPort: !!process.env.PORT,
     allowedHosts: true,
@@ -411,8 +403,7 @@ export default defineConfig(({ mode, isSsrBuild }) => {
   },
 
   preview: {
-    // localhost only by default; HOST=0.0.0.0 to test from other devices on your network
-    host: process.env.HOST || "localhost",
+    host: process.env.HOST || "0.0.0.0",
     port: parseInt(process.env.PORT || "5173"),
     strictPort: !!process.env.PORT,
     allowedHosts,

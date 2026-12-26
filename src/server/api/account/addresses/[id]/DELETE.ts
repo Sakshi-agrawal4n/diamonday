@@ -3,6 +3,7 @@ import { getAuth } from '@/lib/auth/auth.ts';
 import { db } from '@/server/db/client';
 import { addresses } from '@/server/db/schema';
 import { eq, and } from 'drizzle-orm';
+import { sendApiError } from '@/server/api-errors';
 
 export default async function handler(req: Request<{ id: string }>, res: Response) {
   try {
@@ -11,6 +12,6 @@ export default async function handler(req: Request<{ id: string }>, res: Respons
     await db!.delete(addresses).where(and(eq(addresses.id, parseInt(req.params.id)), eq(addresses.userId, session.user.id)));
     res.json({ ok: true });
   } catch (err) {
-    res.status(500).json({ error: String(err) });
+    sendApiError(res, err, 'account.addresses.id.delete.failed');
   }
 }

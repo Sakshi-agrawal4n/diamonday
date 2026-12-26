@@ -257,7 +257,7 @@ export default function Dashboard({
               <Button variant="ghost" size="icon" className="relative">
                 <Bell className="h-4 w-4" />
                 {notifications.count && notifications.count > 0 && (
-                  <span className="absolute -top-1 -right-1 h-4 w-4 rounded-full bg-red-500 text-[11px] font-medium text-white flex items-center justify-center">
+                  <span className="absolute -top-1 -right-1 h-4 w-4 rounded-full bg-red-500 text-[10px] font-medium text-white flex items-center justify-center">
                     {notifications.count > 9 ? "9+" : notifications.count}
                   </span>
                 )}

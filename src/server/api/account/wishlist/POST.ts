@@ -3,6 +3,7 @@ import { getAuth } from '@/lib/auth/auth.ts';
 import { db } from '@/server/db/client';
 import { wishlist } from '@/server/db/schema';
 import { eq, and } from 'drizzle-orm';
+import { sendApiError } from '@/server/api-errors';
 
 export default async function handler(req: Request, res: Response) {
   try {
@@ -24,6 +25,6 @@ export default async function handler(req: Request, res: Response) {
     await db!.insert(wishlist).values({ userId: session.user.id, productSlug });
     res.json({ wishlisted: true });
   } catch (err) {
-    res.status(500).json({ error: String(err) });
+    sendApiError(res, err, 'account.wishlist.post.failed');
   }
 }

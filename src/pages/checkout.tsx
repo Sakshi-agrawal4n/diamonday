@@ -3,8 +3,8 @@ import { Helmet } from '@dr.pogodin/react-helmet';
 import { Link, useNavigate } from 'react-router';
 import { Check, ChevronRight, Lock, Tag, X, Truck, ShieldCheck, RotateCcw, AlertCircle } from 'lucide-react';
 import { useCartStore } from '@/lib/cart-store';
-import { useCartQuote, cartItemsForServer, type CartQuote } from '@/lib/cart-quote';
 import { formatPrice } from '@/lib/catalog-types';
+import { computeTotals } from '@/lib/checkout-config';
 import { useSession } from '@/lib/auth/auth-client';
 import { checkout } from 'virtual:content';
 
@@ -13,23 +13,23 @@ interface Address {
   city: string; state: string; pincode: string; country: string;
 }
 
-type CouponResult = NonNullable<CartQuote['coupon']>;
-
-declare global {
-  interface Window {
-    Razorpay: new (opts: RazorpayOptions) => { open(): void };
-  }
+interface CouponResult {
+  id: number; code: string; type: string; value: string; discount: number; freeShipping?: boolean;
 }
 
-interface RazorpayOptions {
-  key: string; amount: number; currency: string; name: string; description: string;
-  order_id: string;
-  handler: (response: { razorpay_order_id: string; razorpay_payment_id: string; razorpay_signature: string }) => void;
-  prefill?: { name?: string; email?: string; contact?: string };
-  theme?: { color?: string };
-  modal?: { ondismiss?: () => void };
+/** Server-priced cart (see /api/checkout/quote). The server is the only source of truth for money. */
+interface Quote {
+  lines: Array<{ productSlug: string; unitPrice: number; lineTotal: number }>;
+  subtotal: number; discount: number; shipping: number; gstIncluded: number; total: number;
+  coupon: CouponResult | null;
 }
 
+/** What we tell the server about the cart: WHAT is wanted, never what it costs. */
+function toRequestItems(items: Array<{ productSlug: string; goldPurity: string; goldColour: string; size?: string; quantity: number }>) {
+  return items.map((i) => ({
+    productSlug: i.productSlug, goldPurity: i.goldPurity, goldColour: i.goldColour, size: i.size, quantity: i.quantity,
+  }));
+}
 
 /** Read the brand gold hex from the CSS variable at runtime — never hardcode it. */
 function getBrandGoldHex(): string {
@@ -49,6 +49,21 @@ function getBrandGoldHex(): string {
 }
 
 
+declare global {
+  interface Window {
+    Razorpay: new (opts: RazorpayOptions) => { open(): void };
+  }
+}
+
+interface RazorpayOptions {
+  key: string; amount: number; currency: string; name: string; description: string;
+  order_id: string;
+  handler: (response: { razorpay_order_id: string; razorpay_payment_id: string; razorpay_signature: string }) => void;
+  prefill?: { name?: string; email?: string; contact?: string };
+  theme?: { color?: string };
+  modal?: { ondismiss?: () => void };
+}
+
 function StepIndicator({ current, steps }: { current: number; steps: string[] }) {
   return (
     <div className="flex items-center justify-center gap-0 mb-10">
@@ -67,7 +82,7 @@ function StepIndicator({ current, steps }: { current: number; steps: string[] })
               {i < current ? <Check size={14} /> : <span style={{ fontFamily: 'var(--font-sans)' }}>{i + 1}</span>}
             </div>
             <span
-              className="text-[10px] tracking-widest uppercase mt-1.5 hidden sm:block"
+              className="text-[9px] tracking-widest uppercase mt-1.5 hidden sm:block"
               style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)', opacity: i === current ? 1 : 0.45 }}
             >
               {label}
@@ -84,7 +99,7 @@ function StepIndicator({ current, steps }: { current: number; steps: string[] })
 
 function FieldLabel({ children, required }: { children: React.ReactNode; required?: boolean }) {
   return (
-    <label className="block text-[10px] tracking-widest uppercase mb-1.5 opacity-60" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>
+    <label className="block text-[9px] tracking-widest uppercase mb-1.5 opacity-60" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>
       {children}{required && <span className="ml-0.5 opacity-70">*</span>}
     </label>
   );
@@ -110,11 +125,10 @@ function Field({ label, value, onChange, placeholder, required, type = 'text', h
 }
 
 function OrderSummaryPanel({
-  subtotal, discount, coupon, shipping, gst, total, couponCode, setCouponCode, onApplyCoupon, onRemoveCoupon,
+  quote, quoteLoading, quoteError, coupon, couponCode, setCouponCode, onApplyCoupon, onRemoveCoupon,
   couponLoading, couponError, guestEmail, setGuestEmail, isLoggedIn, notes, setNotes,
 }: {
-  subtotal: number; discount: number; coupon: CouponResult | null;
-  shipping: number; gst: number; total: number;
+  quote: Quote | null; quoteLoading: boolean; quoteError: string; coupon: CouponResult | null;
   couponCode: string; setCouponCode: (v: string) => void;
   onApplyCoupon: () => void; onRemoveCoupon: () => void;
   couponLoading: boolean; couponError: string;
@@ -122,22 +136,27 @@ function OrderSummaryPanel({
   isLoggedIn: boolean; notes: string; setNotes: (v: string) => void;
 }) {
   const { items } = useCartStore();
+  // Until the server quote arrives, show an estimate from the prices stored in the cart.
+  const estimate = computeTotals({ subtotal: items.reduce((sum, i) => sum + i.basePrice * i.quantity, 0) });
+  const shown = quote ?? estimate;
+  const { subtotal, discount, shipping, gstIncluded: gst, total } = shown;
+  const lineFor = (index: number) => (quote && quote.lines.length === items.length ? quote.lines[index] : undefined);
 
   return (
     <div className="space-y-5">
       <div className="border p-5" style={{ borderColor: 'var(--gold-border-20)', background: 'var(--pearl)' }}>
-        <p className="text-[11px] tracking-widest uppercase mb-4 opacity-60" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>{checkout.orderSummaryTitle}</p>
+        <p className="text-[10px] tracking-widest uppercase mb-4 opacity-60" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>{checkout.orderSummaryTitle}</p>
         <div className="space-y-3">
-          {items.map((item) => (
+          {items.map((item, index) => (
             <div key={item.id} className="flex gap-3 items-start">
               <img src={item.image} alt={item.productName} className="w-14 h-14 object-cover flex-shrink-0" width={56} height={56} loading="lazy" />
               <div className="flex-1 min-w-0">
                 <p className="text-xs font-medium leading-snug truncate" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>{item.productName}</p>
-                <p className="text-[11px] opacity-50 mt-0.5" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>
+                <p className="text-[10px] opacity-50 mt-0.5" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>
                   {item.goldPurity} · {item.goldColour}{item.size ? ` · Size ${item.size}` : ''} · Qty {item.quantity}
                 </p>
               </div>
-              <p className="text-xs flex-shrink-0" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>{formatPrice(item.basePrice * item.quantity)}</p>
+              <p className="text-xs flex-shrink-0" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>{formatPrice(lineFor(index)?.lineTotal ?? item.basePrice * item.quantity)}</p>
             </div>
           ))}
         </div>
@@ -149,7 +168,7 @@ function OrderSummaryPanel({
             <div className="flex items-center gap-2">
               <Tag size={13} style={{ color: 'var(--gold)' }} />
               <span className="text-xs font-medium" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>{coupon.code}</span>
-              <span className="text-[11px] opacity-60" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>−{formatPrice(coupon.discount)}</span>
+              <span className="text-[10px] opacity-60" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>−{formatPrice(coupon.discount)}</span>
             </div>
             <button onClick={onRemoveCoupon} className="opacity-50 hover:opacity-100 transition-opacity">
               <X size={14} style={{ color: 'var(--plum)' }} />
@@ -167,13 +186,13 @@ function OrderSummaryPanel({
               />
               <button
                 onClick={onApplyCoupon} disabled={couponLoading || !couponCode}
-                className="px-4 py-2 text-[11px] tracking-widest uppercase disabled:opacity-40 transition-opacity"
+                className="px-4 py-2 text-[10px] tracking-widest uppercase disabled:opacity-40 transition-opacity"
                 style={{ background: 'var(--plum)', color: 'var(--gold-light)', fontFamily: 'var(--font-sans)' }}
               >
                 {couponLoading ? '…' : checkout.couponApply}
               </button>
             </div>
-            {couponError && <p className="text-[11px] mt-1.5" style={{ color: 'hsl(var(--destructive))', fontFamily: 'var(--font-sans)' }}>{couponError}</p>}
+            {couponError && <p className="text-[10px] mt-1.5" style={{ color: 'hsl(var(--destructive))', fontFamily: 'var(--font-sans)' }}>{couponError}</p>}
           </div>
         )}
       </div>
@@ -191,8 +210,11 @@ function OrderSummaryPanel({
         ))}
         <div className="pt-2.5 border-t flex justify-between" style={{ borderColor: 'var(--gold-border-20)' }}>
           <span className="text-sm font-medium" style={{ fontFamily: 'var(--font-heading)', color: 'var(--plum)' }}>{checkout.totalLabel}</span>
-          <span className="text-sm font-medium" style={{ fontFamily: 'var(--font-heading)', color: 'var(--plum)' }}>{formatPrice(total)}</span>
+          <span className="text-sm font-medium" style={{ fontFamily: 'var(--font-heading)', color: 'var(--plum)' }}>{quoteLoading && !quote ? '…' : formatPrice(total)}</span>
         </div>
+        {quoteError && (
+          <p className="text-[10px] pt-1" style={{ color: 'hsl(var(--destructive))', fontFamily: 'var(--font-sans)' }}>{quoteError}</p>
+        )}
       </div>
 
       {!isLoggedIn && (
@@ -225,8 +247,8 @@ function OrderSummaryPanel({
         ].map(({ icon, label, sub }) => (
           <div key={label} className="text-center p-3 border" style={{ borderColor: 'var(--gold-border-15)', background: 'var(--pearl)' }}>
             <div className="flex justify-center mb-1.5 opacity-60" style={{ color: 'var(--gold)' }}>{icon}</div>
-            <p className="text-[9px] tracking-widest uppercase leading-tight" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>{label}</p>
-            <p className="text-[9px] opacity-50 mt-0.5 leading-tight" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>{sub}</p>
+            <p className="text-[8px] tracking-widest uppercase leading-tight" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>{label}</p>
+            <p className="text-[8px] opacity-50 mt-0.5 leading-tight" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>{sub}</p>
           </div>
         ))}
       </div>
@@ -244,23 +266,55 @@ export default function CheckoutPage() {
     fullName: '', phone: '', line1: '', line2: '', city: '', state: '', pincode: '', country: 'India',
   });
   const [couponCode, setCouponCode] = useState('');
-  // Code the customer applied; the server quote decides the discount
-  const [appliedCode, setAppliedCode] = useState<string | null>(null);
-  const [couponLoading, setCouponLoading] = useState(false);
+  const [appliedCode, setAppliedCode] = useState('');
+  const [quote, setQuote] = useState<Quote | null>(null);
+  const [quoteLoading, setQuoteLoading] = useState(false);
+  const [quoteError, setQuoteError] = useState('');
+  const [quoteNonce, setQuoteNonce] = useState(0);
   const [couponError, setCouponError] = useState('');
   const [guestEmail, setGuestEmail] = useState('');
   const [notes, setNotes] = useState('');
   const [paymentLoading, setPaymentLoading] = useState(false);
   const [paymentError, setPaymentError] = useState('');
 
-  // All amounts come from the server — the same quote the payment is created from
-  const { quote, error: quoteError, loading: quoteLoading } = useCartQuote(appliedCode);
   const coupon = quote?.coupon ?? null;
-  const subtotal = quote?.subtotal ?? cartTotal();
-  const discount = quote?.discount ?? 0;
-  const shipping = quote?.shipping ?? 0;
-  const gst = quote?.gstIncluded ?? 0;
-  const total = quote?.total ?? subtotal;
+  const couponLoading = quoteLoading && !!appliedCode;
+  // Until the server quote arrives, fall back to an estimate from the prices stored in the cart.
+  const total = quote?.total ?? computeTotals({ subtotal: cartTotal() }).total;
+
+  // Ask the server to price the cart (and validate the coupon). Re-runs whenever the
+  // cart contents or the applied coupon change.
+  const cartKey = JSON.stringify(toRequestItems(items));
+  useEffect(() => {
+    if (items.length === 0) { setQuote(null); return; }
+    let cancelled = false;
+    setQuoteLoading(true);
+    fetch('/api/checkout/quote', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ items: toRequestItems(items), couponCode: appliedCode || undefined }),
+    })
+      .then(async (res) => {
+        const data = await res.json();
+        if (cancelled) return;
+        if (!res.ok) {
+          if (appliedCode) {
+            // Bad/expired coupon: show why, drop it and re-price without it (effect re-runs).
+            setCouponError(data.error ?? 'Could not apply coupon');
+            setAppliedCode('');
+          } else {
+            setQuote(null);
+            setQuoteError(data.error ?? 'Could not price your cart');
+          }
+          return;
+        }
+        setQuote(data as Quote);
+        setQuoteError('');
+      })
+      .catch(() => { if (!cancelled) setQuoteError('Could not price your cart. Please check your connection.'); })
+      .finally(() => { if (!cancelled) setQuoteLoading(false); });
+    return () => { cancelled = true; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [cartKey, appliedCode, quoteNonce]);
 
   useEffect(() => {
     if (user) setAddress((a) => ({ ...a, fullName: user.name ?? '' }));
@@ -275,23 +329,16 @@ export default function CheckoutPage() {
     document.body.appendChild(script);
   }, []);
 
-  async function applyCoupon() {
-    if (!couponCode) return;
-    setCouponLoading(true); setCouponError('');
-    try {
-      // Validate against the real cart before applying
-      const res = await fetch('/api/checkout/quote', {
-        method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ items: cartItemsForServer(items), couponCode }),
-      });
-      const data = await res.json();
-      if (!res.ok) { setCouponError(data.error); return; }
-      setAppliedCode(couponCode); setCouponCode('');
-    } catch { setCouponError('Failed to apply coupon'); }
-    finally { setCouponLoading(false); }
+  function applyCoupon() {
+    const code = couponCode.trim();
+    if (!code) return;
+    setCouponError('');
+    // The quote effect validates the code on the server and reports any problem via couponError.
+    setAppliedCode(code);
+    setCouponCode('');
   }
 
-  function removeCoupon() { setAppliedCode(null); setCouponCode(''); setCouponError(''); }
+  function removeCoupon() { setAppliedCode(''); setCouponCode(''); setCouponError(''); }
 
   function validateAddress(): boolean {
     const required: (keyof Address)[] = ['fullName', 'phone', 'line1', 'city', 'state', 'pincode'];
@@ -301,16 +348,13 @@ export default function CheckoutPage() {
   async function handlePayment() {
     if (!validateAddress()) { setPaymentError('Please fill all required address fields'); return; }
     if (!user && !guestEmail) { setPaymentError('Please enter your email for order updates'); return; }
-    if (!quote) { setPaymentError(quoteError || 'Still calculating your total, please wait a moment.'); return; }
     setPaymentLoading(true); setPaymentError('');
     try {
       const rzpRes = await fetch('/api/checkout/razorpay', {
-        method: 'POST', headers: { 'Content-Type': 'application/json' },
-        credentials: 'include',
-        // Only what was ordered — the server prices it and creates the order
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'include',
         body: JSON.stringify({
-          items: cartItemsForServer(items),
-          couponCode: appliedCode,
+          items: toRequestItems(items),
+          couponCode: appliedCode || undefined,
           shippingAddress: address,
           guestEmail: user ? undefined : guestEmail,
           notes: notes || undefined,
@@ -319,6 +363,14 @@ export default function CheckoutPage() {
       const rzpData = await rzpRes.json();
       if (!rzpRes.ok) { setPaymentError(rzpData.error ?? 'Could not initiate payment'); setPaymentLoading(false); return; }
 
+      // The server priced the order itself. If that differs from what the customer was
+      // shown (e.g. the gold rate moved), refresh the quote and ask them to confirm.
+      if (quote && rzpData.total !== quote.total) {
+        setQuoteNonce((n) => n + 1);
+        setPaymentError(`The price was updated to ${formatPrice(rzpData.total)}. Please review the total and pay again.`);
+        setPaymentLoading(false);
+        return;
+      }
 
       const options: RazorpayOptions = {
         key: rzpData.keyId, amount: rzpData.amount, currency: rzpData.currency,
@@ -332,7 +384,7 @@ export default function CheckoutPage() {
           try {
             const verifyRes = await fetch('/api/checkout/verify', {
               method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'include',
-              body: JSON.stringify(response),
+              body: JSON.stringify({ ...response, checkoutToken: rzpData.token }),
             });
             const verifyData = await verifyRes.json();
             if (!verifyRes.ok) { setPaymentError(verifyData.error ?? 'Payment verification failed'); setPaymentLoading(false); return; }
@@ -358,7 +410,7 @@ export default function CheckoutPage() {
         <main className="min-h-[60vh] flex flex-col items-center justify-center px-4 py-20">
           <p className="text-2xl font-light mb-3" style={{ fontFamily: 'var(--font-heading)', color: 'var(--plum)' }}>{checkout.emptyCart}</p>
           <p className="text-sm opacity-60 mb-8" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>{checkout.emptyCartSub}</p>
-          <Link to="/shop" className="px-8 py-3 text-[11px] tracking-widest uppercase" style={{ background: 'var(--plum)', color: 'var(--gold-light)', fontFamily: 'var(--font-sans)' }}>
+          <Link to="/shop" className="px-8 py-3 text-[10px] tracking-widest uppercase" style={{ background: 'var(--plum)', color: 'var(--gold-light)', fontFamily: 'var(--font-sans)' }}>
             {checkout.shopNow}
           </Link>
         </main>
@@ -395,7 +447,7 @@ export default function CheckoutPage() {
                 </div>
                 <button
                   onClick={() => { if (validateAddress()) { setStep(1); setPaymentError(''); } else { setPaymentError('Please fill all required fields'); } }}
-                  className="mt-8 w-full py-4 text-[12px] tracking-widest uppercase flex items-center justify-center gap-2"
+                  className="mt-8 w-full py-4 text-[11px] tracking-widest uppercase flex items-center justify-center gap-2"
                   style={{ background: 'var(--plum)', color: 'var(--gold-light)', fontFamily: 'var(--font-sans)' }}
                 >
                   {checkout.continueBtn} <ChevronRight size={14} />
@@ -413,8 +465,8 @@ export default function CheckoutPage() {
                 <h2 className="text-xl font-light mb-6" style={{ fontFamily: 'var(--font-heading)', color: 'var(--plum)' }}>{checkout.reviewTitle}</h2>
                 <div className="border p-5 mb-6" style={{ borderColor: 'var(--gold-border-20)', background: 'var(--pearl)' }}>
                   <div className="flex justify-between items-start mb-3">
-                    <p className="text-[10px] tracking-widest uppercase opacity-60" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>Delivery Address</p>
-                    <button onClick={() => setStep(0)} className="text-[10px] tracking-widest uppercase opacity-60 hover:opacity-100" style={{ fontFamily: 'var(--font-sans)', color: 'var(--gold)' }}>Edit</button>
+                    <p className="text-[9px] tracking-widest uppercase opacity-60" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>Delivery Address</p>
+                    <button onClick={() => setStep(0)} className="text-[9px] tracking-widest uppercase opacity-60 hover:opacity-100" style={{ fontFamily: 'var(--font-sans)', color: 'var(--gold)' }}>Edit</button>
                   </div>
                   <p className="text-sm font-medium" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>{address.fullName}</p>
                   <p className="text-xs opacity-70 mt-0.5 leading-relaxed" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>
@@ -424,26 +476,26 @@ export default function CheckoutPage() {
                   </p>
                 </div>
                 <div className="border p-5 mb-6 space-y-4" style={{ borderColor: 'var(--gold-border-20)', background: 'var(--pearl)' }}>
-                  <p className="text-[10px] tracking-widest uppercase opacity-60" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>Items ({items.length})</p>
-                  {items.map((item) => (
+                  <p className="text-[9px] tracking-widest uppercase opacity-60" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>Items ({items.length})</p>
+                  {items.map((item, index) => (
                     <div key={item.id} className="flex gap-4 items-start">
                       <img src={item.image} alt={item.productName} className="w-16 h-16 object-cover flex-shrink-0" width={64} height={64} loading="lazy" />
                       <div className="flex-1">
                         <p className="text-sm font-medium" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>{item.productName}</p>
-                        <p className="text-[11px] opacity-50 mt-0.5" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>
+                        <p className="text-[10px] opacity-50 mt-0.5" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>
                           {item.goldPurity} · {item.goldColour}{item.size ? ` · Size ${item.size}` : ''} · Qty {item.quantity}
                         </p>
-                        <p className="text-xs mt-1" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>{formatPrice(item.basePrice * item.quantity)}</p>
+                        <p className="text-xs mt-1" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>{formatPrice((quote && quote.lines.length === items.length ? quote.lines[index].lineTotal : undefined) ?? item.basePrice * item.quantity)}</p>
                       </div>
                     </div>
                   ))}
                 </div>
                 <div className="flex gap-3">
-                  <button onClick={() => setStep(0)} className="flex-1 py-4 text-[12px] tracking-widest uppercase border"
+                  <button onClick={() => setStep(0)} className="flex-1 py-4 text-[11px] tracking-widest uppercase border"
                     style={{ borderColor: 'var(--gold-border-30)', color: 'var(--plum)', fontFamily: 'var(--font-sans)', background: 'transparent' }}>
                     {checkout.backBtn}
                   </button>
-                  <button onClick={() => setStep(2)} className="flex-[2] py-4 text-[12px] tracking-widest uppercase flex items-center justify-center gap-2"
+                  <button onClick={() => setStep(2)} className="flex-[2] py-4 text-[11px] tracking-widest uppercase flex items-center justify-center gap-2"
                     style={{ background: 'var(--plum)', color: 'var(--gold-light)', fontFamily: 'var(--font-sans)' }}>
                     {checkout.continueBtn} <ChevronRight size={14} />
                   </button>
@@ -457,21 +509,21 @@ export default function CheckoutPage() {
                 <div className="border p-6 mb-6 text-center" style={{ borderColor: 'var(--gold-border-20)', background: 'var(--pearl)' }}>
                   <Lock size={24} className="mx-auto mb-3 opacity-60" style={{ color: 'var(--gold)' }} />
                   <p className="text-sm font-light mb-1" style={{ fontFamily: 'var(--font-heading)', color: 'var(--plum)' }}>Powered by Razorpay</p>
-                  <p className="text-[11px] opacity-50" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>UPI · Cards · Net Banking · Wallets — all accepted</p>
+                  <p className="text-[10px] opacity-50" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>UPI · Cards · Net Banking · Wallets — all accepted</p>
                 </div>
-                {(paymentError || quoteError) && (
+                {paymentError && (
                   <div className="border p-4 mb-5 flex items-start gap-3" style={{ borderColor: 'hsl(var(--destructive) / 0.3)', background: 'hsl(var(--destructive) / 0.05)' }}>
                     <AlertCircle size={16} className="flex-shrink-0 mt-0.5" style={{ color: 'hsl(var(--destructive))' }} />
-                    <p className="text-xs" style={{ fontFamily: 'var(--font-sans)', color: 'hsl(var(--destructive))' }}>{paymentError || quoteError}</p>
+                    <p className="text-xs" style={{ fontFamily: 'var(--font-sans)', color: 'hsl(var(--destructive))' }}>{paymentError}</p>
                   </div>
                 )}
                 <div className="flex gap-3">
-                  <button onClick={() => setStep(1)} className="flex-1 py-4 text-[12px] tracking-widest uppercase border"
+                  <button onClick={() => setStep(1)} className="flex-1 py-4 text-[11px] tracking-widest uppercase border"
                     style={{ borderColor: 'var(--gold-border-30)', color: 'var(--plum)', fontFamily: 'var(--font-sans)', background: 'transparent' }}>
                     {checkout.backBtn}
                   </button>
-                  <button onClick={handlePayment} disabled={paymentLoading || !quote || quoteLoading}
-                    className="flex-[2] py-4 text-[12px] tracking-widest uppercase flex items-center justify-center gap-2 disabled:opacity-60 transition-opacity"
+                  <button onClick={handlePayment} disabled={paymentLoading || quoteLoading || !quote}
+                    className="flex-[2] py-4 text-[11px] tracking-widest uppercase flex items-center justify-center gap-2 disabled:opacity-60 transition-opacity"
                     style={{ background: 'var(--gold)', color: 'var(--plum)', fontFamily: 'var(--font-sans)' }}>
                     <Lock size={13} />
                     {paymentLoading ? 'Processing…' : `${checkout.placeOrderBtn} ${formatPrice(total)}`}
@@ -482,8 +534,7 @@ export default function CheckoutPage() {
           </div>
 
           <OrderSummaryPanel
-            subtotal={subtotal} discount={discount} coupon={coupon}
-            shipping={shipping} gst={gst} total={total}
+            quote={quote} quoteLoading={quoteLoading} quoteError={quoteError} coupon={coupon}
             couponCode={couponCode} setCouponCode={setCouponCode}
             onApplyCoupon={applyCoupon} onRemoveCoupon={removeCoupon}
             couponLoading={couponLoading} couponError={couponError}

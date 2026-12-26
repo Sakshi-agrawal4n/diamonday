@@ -76,7 +76,7 @@ export default function ContactPage() {
       <main>
         {/* Hero */}
         <section className="py-20 px-4 text-center" style={{ background: 'var(--plum)' }}>
-          <p className="text-[10px] tracking-widest uppercase mb-4" style={{ fontFamily: 'var(--font-sans)', color: 'var(--gold)' }}>{contact.hero.eyebrow}</p>
+          <p className="text-[9px] tracking-widest uppercase mb-4" style={{ fontFamily: 'var(--font-sans)', color: 'var(--gold)' }}>{contact.hero.eyebrow}</p>
           <h1 className="text-4xl font-light mb-4" style={{ fontFamily: 'var(--font-heading)', color: 'var(--ivory)' }}>{contact.hero.title}</h1>
           <div className="w-10 h-px mx-auto mb-5" style={{ background: 'var(--gold)' }} />
           <p className="text-sm opacity-75 max-w-md mx-auto" style={{ fontFamily: 'var(--font-sans)', color: 'var(--ivory)' }}>{contact.hero.subtitle}</p>
@@ -102,7 +102,7 @@ export default function ContactPage() {
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     <div>
-                      <label className="block text-[10px] tracking-widest uppercase mb-1.5 opacity-60" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>
+                      <label className="block text-[9px] tracking-widest uppercase mb-1.5 opacity-60" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>
                         Full Name <span className="opacity-70">*</span>
                       </label>
                       <input
@@ -114,7 +114,7 @@ export default function ContactPage() {
                       />
                     </div>
                     <div>
-                      <label className="block text-[10px] tracking-widest uppercase mb-1.5 opacity-60" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>
+                      <label className="block text-[9px] tracking-widest uppercase mb-1.5 opacity-60" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>
                         Email <span className="opacity-70">*</span>
                       </label>
                       <input
@@ -129,7 +129,7 @@ export default function ContactPage() {
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     <div>
-                      <label className="block text-[10px] tracking-widest uppercase mb-1.5 opacity-60" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>Phone</label>
+                      <label className="block text-[9px] tracking-widest uppercase mb-1.5 opacity-60" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>Phone</label>
                       <input
                         name="phone" type="tel" placeholder="+91 98765 43210"
                         className="w-full px-4 py-3 text-sm border outline-none"
@@ -139,7 +139,7 @@ export default function ContactPage() {
                       />
                     </div>
                     <div>
-                      <label className="block text-[10px] tracking-widest uppercase mb-1.5 opacity-60" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>Topic</label>
+                      <label className="block text-[9px] tracking-widest uppercase mb-1.5 opacity-60" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>Topic</label>
                       <select
                         name="topic"
                         className="w-full px-4 py-3 text-sm border outline-none appearance-none"
@@ -153,7 +153,7 @@ export default function ContactPage() {
                   </div>
 
                   <div>
-                    <label className="block text-[10px] tracking-widest uppercase mb-1.5 opacity-60" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>
+                    <label className="block text-[9px] tracking-widest uppercase mb-1.5 opacity-60" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>
                       Message <span className="opacity-70">*</span>
                     </label>
                     <textarea
@@ -171,7 +171,7 @@ export default function ContactPage() {
 
                   <button
                     type="submit" disabled={status === 'sending'}
-                    className="w-full py-4 text-[12px] tracking-widest uppercase disabled:opacity-50 transition-opacity"
+                    className="w-full py-4 text-[11px] tracking-widest uppercase disabled:opacity-50 transition-opacity"
                     style={{ background: 'var(--plum)', color: 'var(--gold-light)', fontFamily: 'var(--font-sans)' }}
                   >
                     {status === 'sending' ? 'Sending…' : 'Send Message'}
@@ -188,7 +188,7 @@ export default function ContactPage() {
                     <DetailIcon index={i} />
                   </div>
                   <div>
-                    <p className="text-[10px] tracking-widest uppercase opacity-50 mb-0.5" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>{detail.label}</p>
+                    <p className="text-[9px] tracking-widest uppercase opacity-50 mb-0.5" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>{detail.label}</p>
                     <p className="text-sm" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>{detail.value}</p>
                   </div>
                 </div>

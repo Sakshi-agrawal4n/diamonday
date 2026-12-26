@@ -40,7 +40,6 @@ import auth__action__detail__post from "./api/auth/[action]/[detail]/POST";
 import categories__get from "./api/categories/GET";
 import checkout__coupon__post from "./api/checkout/coupon/POST";
 import checkout__quote__post from "./api/checkout/quote/POST";
-import newsletter__post from "./api/newsletter/POST";
 import checkout__razorpay__post from "./api/checkout/razorpay/POST";
 import checkout__verify__post from "./api/checkout/verify/POST";
 import contact__formName__post from "./api/contact/[formName]/POST";
@@ -60,6 +59,10 @@ import {
 import { loadIndexNowKey } from "./indexnow-key";
 import { isSystemHost } from "./seo-host";
 import { llmsTxtHandler } from "./llms-txt";
+import { rateLimit } from "./rate-limit";
+import { eq } from "drizzle-orm";
+import { db } from "./db/client";
+import { products as productsTable } from "./db/schema";
 
 export interface SsrRenderResult {
 	html: string;
@@ -295,6 +298,19 @@ app.set("trust proxy", true);
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
+// Don't advertise the framework, and stop browsers from MIME-sniffing responses.
+app.disable("x-powered-by");
+app.use((_req, res, next) => {
+	res.set("X-Content-Type-Options", "nosniff");
+	next();
+});
+
+// Per-IP brakes on endpoints that are abused for guessing / scraping / spam.
+// (In-memory; see rate-limit.ts.) Coupon attempts have a stricter limit inside the handlers.
+app.use("/api/checkout", rateLimit("checkout", 60));
+app.use("/api/orders", rateLimit("order-lookup", 30));
+app.use("/api/pricing", rateLimit("pricing", 120));
+
 // <api-registrations>
 app.get("/api/account/addresses", account__addresses__get);
 app.post("/api/account/addresses", account__addresses__post);
@@ -331,7 +347,6 @@ app.post("/api/auth/:action/:detail", auth__action__detail__post);
 app.get("/api/categories", categories__get);
 app.post("/api/checkout/coupon", checkout__coupon__post);
 app.post("/api/checkout/quote", checkout__quote__post);
-app.post("/api/newsletter", newsletter__post);
 app.post("/api/checkout/razorpay", checkout__razorpay__post);
 app.post("/api/checkout/verify", checkout__verify__post);
 app.post("/api/contact/:formName", contact__formName__post);
@@ -425,15 +440,37 @@ app.get("/robots.txt", (req, res) => {
 	res.type("text/plain").set("Cache-Control", "public, max-age=60, must-revalidate").set("Vary", "Host").send(body);
 });
 
-app.get("/sitemap.xml", (req, res) => {
+/** Pages that must never be listed in the sitemap (private, transactional or admin). */
+const SITEMAP_EXCLUDED_PATHS = new Set([
+	"/cart",
+	"/checkout",
+	"/login",
+	"/signup",
+	"/account",
+	"/admin",
+]);
+
+/** Active product slugs for the sitemap. Returns [] if the database is unavailable. */
+async function loadProductSitemapEntries(): Promise<Array<{ slug: string; updatedAt: Date | null }>> {
+	try {
+		return await db
+			.select({ slug: productsTable.slug, updatedAt: productsTable.updatedAt })
+			.from(productsTable)
+			.where(eq(productsTable.isActive, true));
+	} catch {
+		return [];
+	}
+}
+
+app.get("/sitemap.xml", async (req, res) => {
 	if (isSystemHost(req)) {
 		const empty = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"/>\n`;
 		res.type("application/xml").set("Cache-Control", "public, max-age=60, must-revalidate").set("Vary", "Host").send(empty);
 		return;
 	}
 	const base = baseUrl(req);
-	const urls = seoRoutes
-		.filter((r) => typeof r.path === "string" && r.path.startsWith("/"))
+	const staticUrls = seoRoutes
+		.filter((r) => typeof r.path === "string" && r.path.startsWith("/") && !SITEMAP_EXCLUDED_PATHS.has(r.path))
 		.map((r) => {
 			const loc = `${base}${r.path}`;
 			const parts = [`    <loc>${escapeXml(loc)}</loc>`];
@@ -442,10 +479,15 @@ app.get("/sitemap.xml", (req, res) => {
 			if (r.priority !== undefined)
 				parts.push(`    <priority>${r.priority.toFixed(1)}</priority>`);
 			return `  <url>\n${parts.join("\n")}\n  </url>`;
-		})
-		.join("\n");
-	const body = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
-	res.type("application/xml").set("Cache-Control", "public, max-age=60, must-revalidate").set("Vary", "Host").send(body);
+		});
+	const productUrls = (await loadProductSitemapEntries()).map((p) => {
+		const parts = [`    <loc>${escapeXml(`${base}/product/${encodeURIComponent(p.slug)}`)}</loc>`];
+		if (p.updatedAt) parts.push(`    <lastmod>${p.updatedAt.toISOString().slice(0, 10)}</lastmod>`);
+		parts.push("    <changefreq>weekly</changefreq>", "    <priority>0.7</priority>");
+		return `  <url>\n${parts.join("\n")}\n  </url>`;
+	});
+	const body = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[...staticUrls, ...productUrls].join("\n")}\n</urlset>\n`;
+	res.type("application/xml").set("Cache-Control", "public, max-age=300, must-revalidate").set("Vary", "Host").send(body);
 });
 
 app.get("/llms.txt", llmsTxtHandler);

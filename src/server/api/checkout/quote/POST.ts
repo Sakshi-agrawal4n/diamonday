@@ -1,14 +1,26 @@
 import type { Request, Response } from 'express';
-import { quoteCart, QuoteError } from '@/server/services/checkout-quote.service';
+import { buildQuote } from '@/server/services/checkout.service';
+import { defaultQuoteDeps } from '@/server/services/checkout.deps';
+import { getClientIp, isRateLimited } from '@/server/rate-limit';
+import { sendApiError } from '@/server/api-errors';
 
-/** Prices a cart server-side. Body: { items: [{ productSlug, goldPurity, goldColour, size, quantity }], couponCode? } */
+/**
+ * Prices a cart on the server. The client sends items (+ optional coupon code)
+ * and gets back authoritative line prices, discount, shipping, GST and total.
+ */
 export default async function handler(req: Request, res: Response): Promise<void> {
   try {
-    const { items, couponCode } = (req.body ?? {}) as { items?: unknown; couponCode?: string };
-    res.json(await quoteCart(items, couponCode));
+    const { items, couponCode } = (req.body ?? {}) as { items?: unknown; couponCode?: unknown };
+
+    // Coupon codes are a guessing target – throttle them harder than the rest.
+    if (couponCode && isRateLimited('coupon', getClientIp(req), 10, 60_000)) {
+      res.status(429).json({ error: 'Too many coupon attempts. Please wait a minute and try again.' });
+      return;
+    }
+
+    const quote = await buildQuote({ items, couponCode }, defaultQuoteDeps());
+    res.json(quote);
   } catch (err) {
-    if (err instanceof QuoteError) { res.status(err.status).json({ error: err.message }); return; }
-    console.error('checkout quote failed', err);
-    res.status(500).json({ error: 'Could not price your cart. Please try again.' });
+    sendApiError(res, err, 'checkout.quote.failed');
   }
 }

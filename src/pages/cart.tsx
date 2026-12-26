@@ -2,20 +2,16 @@ import { Link } from 'react-router';
 import { Helmet } from '@dr.pogodin/react-helmet';
 import { Minus, Plus, ShoppingBag, ArrowRight } from 'lucide-react';
 import { useCartStore } from '@/lib/cart-store';
-import { useCartQuote } from '@/lib/cart-quote';
 import { formatPrice } from '@/lib/catalog-types';
+import { computeTotals, FREE_SHIPPING_THRESHOLD } from '@/lib/checkout-config';
 import { cart } from 'virtual:content';
 
 export default function CartPage() {
-  const { items, removeItem, updateQty, total } = useCartStore();
-  // Server-priced totals: identical to what checkout charges (prices include GST)
-  const { quote, error: quoteError } = useCartQuote(null);
+  const { items, removeItem, updateQty, total, formattedTotal } = useCartStore();
 
-  const subtotal = quote?.subtotal ?? total();
-  const shipping = quote?.shipping ?? 0;
-  const gst = quote?.gstIncluded ?? 0;
-  const grandTotal = quote?.total ?? subtotal;
-  const freeShippingThreshold = 5000;
+  // Same rules as checkout (shared module). Prices are GST-inclusive, so GST is
+  // shown as "included" and is not added on top.
+  const { subtotal, shipping, gstIncluded: gst, total: grandTotal } = computeTotals({ subtotal: total() });
 
   return (
     <>
@@ -66,7 +62,7 @@ export default function CartPage() {
             <div className="lg:col-span-2 flex flex-col gap-0">
               {/* Header row */}
               <div
-                className="hidden md:grid grid-cols-[1fr_auto_auto] gap-4 pb-3 border-b text-[11px] tracking-widest uppercase opacity-60"
+                className="hidden md:grid grid-cols-[1fr_auto_auto] gap-4 pb-3 border-b text-[10px] tracking-widest uppercase opacity-60"
                 style={{ borderColor: 'var(--gold-border-20)', fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}
               >
                 <span>Product</span>
@@ -93,7 +89,7 @@ export default function CartPage() {
                           {item.productName}
                         </p>
                       </Link>
-                      <p className="text-[11px] opacity-60" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>
+                      <p className="text-[10px] opacity-60" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>
                         {item.goldPurity} {item.goldColour} Gold{item.size ? ` · Size ${item.size}` : ''}
                       </p>
                       <p className="text-sm mt-1" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>
@@ -101,7 +97,7 @@ export default function CartPage() {
                       </p>
                       <button
                         onClick={() => removeItem(item.id)}
-                        className="text-[11px] tracking-widest uppercase opacity-50 hover:opacity-100 transition-opacity text-left mt-1 w-fit"
+                        className="text-[10px] tracking-widest uppercase opacity-50 hover:opacity-100 transition-opacity text-left mt-1 w-fit"
                         style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}
                       >
                         Remove
@@ -166,7 +162,7 @@ export default function CartPage() {
                 <div className="flex flex-col gap-3 mb-5">
                   <div className="flex justify-between text-sm" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>
                     <span className="opacity-70">{cart.subtotalLabel}</span>
-                    <span>{formatPrice(subtotal)}</span>
+                    <span>{formattedTotal()}</span>
                   </div>
                   <div className="flex justify-between text-sm" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>
                     <span className="opacity-70">{cart.shippingLabel}</span>
@@ -187,16 +183,10 @@ export default function CartPage() {
 
                 {shipping > 0 && (
                   <p
-                    className="text-[11px] opacity-60 mb-4 text-center"
+                    className="text-[10px] opacity-60 mb-4 text-center"
                     style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}
                   >
-                    Add {formatPrice(freeShippingThreshold - subtotal)} more for free shipping
-                  </p>
-                )}
-
-                {quoteError && (
-                  <p className="text-[11px] mb-4 text-center" style={{ fontFamily: 'var(--font-sans)', color: 'hsl(var(--destructive))' }}>
-                    {quoteError}
+                    Add {formatPrice(FREE_SHIPPING_THRESHOLD - subtotal)} more for free shipping
                   </p>
                 )}
 
@@ -209,7 +199,7 @@ export default function CartPage() {
                 </Link>
 
                 <p
-                  className="text-[11px] opacity-50 text-center"
+                  className="text-[10px] opacity-50 text-center"
                   style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}
                 >
                   {cart.secureNote}

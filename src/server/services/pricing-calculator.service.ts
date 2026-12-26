@@ -42,6 +42,12 @@ export function invalidatePricingConfigCache(): void {
   configCache = null;
 }
 
+/** GST % that is already included in displayed prices (admin-editable, default 3). */
+export async function getGstPercent(): Promise<number> {
+  const config = await getPricingConfig();
+  return config['gst_percent'] ?? 3;
+}
+
 export async function calculatePrice(params: PricingParams, rates: GoldRates): Promise<CalculatedPrice> {
   const config = await getPricingConfig();
 

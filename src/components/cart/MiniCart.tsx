@@ -54,7 +54,7 @@ export default function MiniCart() {
                 </span>
                 {count() > 0 && (
                   <span
-                    className="w-5 h-5 rounded-full text-[11px] flex items-center justify-center"
+                    className="w-5 h-5 rounded-full text-[10px] flex items-center justify-center"
                     style={{ background: 'var(--plum)', color: 'var(--gold-light)', fontFamily: 'var(--font-sans)' }}
                   >
                     {count()}
@@ -117,7 +117,7 @@ export default function MiniCart() {
                           </p>
                         </Link>
                         <p
-                          className="text-[11px] opacity-60 mb-2"
+                          className="text-[10px] opacity-60 mb-2"
                           style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}
                         >
                           {item.goldPurity} {item.goldColour} Gold{item.size ? ` · Size ${item.size}` : ''}
@@ -192,7 +192,7 @@ export default function MiniCart() {
                   </span>
                 </div>
                 <p
-                  className="text-[11px] opacity-50 mb-4 text-center"
+                  className="text-[10px] opacity-50 mb-4 text-center"
                   style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}
                 >
                   Taxes & shipping calculated at checkout

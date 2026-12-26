@@ -3,6 +3,7 @@ import { getAuth } from '@/lib/auth/auth.ts';
 import { db } from '@/server/db/client';
 import { wishlist, products } from '@/server/db/schema';
 import { eq, desc, inArray } from 'drizzle-orm';
+import { sendApiError } from '@/server/api-errors';
 
 export default async function handler(req: Request, res: Response) {
   try {
@@ -16,6 +17,6 @@ export default async function handler(req: Request, res: Response) {
     const prods = await db!.select().from(products).where(inArray(products.slug, slugs));
     res.json(prods);
   } catch (err) {
-    res.status(500).json({ error: String(err) });
+    sendApiError(res, err, 'account.wishlist.get.failed');
   }
 }

@@ -143,14 +143,6 @@ export const addresses = mysqlTable('addresses', {
   createdAt: timestamp('created_at').defaultNow(),
 });
 
-// ─── Newsletter ───────────────────────────────────────────────────────────────
-
-export const newsletterSubscribers = mysqlTable('newsletter_subscribers', {
-  id: int('id').primaryKey().autoincrement(),
-  email: varchar('email', { length: 255 }).notNull().unique(),
-  createdAt: timestamp('created_at').defaultNow(),
-});
-
 // ─── Wishlist ─────────────────────────────────────────────────────────────────
 
 export const wishlist = mysqlTable('wishlist', {
@@ -173,10 +165,6 @@ export const orders = mysqlTable('orders', {
   status: varchar('status', { length: 50 }).default('pending'),
   paymentStatus: varchar('payment_status', { length: 50 }).default('pending'),
   paymentId: varchar('payment_id', { length: 255 }),
-  // Razorpay order this DB order was created for; set before payment, used to confirm it
-  razorpayOrderId: varchar('razorpay_order_id', { length: 64 }).unique(),
-  couponId: int('coupon_id'),
-  discountAmount: decimal('discount_amount', { precision: 10, scale: 2 }).default('0'),
   subtotal: decimal('subtotal', { precision: 10, scale: 2 }).notNull(),
   shippingAmount: decimal('shipping_amount', { precision: 10, scale: 2 }).default('0'),
   gstAmount: decimal('gst_amount', { precision: 10, scale: 2 }).default('0'),

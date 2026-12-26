@@ -191,7 +191,7 @@ export function buildFormatOverrideStyle(marks: FormatOverrideMarks): CSSPropert
     ...(marks.bold ? { fontWeight: 700 } : {}),
     ...(marks.italic ? { fontStyle: 'italic' } : {}),
     ...(marks.color ? { color: marks.color } : {}),
-    ...(marks.fontSize ? { fontSize: `calc(${marks.fontSize} + 1px)` } : {}),
+    ...(marks.fontSize ? { fontSize: marks.fontSize } : {}),
     ...(lineHeight ? { lineHeight } : {}),
   }
 }

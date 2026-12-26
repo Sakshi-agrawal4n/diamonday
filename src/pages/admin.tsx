@@ -28,7 +28,7 @@ function AdminBtn({ onClick, children, variant = 'primary', size = 'sm', disable
   size?: 'sm' | 'xs'; disabled?: boolean; type?: 'button' | 'submit';
 }) {
   const base = 'inline-flex items-center gap-1.5 tracking-widest uppercase transition-opacity disabled:opacity-40 cursor-pointer';
-  const sizes = { sm: 'px-4 py-2 text-[11px]', xs: 'px-2.5 py-1.5 text-[10px]' };
+  const sizes = { sm: 'px-4 py-2 text-[10px]', xs: 'px-2.5 py-1.5 text-[9px]' };
   const variantStyles: Record<string, React.CSSProperties> = {
     primary: { background: 'var(--plum)', color: 'var(--gold-light)' },
     ghost: { background: 'transparent', color: 'var(--plum)', border: '1px solid var(--gold-border-30)' },
@@ -50,7 +50,7 @@ function StatusBadge({ status }: { status: string }) {
   };
   const c = colours[status] ?? 'var(--plum)';
   return (
-    <span className="px-2 py-0.5 text-[10px] tracking-widest uppercase" style={{ background: 'var(--gold-border-20)', color: c, fontFamily: 'var(--font-sans)' }}>
+    <span className="px-2 py-0.5 text-[9px] tracking-widest uppercase" style={{ background: 'var(--gold-border-20)', color: c, fontFamily: 'var(--font-sans)' }}>
       {status}
     </span>
   );
@@ -61,7 +61,7 @@ function TableHead({ cols }: { cols: string[] }) {
     <thead>
       <tr style={{ borderBottom: '1px solid var(--gold-border-20)' }}>
         {cols.map((c) => (
-          <th key={c} className="text-left py-2 px-3 text-[10px] tracking-widest uppercase opacity-60" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>{c}</th>
+          <th key={c} className="text-left py-2 px-3 text-[9px] tracking-widest uppercase opacity-60" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>{c}</th>
         ))}
       </tr>
     </thead>
@@ -94,7 +94,7 @@ function DashboardTab() {
         ].map((s) => (
           <AdminCard key={s.label}>
             <p className="text-2xl font-light mb-1" style={{ fontFamily: 'var(--font-heading)', color: 'var(--plum)' }}>{s.value}</p>
-            <p className="text-[11px] tracking-widest uppercase opacity-60" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>{s.label}</p>
+            <p className="text-[10px] tracking-widest uppercase opacity-60" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>{s.label}</p>
           </AdminCard>
         ))}
       </div>
@@ -153,7 +153,7 @@ function ProductsTab() {
   function field(k: keyof Product, label: string, type = 'text') {
     return (
       <div key={k}>
-        <label className="block text-[10px] tracking-widest uppercase opacity-60 mb-1" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>{label}</label>
+        <label className="block text-[9px] tracking-widest uppercase opacity-60 mb-1" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>{label}</label>
         <input
           type={type}
           value={String(editing?.[k] ?? '')}
@@ -201,7 +201,7 @@ function ProductsTab() {
             {field('badge', 'Badge')}
           </div>
           <div className="mb-3">
-            <label className="block text-[10px] tracking-widest uppercase opacity-60 mb-1" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>Description</label>
+            <label className="block text-[9px] tracking-widest uppercase opacity-60 mb-1" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>Description</label>
             <textarea
               value={editing.description ?? ''}
               onChange={(e) => setEditing((p) => ({ ...p, description: e.target.value }))}
@@ -211,7 +211,7 @@ function ProductsTab() {
             />
           </div>
           <div className="mb-3">
-            <label className="block text-[10px] tracking-widest uppercase opacity-60 mb-1" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>Images (comma-separated URLs)</label>
+            <label className="block text-[9px] tracking-widest uppercase opacity-60 mb-1" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>Images (comma-separated URLs)</label>
             <input
               value={Array.isArray(editing.images) ? editing.images.join(', ') : ''}
               onChange={(e) => setEditing((p) => ({ ...p, images: e.target.value.split(',').map((s) => s.trim()).filter(Boolean) }))}
@@ -252,9 +252,9 @@ function ProductsTab() {
                   <td className="py-2.5 px-3"><StatusBadge status={p.isActive ? 'active' : 'inactive'} /></td>
                   <td className="py-2.5 px-3">
                     <div className="flex gap-1 flex-wrap">
-                      {p.isNewArrival && <span className="text-[9px] px-1.5 py-0.5" style={{ background: 'var(--gold-border-20)', color: 'var(--gold)' }}>New</span>}
-                      {p.isBestSeller && <span className="text-[9px] px-1.5 py-0.5" style={{ background: 'var(--gold-border-20)', color: 'var(--gold)' }}>Best</span>}
-                      {p.isFeatured && <span className="text-[9px] px-1.5 py-0.5" style={{ background: 'var(--gold-border-20)', color: 'var(--gold)' }}>Featured</span>}
+                      {p.isNewArrival && <span className="text-[8px] px-1.5 py-0.5" style={{ background: 'var(--gold-border-20)', color: 'var(--gold)' }}>New</span>}
+                      {p.isBestSeller && <span className="text-[8px] px-1.5 py-0.5" style={{ background: 'var(--gold-border-20)', color: 'var(--gold)' }}>Best</span>}
+                      {p.isFeatured && <span className="text-[8px] px-1.5 py-0.5" style={{ background: 'var(--gold-border-20)', color: 'var(--gold)' }}>Featured</span>}
                     </div>
                   </td>
                   <td className="py-2.5 px-3">
@@ -324,7 +324,7 @@ function OrdersTab() {
                         <div className="absolute right-0 top-full z-10 hidden group-hover:block" style={{ background: 'var(--pearl)', border: '1px solid var(--gold-border-20)', minWidth: 120 }}>
                           {['confirmed','processing','shipped','delivered','cancelled'].map((s) => (
                             <button key={s} onClick={() => updateStatus(o.id, s)}
-                              className="block w-full text-left px-3 py-2 text-[10px] tracking-widest uppercase hover:opacity-70"
+                              className="block w-full text-left px-3 py-2 text-[9px] tracking-widest uppercase hover:opacity-70"
                               style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>
                               {s}
                             </button>
@@ -426,11 +426,11 @@ function CouponsTab() {
           <form onSubmit={save}>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3 mb-3">
               <div>
-                <label className="block text-[10px] tracking-widest uppercase opacity-60 mb-1" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>Code *</label>
+                <label className="block text-[9px] tracking-widest uppercase opacity-60 mb-1" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>Code *</label>
                 <input required className={inp} style={{ borderColor: 'var(--gold-border-30)', background: 'transparent', fontFamily: 'var(--font-sans)', color: 'var(--plum)' }} value={form.code} onChange={(e) => setForm((f) => ({ ...f, code: e.target.value.toUpperCase() }))} placeholder="DIWALI20" />
               </div>
               <div>
-                <label className="block text-[10px] tracking-widest uppercase opacity-60 mb-1" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>Type *</label>
+                <label className="block text-[9px] tracking-widest uppercase opacity-60 mb-1" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>Type *</label>
                 <select required className={inp} style={{ borderColor: 'var(--gold-border-30)', background: 'transparent', fontFamily: 'var(--font-sans)', color: 'var(--plum)' }} value={form.type} onChange={(e) => setForm((f) => ({ ...f, type: e.target.value }))}>
                   <option value="percent">Percent Off</option>
                   <option value="flat">Flat Amount Off</option>
@@ -438,27 +438,27 @@ function CouponsTab() {
                 </select>
               </div>
               <div>
-                <label className="block text-[10px] tracking-widest uppercase opacity-60 mb-1" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>Value *</label>
+                <label className="block text-[9px] tracking-widest uppercase opacity-60 mb-1" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>Value *</label>
                 <input required type="number" className={inp} style={{ borderColor: 'var(--gold-border-30)', background: 'transparent', fontFamily: 'var(--font-sans)', color: 'var(--plum)' }} value={form.value} onChange={(e) => setForm((f) => ({ ...f, value: e.target.value }))} placeholder={form.type === 'percent' ? '20' : '500'} />
               </div>
               <div>
-                <label className="block text-[10px] tracking-widest uppercase opacity-60 mb-1" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>Min Order (₹)</label>
+                <label className="block text-[9px] tracking-widest uppercase opacity-60 mb-1" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>Min Order (₹)</label>
                 <input type="number" className={inp} style={{ borderColor: 'var(--gold-border-30)', background: 'transparent', fontFamily: 'var(--font-sans)', color: 'var(--plum)' }} value={form.minOrderAmount} onChange={(e) => setForm((f) => ({ ...f, minOrderAmount: e.target.value }))} placeholder="0" />
               </div>
               <div>
-                <label className="block text-[10px] tracking-widest uppercase opacity-60 mb-1" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>Max Discount (₹)</label>
+                <label className="block text-[9px] tracking-widest uppercase opacity-60 mb-1" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>Max Discount (₹)</label>
                 <input type="number" className={inp} style={{ borderColor: 'var(--gold-border-30)', background: 'transparent', fontFamily: 'var(--font-sans)', color: 'var(--plum)' }} value={form.maxDiscount} onChange={(e) => setForm((f) => ({ ...f, maxDiscount: e.target.value }))} placeholder="Optional cap" />
               </div>
               <div>
-                <label className="block text-[10px] tracking-widest uppercase opacity-60 mb-1" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>Usage Limit</label>
+                <label className="block text-[9px] tracking-widest uppercase opacity-60 mb-1" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>Usage Limit</label>
                 <input type="number" className={inp} style={{ borderColor: 'var(--gold-border-30)', background: 'transparent', fontFamily: 'var(--font-sans)', color: 'var(--plum)' }} value={form.usageLimit} onChange={(e) => setForm((f) => ({ ...f, usageLimit: e.target.value }))} placeholder="Unlimited" />
               </div>
               <div>
-                <label className="block text-[10px] tracking-widest uppercase opacity-60 mb-1" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>Expires At</label>
+                <label className="block text-[9px] tracking-widest uppercase opacity-60 mb-1" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>Expires At</label>
                 <input type="datetime-local" className={inp} style={{ borderColor: 'var(--gold-border-30)', background: 'transparent', fontFamily: 'var(--font-sans)', color: 'var(--plum)' }} value={form.expiresAt} onChange={(e) => setForm((f) => ({ ...f, expiresAt: e.target.value }))} />
               </div>
               <div className="md:col-span-2">
-                <label className="block text-[10px] tracking-widest uppercase opacity-60 mb-1" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>Description</label>
+                <label className="block text-[9px] tracking-widest uppercase opacity-60 mb-1" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>Description</label>
                 <input className={inp} style={{ borderColor: 'var(--gold-border-30)', background: 'transparent', fontFamily: 'var(--font-sans)', color: 'var(--plum)' }} value={form.description} onChange={(e) => setForm((f) => ({ ...f, description: e.target.value }))} placeholder="Diwali 20% off" />
               </div>
             </div>
@@ -546,7 +546,7 @@ function PricingTab() {
       <AdminCard className="mb-5">
         <div className="flex items-center justify-between flex-wrap gap-3">
           <div>
-            <p className="text-[10px] tracking-widest uppercase opacity-60 mb-1" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>
+            <p className="text-[9px] tracking-widest uppercase opacity-60 mb-1" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>
               Live Market Rates
             </p>
             {ratesLoading ? (
@@ -562,7 +562,7 @@ function PricingTab() {
                 <span className="text-xs font-medium" style={{ fontFamily: 'var(--font-sans)', color: 'var(--gold)' }}>
                   14K: ₹{liveRates.rate14k.toLocaleString('en-IN')}/g
                 </span>
-                <span className="text-[10px] opacity-50 self-center" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>
+                <span className="text-[9px] opacity-50 self-center" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>
                   {liveRates.source === 'live' ? '● Live' : liveRates.source === 'db' ? '● Cached' : '● Fallback'} · {new Date(liveRates.fetchedAt).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' })}
                 </span>
               </div>
@@ -582,9 +582,9 @@ function PricingTab() {
           {DEFAULT_PRICING.map((d) => (
             <AdminCard key={d.key}>
               <div className="flex items-center justify-between mb-2">
-                <label className="block text-[10px] tracking-widest uppercase opacity-60" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>{d.label}</label>
+                <label className="block text-[9px] tracking-widest uppercase opacity-60" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>{d.label}</label>
                 {d.isGoldRate && liveRateMap[d.key] && (
-                  <span className="text-[10px] px-1.5 py-0.5" style={{ background: 'var(--gold-border-15)', color: 'var(--gold)', fontFamily: 'var(--font-sans)' }}>
+                  <span className="text-[9px] px-1.5 py-0.5" style={{ background: 'var(--gold-border-15)', color: 'var(--gold)', fontFamily: 'var(--font-sans)' }}>
                     Live: ₹{liveRateMap[d.key].toLocaleString('en-IN')}
                   </span>
                 )}
@@ -600,7 +600,7 @@ function PricingTab() {
                 <button
                   type="button"
                   onClick={() => setValues((v) => ({ ...v, [d.key]: String(liveRateMap[d.key]) }))}
-                  className="mt-1.5 text-[10px] tracking-widest uppercase opacity-60 hover:opacity-100 transition-opacity"
+                  className="mt-1.5 text-[9px] tracking-widest uppercase opacity-60 hover:opacity-100 transition-opacity"
                   style={{ fontFamily: 'var(--font-sans)', color: 'var(--gold)' }}
                 >
                   ↑ Use live rate
@@ -611,7 +611,7 @@ function PricingTab() {
         </div>
       )}
       <AdminCard className="mt-6">
-        <p className="text-[11px] tracking-widest uppercase opacity-60 mb-2" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>{adminContent.pricingFormulaLabel}</p>
+        <p className="text-[10px] tracking-widest uppercase opacity-60 mb-2" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>{adminContent.pricingFormulaLabel}</p>
         <p className="text-xs leading-relaxed opacity-70" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>
           Product Price = (Metal Weight × Gold Rate) × (1 + Making% + Wastage%) + (Diamond Carat × Diamond Rate) + (Gemstone Carat × Gemstone Rate)
           <br />Final Price = Product Price × (1 + GST%)
@@ -666,14 +666,14 @@ function BannersTab() {
                 ['image', 'Image URL', 'text', false],
               ] as [string, string, string, boolean][]).map(([k, label, type, req]) => (
                 <div key={k}>
-                  <label className="block text-[10px] tracking-widest uppercase opacity-60 mb-1" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>{label}</label>
+                  <label className="block text-[9px] tracking-widest uppercase opacity-60 mb-1" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>{label}</label>
                   <input required={req} type={type} className={inp} style={{ borderColor: 'var(--gold-border-30)', background: 'transparent', fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}
                     value={form[k as keyof typeof form]}
                     onChange={(e) => setForm((f) => ({ ...f, [k]: e.target.value }))} />
                 </div>
               ))}
               <div>
-                <label className="block text-[10px] tracking-widest uppercase opacity-60 mb-1" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>Placement</label>
+                <label className="block text-[9px] tracking-widest uppercase opacity-60 mb-1" style={{ fontFamily: 'var(--font-sans)', color: 'var(--plum)' }}>Placement</label>
                 <select className={inp} style={{ borderColor: 'var(--gold-border-30)', background: 'transparent', fontFamily: 'var(--font-sans)', color: 'var(--plum)' }} value={form.placement} onChange={(e) => setForm((f) => ({ ...f, placement: e.target.value }))}>
                   <option value="hero">Hero</option>
                   <option value="category">Category</option>
@@ -817,7 +817,7 @@ export default function AdminPage() {
         {/* Sidebar */}
         <aside className="w-56 flex-shrink-0 flex flex-col" style={{ background: 'var(--plum)', borderRight: '1px solid var(--admin-sidebar-border)' }}>
           <div className="px-5 py-6 border-b" style={{ borderColor: 'var(--admin-sidebar-border)' }}>
-            <p className="text-[11px] tracking-widest uppercase opacity-50 mb-1" style={{ color: 'var(--gold-light)' }}>{adminContent.brandLabel}</p>
+            <p className="text-[10px] tracking-widest uppercase opacity-50 mb-1" style={{ color: 'var(--gold-light)' }}>{adminContent.brandLabel}</p>
             <p className="text-lg font-light" style={{ fontFamily: 'var(--font-heading)', color: 'var(--gold-light)' }}>{adminContent.panelTitle}</p>
           </div>
           <nav aria-label="Admin navigation" className="flex-1 py-4">
@@ -825,7 +825,7 @@ export default function AdminPage() {
               <button
                 key={item.id}
                 onClick={() => setTab(item.id)}
-                className="flex items-center gap-3 w-full px-5 py-3 text-[11px] tracking-widest uppercase text-left transition-colors"
+                className="flex items-center gap-3 w-full px-5 py-3 text-[10px] tracking-widest uppercase text-left transition-colors"
                 style={{
                   color: tab === item.id ? 'var(--gold)' : 'var(--gold-light)',
                   opacity: tab === item.id ? 1 : 0.6,
@@ -839,10 +839,10 @@ export default function AdminPage() {
             ))}
           </nav>
           <div className="px-5 py-4 border-t" style={{ borderColor: 'var(--admin-sidebar-border)' }}>
-            <p className="text-[10px] opacity-40 mb-2 truncate" style={{ color: 'var(--gold-light)' }}>{user.email}</p>
+            <p className="text-[9px] opacity-40 mb-2 truncate" style={{ color: 'var(--gold-light)' }}>{user.email}</p>
             <button
               onClick={() => signOut().then(() => { window.location.href = '/'; })}
-              className="flex items-center gap-2 text-[10px] tracking-widest uppercase opacity-50 hover:opacity-80 transition-opacity"
+              className="flex items-center gap-2 text-[9px] tracking-widest uppercase opacity-50 hover:opacity-80 transition-opacity"
               style={{ color: 'var(--gold-light)' }}
             >
               <LogOut size={12} /> Sign Out

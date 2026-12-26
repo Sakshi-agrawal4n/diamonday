@@ -3,6 +3,7 @@ import { getAuth } from '@/lib/auth/auth.ts';
 import { db } from '@/server/db/client';
 import { addresses } from '@/server/db/schema';
 import { eq } from 'drizzle-orm';
+import { sendApiError } from '@/server/api-errors';
 
 export default async function handler(req: Request, res: Response) {
   try {
@@ -30,6 +31,6 @@ export default async function handler(req: Request, res: Response) {
 
     res.status(201).json({ id: result.insertId });
   } catch (err) {
-    res.status(500).json({ error: String(err) });
+    sendApiError(res, err, 'account.addresses.post.failed');
   }
 }
